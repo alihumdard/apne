@@ -24,6 +24,26 @@ import {
   listPublicOffers,
   listSimilarOffers,
 } from "@/mocks/handlers/offers";
+import {
+  generateActivationCode,
+  getMatchingSettings,
+  getPermissionMatrix,
+  getStaffSummary,
+  getVisaWorkflow,
+  listStaffAccounts,
+} from "@/mocks/handlers/admin";
+import { getDashboardStats } from "@/mocks/handlers/stats";
+import {
+  getAgentReport,
+  getAuditSummary,
+  getSupervisionSummary,
+  listAgents,
+  listAuditEntries,
+} from "@/mocks/handlers/supervision";
+import {
+  getValidationCounts,
+  listValidationItems,
+} from "@/mocks/handlers/validation";
 import { getVisa, listVisas } from "@/mocks/handlers/visas";
 
 /**
@@ -141,6 +161,68 @@ const routes: Route[] = [
     },
   },
   { method: "GET", pattern: /^\/visas$/, handle: ({ params }) => listVisas(params) },
+
+  // Supervision
+  {
+    method: "GET",
+    pattern: /^\/supervision\/summary$/,
+    handle: ({ params }) => getSupervisionSummary(params),
+  },
+  {
+    method: "GET",
+    pattern: /^\/supervision\/agents\/([^/]+)\/report$/,
+    handle: ({ match }) => {
+      const report = getAgentReport(match[1]);
+      if (!report) throw new ApiError(404, { message: "Agent introuvable." });
+      return report;
+    },
+  },
+  {
+    method: "GET",
+    pattern: /^\/supervision\/agents$/,
+    handle: ({ params }) => listAgents(params),
+  },
+
+  // Validation queue
+  {
+    method: "GET",
+    pattern: /^\/validation\/counts$/,
+    handle: () => getValidationCounts(),
+  },
+  {
+    method: "GET",
+    pattern: /^\/validation$/,
+    handle: ({ params }) => listValidationItems(params),
+  },
+
+  // Statistics
+  {
+    method: "GET",
+    pattern: /^\/stats\/dashboard$/,
+    handle: ({ params }) => getDashboardStats(params),
+  },
+
+  // Administration
+  { method: "GET", pattern: /^\/admin\/users\/summary$/, handle: () => getStaffSummary() },
+  {
+    method: "GET",
+    pattern: /^\/admin\/users\/activation-code$/,
+    handle: () => generateActivationCode(),
+  },
+  {
+    method: "GET",
+    pattern: /^\/admin\/users$/,
+    handle: ({ params }) => listStaffAccounts(params),
+  },
+  { method: "GET", pattern: /^\/admin\/roles$/, handle: () => getPermissionMatrix() },
+  { method: "GET", pattern: /^\/admin\/matching$/, handle: () => getMatchingSettings() },
+  { method: "GET", pattern: /^\/admin\/visa-workflow$/, handle: () => getVisaWorkflow() },
+  { method: "GET", pattern: /^\/admin\/audit\/summary$/, handle: () => getAuditSummary() },
+  {
+    method: "GET",
+    pattern: /^\/admin\/audit$/,
+    handle: ({ params }) => listAuditEntries(params),
+  },
 
   // Public card verification
   {

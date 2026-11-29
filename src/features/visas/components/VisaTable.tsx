@@ -14,14 +14,20 @@ import { formatDate } from "@/lib/format";
 import { useListParams } from "@/lib/use-list-params";
 import type { VisaApplication } from "@/types/visas";
 
-/** Work-visa queue, shared by the employer space and the staff workspace. */
+/**
+ * Work-visa queue, shared by the employer space and the staff workspace.
+ *
+ * Takes a base path rather than a href builder: server pages render this, and
+ * a function prop cannot cross the server/client boundary.
+ */
 export function VisaTable({
   employerId,
-  detailHref = (id: string) => `/employeur/visas/${id}`,
+  basePath = "/employeur/visas",
 }: {
   employerId?: string;
-  detailHref?: (id: string) => string;
+  basePath?: string;
 }) {
+  const detailHref = (id: string) => `${basePath}/${id}`;
   const t = useTranslations();
   const { params, setParams, resetFilters } = useListParams();
 

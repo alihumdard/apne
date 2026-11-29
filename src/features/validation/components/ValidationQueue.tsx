@@ -1,0 +1,283 @@
+"use client";
+
+import { Check, FileText, Inbox, X } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+
+import { DataTable, type Column } from "@/components/shared/DataTable";
+import { EmptyState } from "@/components/shared/EmptyState";
+import { StatusBadge } from "@/components/shared/StatusBadge";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { REGIONS } from "@/config/roles";
+import {
+  useValidationCounts,
+  useValidationQueue,
+} from "@/features/validation/hooks";
+import { formatDate } from "@/lib/format";
+import { useListParams } from "@/lib/use-list-params";
+import { cn } from "@/lib/utils";
+import type { ValidationItem } from "@/types/supervision";
+
+const TABS = [
+  { type: "demandeur", labelKey: "queue.tabSeekers" },
+  { type: "employeur", labelKey: "queue.tabEmployers" },
+  { type: "offre", labelKey: "queue.tabOffers" },
+] as const;
+
+/** S17 — validation queue for pending accounts and offers. */
+export function ValidationQueue() {
+  const t = useTranslations();
+  const { params, setParams } = useListParams({
+    filter: { type: "demandeur" },
+  });
+  const { data, isPending, isError, refetch } = useValidationQueue(params);
+  const { data: counts } = useValidationCounts();
+
+  const [reason, setReason] = useState("");
+  const [feedback, setFeedback] = useState<string | null>(null);
+
+  const rows = data?.data ?? [];
+  const selectedId = params.filter?.selected as string | undefined;
+  const selected = rows.find((row) => row.id === selectedId) ?? rows[0];
+  const activeType = (params.filter?.type as string) ?? "demandeur";
+
+  const columns: Column<ValidationItem>[] = [
+    {
+      key: "libelle",
+      header: t("common.name"),
+      cell: (item) => (
+        <div className="min-w-0">
+          <p className="truncate font-semibold text-primary-dark">
+            {item.libelle}
+          </p>
+          <p className="truncate font-mono text-xs text-muted-foreground">
+            {item.reference}
+          </p>
+        </div>
+      ),
+    },
+    {
+      key: "region_code",
+      header: t("common.region"),
+      cell: (item) => (
+        <span className="text-sm">
+          {REGIONS.find((region) => region.code === item.region_code)?.name}
+        </span>
+      ),
+    },
+    {
+      key: "date_demande",
+      header: t("queue.requestDate"),
+      cell: (item) => (
+        <span className="text-sm whitespace-nowrap">
+          {formatDate(item.date_demande)}
+        </span>
+      ),
+    },
+    {
+      key: "attente",
+      header: t("queue.waiting"),
+      cell: (item) => (
+        <Badge tone={item.attente_jours > 4 ? "danger" : "pending"}>
+          {t("queue.waitingDays", { days: item.attente_jours })}
+        </Badge>
+      ),
+    },
+  ];
+
+  return (
+    <div className="space-y-4">
+      <div role="tablist" className="flex flex-wrap gap-2">
+        {TABS.map((tab) => {
+          const isActive = activeType === tab.type;
+          const count = counts?.data[tab.type] ?? 0;
+          return (
+            <button
+              key={tab.type}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => {
+                setFeedback(null);
+                setReason("");
+                setParams({
+                  filter: { type: tab.type, selected: undefined },
+                });
+              }}
+              className={cn(
+                "flex h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors",
+                "focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none",
+                isActive
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-surface text-muted-foreground hover:bg-canvas",
+              )}
+            >
+              {t(tab.labelKey)}
+              <span
+                className={cn(
+                  "rounded-full px-2 py-0.5 text-xs",
+                  isActive
+                    ? "bg-primary-foreground/20"
+                    : "bg-canvas text-muted-foreground",
+                )}
+              >
+                {count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="grid gap-5 xl:grid-cols-[1fr_380px]">
+        <DataTable
+          columns={columns}
+          rows={rows}
+          rowKey={(item) => item.id}
+          meta={data?.meta}
+          params={params}
+          onParamsChange={setParams}
+          isLoading={isPending}
+          isError={isError}
+          onRetry={() => refetch()}
+          selectedKey={selected?.id}
+          onRowClick={(item) => {
+            setFeedback(null);
+            setReason("");
+            setParams({ filter: { ...params.filter, selected: item.id } });
+          }}
+          emptyTitle={t("queue.emptyQueue")}
+          emptyDescription={t("queue.emptyQueueHint")}
+        />
+
+        <Card className="h-fit">
+          {selected ? (
+            <>
+              <CardHeader>
+                <CardTitle>{selected.libelle}</CardTitle>
+                <StatusBadge kind="account" status="en_attente" />
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <dl className="divide-y divide-border-subtle text-sm">
+                  <Row
+                    label={t("queue.reference")}
+                    value={selected.reference}
+                  />
+                  <Row
+                    label={t("common.region")}
+                    value={
+                      REGIONS.find(
+                        (region) => region.code === selected.region_code,
+                      )?.name ?? ""
+                    }
+                  />
+                  <Row
+                    label={t("queue.requestDate")}
+                    value={formatDate(selected.date_demande)}
+                  />
+                </dl>
+
+                {selected.documents.length ? (
+                  <div>
+                    <p className="mb-2 flex items-center gap-2 text-sm font-bold text-primary-dark">
+                      <FileText className="size-4" aria-hidden="true" />
+                      {t("queue.submittedDocuments")}
+                    </p>
+                    <ul className="space-y-2">
+                      {selected.documents.map((document) => (
+                        <li
+                          key={document.fichier}
+                          className="flex items-center justify-between gap-2 rounded-lg border border-border-subtle px-3 py-2"
+                        >
+                          <span className="min-w-0 flex-1 truncate text-sm">
+                            {t(`documentTypes.${document.type}`)}
+                          </span>
+                          <StatusBadge
+                            kind="document"
+                            status={
+                              document.statut === "verifie"
+                                ? "verifie"
+                                : "en_attente"
+                            }
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="reject-reason">
+                    {t("queue.rejectReason")}
+                  </Label>
+                  <Textarea
+                    id="reject-reason"
+                    value={reason}
+                    onChange={(event) => setReason(event.target.value)}
+                    placeholder={t("queue.rejectPlaceholder")}
+                    rows={3}
+                  />
+                </div>
+
+                {feedback ? (
+                  <p
+                    role="status"
+                    className={cn(
+                      "rounded-lg px-3 py-2.5 text-sm",
+                      feedback === "reason-required"
+                        ? "bg-status-danger-subtle text-status-danger"
+                        : "bg-status-success-subtle text-status-success",
+                    )}
+                  >
+                    {feedback === "reason-required"
+                      ? t("queue.reasonRequired")
+                      : t("auth.demoNotice")}
+                  </p>
+                ) : null}
+
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <Button onClick={() => setFeedback("done")}>
+                    <Check aria-hidden="true" />
+                    {selected.type === "offre"
+                      ? t("queue.validateOffer")
+                      : t("queue.validate")}
+                  </Button>
+                  <Button
+                    variant="danger"
+                    onClick={() =>
+                      // The architecture requires a reason on every refusal.
+                      setFeedback(reason.trim() ? "done" : "reason-required")
+                    }
+                  >
+                    <X aria-hidden="true" />
+                    {t("queue.reject")}
+                  </Button>
+                </div>
+              </CardContent>
+            </>
+          ) : (
+            <CardContent>
+              <EmptyState
+                icon={Inbox}
+                title={t("queue.selectItem")}
+                description={t("queue.selectItemHint")}
+              />
+            </CardContent>
+          )}
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-center justify-between gap-2 py-2">
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="text-right font-semibold text-primary-dark">{value}</dd>
+    </div>
+  );
+}
