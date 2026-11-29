@@ -5,7 +5,7 @@ import { Container } from "@/components/common/Container";
 
 export function Footer() {
   return (
-    <footer className="bg-[#064D25] text-white">
+    <footer className="bg-primary-dark text-white">
       <Container className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">

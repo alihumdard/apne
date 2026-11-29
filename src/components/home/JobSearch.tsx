@@ -37,11 +37,11 @@ export function JobSearch() {
                 href={card.href}
                 className="flex items-center gap-4 border-b border-gray-100 px-5 py-5 transition hover:bg-green-50 md:border-b-0 md:border-r md:last:border-r-0"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center text-[#087333]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center text-primary">
                   <Icon size={34} strokeWidth={1.8} />
                 </span>
                 <span>
-                  <span className="block font-bold text-[#064D25]">{card.title}</span>
+                  <span className="block font-bold text-primary-dark">{card.title}</span>
                   <span className="mt-1 block text-xs text-gray-500">{card.text}</span>
                 </span>
               </Link>

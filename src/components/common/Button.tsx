@@ -7,13 +7,13 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variants = {
   primary:
-    "bg-[#087333] text-white hover:bg-[#064D25] focus-visible:ring-[#087333]",
+    "bg-primary text-white hover:bg-primary-dark focus-visible:ring-primary",
   secondary:
-    "bg-[#F28C18] text-white hover:bg-[#d97912] focus-visible:ring-[#F28C18]",
+    "bg-accent text-white hover:bg-accent-hover focus-visible:ring-accent",
   outline:
-    "border border-[#087333] text-[#087333] hover:bg-[#087333] hover:text-white focus-visible:ring-[#087333]",
+    "border border-primary text-primary hover:bg-primary hover:text-white focus-visible:ring-primary",
   white:
-    "bg-white text-[#087333] hover:bg-gray-100 focus-visible:ring-white",
+    "bg-white text-primary hover:bg-gray-100 focus-visible:ring-white",
 };
 
 export function Button({

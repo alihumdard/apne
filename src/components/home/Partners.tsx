@@ -23,7 +23,7 @@ export function Partners() {
                 key={partner.label}
                 className="flex min-h-24 items-center gap-3 rounded-xl border border-gray-100 px-4"
               >
-                <Icon className="shrink-0 text-[#087333]" size={30} />
+                <Icon className="shrink-0 text-primary" size={30} />
                 <span className="text-xs font-bold text-gray-700 sm:text-sm">{partner.label}</span>
               </div>
             );

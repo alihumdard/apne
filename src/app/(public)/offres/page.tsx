@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BriefcaseBusiness, Laptop, MapPin } from "lucide-react";
+import { BriefcaseBusiness } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Offres d'emploi",
@@ -7,11 +7,11 @@ export const metadata: Metadata = {
 
 export default function OffresPage() {
   return (
-    <main className="bg-[#F5F7F6] pb-16">
+    <main className="bg-canvas pb-16">
       <section className="border-b border-gray-100 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <h1 className="flex items-center gap-3 text-3xl font-extrabold text-[#064D25]">
-            <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#F28C18] text-white">
+          <h1 className="flex items-center gap-3 text-3xl font-extrabold text-primary-dark">
+            <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent text-white">
               <BriefcaseBusiness size={24} />
             </span>
             Offres d'emploi
@@ -29,13 +29,13 @@ export default function OffresPage() {
             <option value="" disabled>Secteur</option>
             <option>Administration</option><option>Informatique</option><option>BTP</option>
           </select>
-          <button className="h-11 rounded-md bg-[#087333] text-sm font-bold text-white" type="submit">
+          <button className="h-11 rounded-md bg-primary text-sm font-bold text-white" type="submit">
             Rechercher
           </button>
         </form>
         <div className="mt-6 grid gap-6 lg:grid-cols-[260px_1fr]">
           <aside className="h-fit rounded-lg border border-gray-100 bg-white p-5">
-            <p className="font-bold text-[#064D25]">Filtres</p>
+            <p className="font-bold text-primary-dark">Filtres</p>
             {["Secteur", "Région", "Expérience", "Niveau"].map((filter) => (
               <div key={filter} className="mt-5 border-t border-gray-100 pt-4">
                 <p className="text-sm font-bold text-gray-700">{filter}</p>
@@ -44,7 +44,7 @@ export default function OffresPage() {
           </aside>
           <section>
             <div className="mb-4 flex items-center justify-between">
-              <p className="text-sm text-gray-600"><strong className="text-[#064D25]">2 980</strong> offres trouvées</p>
+              <p className="text-sm text-gray-600"><strong className="text-primary-dark">2 980</strong> offres trouvées</p>
               <select className="rounded-md border border-gray-200 bg-white px-3 py-2 text-sm"><option>Plus récent</option></select>
             </div>
             <div className="grid gap-3 md:grid-cols-2">
@@ -59,12 +59,12 @@ export default function OffresPage() {
                 <article key={title} className="grid grid-cols-[56px_1fr] gap-3 rounded-lg border border-gray-100 bg-white p-4">
                   <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50 text-xl">💼</div>
                   <div>
-                    <h2 className="font-bold text-[#064D25]">{title}</h2>
+                    <h2 className="font-bold text-primary-dark">{title}</h2>
                     <p className="mt-1 text-xs text-gray-500">{company}</p>
                     <p className="mt-2 text-xs text-gray-600">📍 {location}</p>
                     <div className="mt-3 flex items-center justify-between">
                       <span className="text-[11px] text-gray-400">Publié récemment</span>
-                      <button className="rounded-md bg-[#087333] px-3 py-1.5 text-xs font-bold text-white" type="button">Voir l'offre</button>
+                      <button className="rounded-md bg-primary px-3 py-1.5 text-xs font-bold text-white" type="button">Voir l'offre</button>
                     </div>
                   </div>
                 </article>

@@ -52,17 +52,17 @@ export function Services() {
                 key={service.title}
                 className="rounded-2xl border border-gray-100 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-green-50 text-[#087333]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-green-50 text-primary">
                   <Icon size={24} />
                 </div>
-                <h3 className="mt-5 text-lg font-bold text-[#064D25]">{service.title}</h3>
+                <h3 className="mt-5 text-lg font-bold text-primary-dark">{service.title}</h3>
                 <p className="mt-3 text-sm leading-6 text-gray-600">{service.text}</p>
               </article>
             );
           })}
         </div>
         <div className="mt-8 text-center">
-          <Link href="/services" className="font-bold text-[#087333] hover:text-[#064D25]">
+          <Link href="/services" className="font-bold text-primary hover:text-primary-dark">
             Découvrir tous nos services →
           </Link>
         </div>

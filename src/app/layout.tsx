@@ -19,10 +19,6 @@ export const metadata: Metadata = {
   },
   description:
     "Agence Nationale Pour la Promotion de l'Emploi du Niger - offres d'emploi, accompagnement et services aux demandeurs d'emploi.",
-  icons: {
-    icon: "/anpe-favicon.png",
-    apple: "/anpe-favicon.png",
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

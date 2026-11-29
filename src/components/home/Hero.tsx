@@ -6,7 +6,7 @@ import { Container } from "@/components/common/Container";
 
 export function Hero() {
   return (
-    <section className="overflow-hidden bg-[#087333] text-white">
+    <section className="overflow-hidden bg-primary text-white">
       <Container className="grid min-h-[430px] items-stretch lg:grid-cols-[52%_48%]">
         <div className="flex max-w-2xl flex-col justify-center py-12">
           <h1 className="max-w-xl text-4xl font-extrabold leading-[1.08] sm:text-5xl">
@@ -23,7 +23,7 @@ export function Hero() {
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/offres"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#F28C18] px-5 text-sm font-bold"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent px-5 text-sm font-bold"
             >
               Rechercher un emploi
               <ArrowRight size={18} />

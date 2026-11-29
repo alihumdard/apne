@@ -6,7 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 
 export function Header() {
   return (
-    <header className="relative z-50 bg-[#064D25] text-white">
+    <header className="relative z-50 bg-primary-dark text-white">
       <div className="hidden border-b border-gray-100 bg-white md:block">
         <Container className="flex h-9 items-center justify-between text-xs text-gray-600">
           <span>Agence Nationale Pour la Promotion de l'Emploi</span>
@@ -20,7 +20,7 @@ export function Header() {
         <Link href="/" className="flex items-center gap-3" aria-label="ANPE Niger - Accueil">
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white">
             <Image
-              src="/anpe-logo.jpg"
+              src="/anpe-logo.png"
               alt=""
               width={52}
               height={52}
@@ -44,7 +44,7 @@ export function Header() {
             </Link>
             <Link
               href="/inscription"
-              className="rounded-lg bg-[#087333] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#064D25]"
+              className="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark"
             >
               Créer un compte
             </Link>

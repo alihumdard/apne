@@ -1,23 +1,116 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   Layer 1 — raw palette.
+   The ONLY place in the codebase where hex literals are allowed. Nothing
+   outside this block may name a colour value; see Layer 2.
+   ========================================================================= */
 :root {
-  --background: #ffffff;
-  --foreground: #1f2937;
-  --primary: #087333;
-  --primary-dark: #064d25;
-  --secondary: #f28c18;
-  --status-green: #087333;
-  --status-orange: #f28c18;
-  --status-red: #c73e1d;
-  --status-blue: #4d8bc9;
+  --anpe-green-900: #064d25;
+  --anpe-green-700: #087333;
+  --anpe-green-50: #e6f2ea;
+
+  --anpe-orange-500: #f28c18;
+  --anpe-orange-600: #d97912;
+  --anpe-orange-50: #fef3e6;
+
+  --anpe-blue-500: #4d8bc9;
+  --anpe-blue-50: #eaf2fa;
+
+  --anpe-red-600: #c73e1d;
+  --anpe-red-50: #fbeae6;
+
+  --anpe-grey-900: #1f2937;
+  --anpe-grey-600: #4b5563;
+  --anpe-grey-400: #9ca3af;
+  --anpe-grey-200: #e5e7eb;
+  --anpe-grey-100: #f0f2f1;
+  --anpe-grey-50: #f3f5f4;
+  --anpe-white: #ffffff;
 }
 
+/* ============================================================================
+   Layer 2 — semantic aliases.
+   Components name a ROLE, never a palette entry. Adding dark mode later means
+   overriding only this block.
+   ========================================================================= */
+:root {
+  --background: var(--anpe-white);
+  --foreground: var(--anpe-grey-900);
+  --muted-foreground: var(--anpe-grey-600);
+
+  --primary: var(--anpe-green-700);
+  --primary-dark: var(--anpe-green-900);
+  --primary-foreground: var(--anpe-white);
+  --primary-subtle: var(--anpe-green-50);
+
+  --accent: var(--anpe-orange-500);
+  --accent-hover: var(--anpe-orange-600);
+  --accent-foreground: var(--anpe-white);
+  --accent-subtle: var(--anpe-orange-50);
+
+  --surface: var(--anpe-white);
+  --canvas: var(--anpe-grey-50);
+  --border: var(--anpe-grey-200);
+  --border-subtle: var(--anpe-grey-100);
+
+  --sidebar: var(--anpe-green-900);
+  --sidebar-foreground: var(--anpe-white);
+  --sidebar-active: var(--anpe-orange-500);
+
+  /* Status tones — see config/statuses.ts for the mapping to each domain. */
+  --status-success: var(--anpe-green-700); /* Validé / Actif / Approuvé   */
+  --status-success-subtle: var(--anpe-green-50);
+  --status-pending: var(--anpe-orange-500); /* En attente / En cours      */
+  --status-pending-subtle: var(--anpe-orange-50);
+  --status-danger: var(--anpe-red-600); /* Rejeté / Expiré                */
+  --status-danger-subtle: var(--anpe-red-50);
+  --status-info: var(--anpe-blue-500); /* En étude                        */
+  --status-info-subtle: var(--anpe-blue-50);
+  --status-muted: var(--anpe-grey-400); /* Hors ligne / Désactivé /
+                                            Brouillon / Archivée          */
+  --status-muted-subtle: var(--anpe-grey-100);
+}
+
+/* ============================================================================
+   Layer 3 — Tailwind theme mapping. Exposes Layer 2 as utilities:
+   bg-primary, text-status-pending, bg-sidebar-active, ...
+   ========================================================================= */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
-  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-subtle: var(--primary-subtle);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-subtle: var(--accent-subtle);
+
+  --color-surface: var(--surface);
+  --color-canvas: var(--canvas);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-active: var(--sidebar-active);
+
+  --color-status-success: var(--status-success);
+  --color-status-success-subtle: var(--status-success-subtle);
+  --color-status-pending: var(--status-pending);
+  --color-status-pending-subtle: var(--status-pending-subtle);
+  --color-status-danger: var(--status-danger);
+  --color-status-danger-subtle: var(--status-danger-subtle);
+  --color-status-info: var(--status-info);
+  --color-status-info-subtle: var(--status-info-subtle);
+  --color-status-muted: var(--status-muted);
+  --color-status-muted-subtle: var(--status-muted-subtle);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

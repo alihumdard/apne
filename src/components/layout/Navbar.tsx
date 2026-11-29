@@ -33,7 +33,7 @@ export function Navbar() {
           <Link
             key={link.href}
             href={link.href}
-            className="text-sm font-semibold text-white transition hover:text-[#F28C18]"
+            className="text-sm font-semibold text-white transition hover:text-accent"
           >
             {link.label}
           </Link>
@@ -58,14 +58,14 @@ export function Navbar() {
             ))}
             <Link
               href="/connexion"
-              className="mt-4 text-center text-sm font-semibold text-[#087333]"
+              className="mt-4 text-center text-sm font-semibold text-primary"
               onClick={() => setOpen(false)}
             >
               Connexion
             </Link>
             <Link
               href="/inscription"
-              className="mt-2 rounded-lg bg-[#087333] px-4 py-3 text-center text-sm font-semibold text-white"
+              className="mt-2 rounded-lg bg-primary px-4 py-3 text-center text-sm font-semibold text-white"
               onClick={() => setOpen(false)}
             >
               Créer un compte
