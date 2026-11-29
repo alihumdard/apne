@@ -1,5 +1,6 @@
 import { ApiError } from "@/lib/api/errors";
 import type { ListParams } from "@/lib/api/types";
+import { verifyCard } from "@/mocks/handlers/cards";
 import {
   getOffer,
   getOfferFacets,
@@ -61,6 +62,11 @@ const routes: Route[] = [
     method: "GET",
     pattern: /^\/offers$/,
     handle: ({ params }) => listOffers(params),
+  },
+  {
+    method: "GET",
+    pattern: /^\/verify\/([^/]+)$/,
+    handle: ({ match }) => ({ data: verifyCard(decodeURIComponent(match[1])) }),
   },
 ];
 

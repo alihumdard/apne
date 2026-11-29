@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+
+import { AuthLayout } from "@/features/auth/components/AuthLayout";
+import { RegistrationForm } from "@/features/auth/components/RegistrationForm";
 
 export const metadata: Metadata = {
   title: "Créer un compte",
 };
 
-export default function InscriptionPage() {
+/** S05 — public registration. */
+export default async function InscriptionPage() {
+  const t = await getTranslations("auth");
+
   return (
-    <main className="mx-auto max-w-md px-4 py-16">
-      <h1 className="text-3xl font-bold text-primary-dark">Créer un compte</h1>
-      <p className="mt-4 text-gray-600">
-        Inscrivez-vous pour accéder aux offres et aux services ANPE.
-      </p>
-    </main>
+    <AuthLayout title={t("registerTitle")}>
+      <RegistrationForm />
+    </AuthLayout>
   );
 }

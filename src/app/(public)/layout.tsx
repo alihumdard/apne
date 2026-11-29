@@ -1,14 +1,18 @@
 import type { ReactNode } from "react";
 
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
+import { PublicFooter } from "@/components/shared/public/PublicFooter";
+import { PublicHeader } from "@/components/shared/public/PublicHeader";
 
+/**
+ * Public shell. The single <main> lives here; pages return sections, so the
+ * document has exactly one main landmark.
+ */
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
-    <>
-      <Header />
-      <div className="min-h-[calc(100vh-12rem)]">{children}</div>
-      <Footer />
-    </>
+    <div className="flex min-h-screen flex-col">
+      <PublicHeader />
+      <main className="flex-1">{children}</main>
+      <PublicFooter />
+    </div>
   );
 }

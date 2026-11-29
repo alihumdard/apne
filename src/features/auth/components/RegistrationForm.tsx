@@ -1,0 +1,434 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Building2, Info, UserPlus } from "lucide-react";
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+
+import { CheckboxField } from "@/components/shared/CheckboxField";
+import { FormField } from "@/components/shared/FormField";
+import { PasswordInput } from "@/components/shared/PasswordInput";
+import { SelectField } from "@/components/shared/SelectField";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { REGIONS } from "@/config/roles";
+import {
+  employerRegistrationSchema,
+  jobSeekerRegistrationSchema,
+  type EmployerRegistrationValues,
+  type JobSeekerRegistrationValues,
+} from "@/features/auth/schemas";
+import { cn } from "@/lib/utils";
+import { SECTORS } from "@/types/offers";
+
+type Tab = "demandeur" | "employeur";
+
+/** S05 — public registration, job seeker or employer. */
+export function RegistrationForm() {
+  const t = useTranslations("auth");
+  const [tab, setTab] = useState<Tab>("demandeur");
+
+  return (
+    <div className="mx-auto w-full max-w-xl">
+      <div className="flex items-center gap-3">
+        <span className="flex size-11 items-center justify-center rounded-xl bg-primary-subtle text-primary">
+          <UserPlus className="size-5" aria-hidden="true" />
+        </span>
+        <p className="text-xl font-extrabold text-primary-dark">
+          {t("registerTitle")}
+        </p>
+      </div>
+      <p className="mt-2 text-sm text-muted-foreground">
+        {t("registerSubtitle")}
+      </p>
+
+      <div
+        role="tablist"
+        aria-label={t("registerTitle")}
+        className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-canvas p-1"
+      >
+        {(
+          [
+            { id: "demandeur", label: t("tabJobSeeker"), icon: UserPlus },
+            { id: "employeur", label: t("tabEmployer"), icon: Building2 },
+          ] as const
+        ).map((item) => {
+          const Icon = item.icon;
+          const isSelected = tab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              id={`tab-${item.id}`}
+              aria-selected={isSelected}
+              aria-controls={`panel-${item.id}`}
+              onClick={() => setTab(item.id)}
+              className={cn(
+                "flex h-11 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-colors",
+                "focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none",
+                isSelected
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-surface",
+              )}
+            >
+              <Icon className="size-4" aria-hidden="true" />
+              {item.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        role="tabpanel"
+        id={`panel-${tab}`}
+        aria-labelledby={`tab-${tab}`}
+        className="mt-5"
+      >
+        {tab === "demandeur" ? <JobSeekerFields /> : <EmployerFields />}
+      </div>
+
+      <p className="mt-5 text-center text-sm text-muted-foreground">
+        {t("alreadyHaveAccount")}{" "}
+        <Link
+          href="/connexion"
+          className="rounded-sm font-semibold text-primary hover:text-primary-dark focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+        >
+          {t("signIn")}
+        </Link>
+      </p>
+    </div>
+  );
+}
+
+/** Notice that an ANPE counsellor validates the account (architecture §6.1). */
+function ValidationNotice() {
+  const t = useTranslations("auth");
+  return (
+    <p className="flex items-start gap-2 rounded-lg bg-status-info-subtle px-3 py-2.5 text-sm text-status-info">
+      <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+      {t("validationNotice")}
+    </p>
+  );
+}
+
+function SubmittedNotice() {
+  const t = useTranslations("auth");
+  return (
+    <p
+      role="status"
+      className="rounded-lg bg-status-success-subtle px-3 py-2.5 text-sm text-status-success"
+    >
+      {t("demoNotice")}
+    </p>
+  );
+}
+
+function JobSeekerFields() {
+  const t = useTranslations("auth");
+  const [submitted, setSubmitted] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors },
+  } = useForm<JobSeekerRegistrationValues>({
+    resolver: zodResolver(jobSeekerRegistrationSchema),
+  });
+
+  return (
+    <form
+      onSubmit={handleSubmit(() => setSubmitted(true))}
+      className="space-y-4"
+      noValidate
+    >
+      <div className="grid gap-4 sm:grid-cols-2">
+        <FormField label={t("lastName")} error={errors.nom?.message} required>
+          {(field) => (
+            <Input {...field} {...register("nom")} autoComplete="family-name" />
+          )}
+        </FormField>
+        <FormField
+          label={t("firstName")}
+          error={errors.prenom?.message}
+          required
+        >
+          {(field) => (
+            <Input {...field} {...register("prenom")} autoComplete="given-name" />
+          )}
+        </FormField>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <FormField
+          label={t("birthDate")}
+          error={errors.date_naissance?.message}
+          required
+        >
+          {(field) => (
+            <Input {...field} {...register("date_naissance")} type="date" />
+          )}
+        </FormField>
+        <SelectField
+          control={control}
+          name="sexe"
+          label={t("sex")}
+          placeholder={t("selectSex")}
+          error={errors.sexe?.message}
+          required
+          options={[
+            { value: "masculin", label: t("sexMale") },
+            { value: "feminin", label: t("sexFemale") },
+          ]}
+        />
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <FormField
+          label={t("phone")}
+          error={errors.telephone?.message}
+          required
+        >
+          {(field) => (
+            <Input
+              {...field}
+              {...register("telephone")}
+              type="tel"
+              autoComplete="tel"
+              placeholder={t("phonePlaceholder")}
+            />
+          )}
+        </FormField>
+        <FormField label={t("email")} error={errors.email?.message} required>
+          {(field) => (
+            <Input
+              {...field}
+              {...register("email")}
+              type="email"
+              autoComplete="email"
+              placeholder={t("emailPlaceholder")}
+            />
+          )}
+        </FormField>
+      </div>
+
+      <SelectField
+        control={control}
+        name="region_code"
+        label={t("region")}
+        placeholder={t("selectRegion")}
+        error={errors.region_code?.message}
+        required
+        options={REGIONS.map((region) => ({
+          value: region.code,
+          label: region.name,
+        }))}
+      />
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <FormField
+          label={t("password")}
+          error={errors.password?.message}
+          required
+        >
+          {(field) => (
+            <PasswordInput
+              {...field}
+              {...register("password")}
+              autoComplete="new-password"
+            />
+          )}
+        </FormField>
+        <FormField
+          label={t("confirmPassword")}
+          error={errors.password_confirmation?.message}
+          required
+        >
+          {(field) => (
+            <PasswordInput
+              {...field}
+              {...register("password_confirmation")}
+              autoComplete="new-password"
+            />
+          )}
+        </FormField>
+      </div>
+
+      <CheckboxField
+        control={control}
+        name="accept_terms"
+        label={t("acceptTerms")}
+        error={errors.accept_terms?.message}
+      />
+
+      {submitted ? <SubmittedNotice /> : null}
+
+      <Button type="submit" variant="accent" className="w-full">
+        <UserPlus aria-hidden="true" />
+        {t("submitRegister")}
+      </Button>
+
+      <ValidationNotice />
+    </form>
+  );
+}
+
+function EmployerFields() {
+  const t = useTranslations("auth");
+  const tSectors = useTranslations("sectors");
+  const [submitted, setSubmitted] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors },
+  } = useForm<EmployerRegistrationValues>({
+    resolver: zodResolver(employerRegistrationSchema),
+  });
+
+  return (
+    <form
+      onSubmit={handleSubmit(() => setSubmitted(true))}
+      className="space-y-4"
+      noValidate
+    >
+      <FormField
+        label={t("companyName")}
+        error={errors.raison_sociale?.message}
+        required
+      >
+        {(field) => (
+          <Input
+            {...field}
+            {...register("raison_sociale")}
+            autoComplete="organization"
+            placeholder={t("companyNamePlaceholder")}
+          />
+        )}
+      </FormField>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <FormField label={t("rccm")} error={errors.rccm?.message} required>
+          {(field) => (
+            <Input
+              {...field}
+              {...register("rccm")}
+              placeholder="NI-NIA-2026-B-1234"
+            />
+          )}
+        </FormField>
+        <SelectField
+          control={control}
+          name="secteur"
+          label={t("sector")}
+          placeholder={t("selectSector")}
+          error={errors.secteur?.message}
+          required
+          options={SECTORS.map((sector) => ({
+            value: sector,
+            label: tSectors(sector),
+          }))}
+        />
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <SelectField
+          control={control}
+          name="region_code"
+          label={t("region")}
+          placeholder={t("selectRegion")}
+          error={errors.region_code?.message}
+          required
+          options={REGIONS.map((region) => ({
+            value: region.code,
+            label: region.name,
+          }))}
+        />
+        <FormField
+          label={t("representative")}
+          error={errors.representant?.message}
+          required
+        >
+          {(field) => <Input {...field} {...register("representant")} />}
+        </FormField>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <FormField label={t("email")} error={errors.email?.message} required>
+          {(field) => (
+            <Input
+              {...field}
+              {...register("email")}
+              type="email"
+              autoComplete="email"
+              placeholder={t("emailPlaceholder")}
+            />
+          )}
+        </FormField>
+        <FormField
+          label={t("phone")}
+          error={errors.telephone?.message}
+          required
+        >
+          {(field) => (
+            <Input
+              {...field}
+              {...register("telephone")}
+              type="tel"
+              placeholder={t("phonePlaceholder")}
+            />
+          )}
+        </FormField>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <FormField
+          label={t("password")}
+          error={errors.password?.message}
+          required
+        >
+          {(field) => (
+            <PasswordInput
+              {...field}
+              {...register("password")}
+              autoComplete="new-password"
+            />
+          )}
+        </FormField>
+        <FormField
+          label={t("confirmPassword")}
+          error={errors.password_confirmation?.message}
+          required
+        >
+          {(field) => (
+            <PasswordInput
+              {...field}
+              {...register("password_confirmation")}
+              autoComplete="new-password"
+            />
+          )}
+        </FormField>
+      </div>
+
+      <CheckboxField
+        control={control}
+        name="accept_terms"
+        label={t("acceptTerms")}
+        error={errors.accept_terms?.message}
+      />
+
+      {submitted ? <SubmittedNotice /> : null}
+
+      <Button type="submit" variant="accent" className="w-full">
+        <Building2 aria-hidden="true" />
+        {t("submitRegister")}
+      </Button>
+
+      <ValidationNotice />
+    </form>
+  );
+}
