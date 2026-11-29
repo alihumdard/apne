@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  /**
+   * Cache Components stays on for the public zone, where prerendering serves
+   * the "pages under 3s on 3G/4G" requirement. The authenticated zone renders
+   * client-side, so it carries no prerender obligation.
+   */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -14,4 +19,6 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
+export default withNextIntl(nextConfig);

@@ -1,0 +1,198 @@
+{
+  "common": {
+    "search": "Rechercher",
+    "searchPlaceholder": "Rechercher...",
+    "filters": "Filtres",
+    "resetFilters": "Réinitialiser les filtres",
+    "all": "Tous",
+    "allFeminine": "Toutes",
+    "actions": "Actions",
+    "details": "Détails",
+    "view": "Voir",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "close": "Fermer",
+    "back": "Retour",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "loading": "Chargement...",
+    "notifications": "Notifications",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "exportExcel": "Exporter (Excel)",
+    "exportPdf": "Exporter (PDF)",
+    "download": "Télécharger",
+    "print": "Imprimer",
+    "sendByEmail": "Envoyer par e-mail",
+    "region": "Région",
+    "period": "Période",
+    "status": "Statut",
+    "sector": "Secteur",
+    "date": "Date",
+    "name": "Nom",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "role": "Rôle",
+    "office": "Bureau",
+    "required": "Obligatoire",
+    "optional": "Facultatif",
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "table": {
+    "noResults": "Aucun résultat",
+    "noResultsHint": "Modifiez vos filtres ou votre recherche.",
+    "error": "Impossible de charger les données.",
+    "retry": "Réessayer",
+    "rowsPerPage": "Lignes par page",
+    "showing": "Affichage de {from} à {to} sur {total}",
+    "page": "Page {page} sur {last}",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante",
+    "sortAscending": "Trier par ordre croissant",
+    "sortDescending": "Trier par ordre décroissant"
+  },
+  "nav": {
+    "public": {
+      "home": "Accueil",
+      "offers": "Offres d'emploi",
+      "employers": "Employeurs",
+      "card": "Carte ANPE",
+      "visas": "Visas de travail",
+      "contact": "Contact",
+      "login": "Se connecter",
+      "register": "S'inscrire"
+    },
+    "jobSeeker": {
+      "dashboard": "Tableau de bord",
+      "profile": "Mon profil & CV",
+      "documents": "Mes documents",
+      "recommended": "Offres recommandées",
+      "applications": "Mes candidatures",
+      "card": "Ma carte ANPE",
+      "settings": "Paramètres"
+    },
+    "employer": {
+      "dashboard": "Tableau de bord",
+      "company": "Mon entreprise",
+      "offers": "Mes offres",
+      "candidates": "Candidats",
+      "visas": "Visas de travail",
+      "settings": "Paramètres"
+    },
+    "staff": {
+      "dashboard": "Tableau de bord",
+      "jobSeekers": "Demandeurs d'emploi",
+      "employers": "Employeurs",
+      "offers": "Offres d'emploi",
+      "applications": "Candidatures",
+      "cards": "Carte ANPE (QR)",
+      "visas": "Visas de travail",
+      "validation": "File de validation",
+      "supervision": "Supervision",
+      "statistics": "Statistiques",
+      "administration": "Administration"
+    },
+    "sidebarLabel": "Navigation principale",
+    "breadcrumbLabel": "Fil d'Ariane",
+    "logout": "Déconnexion"
+  },
+  "roles": {
+    "administrateur": "Administrateur",
+    "directeur": "Directeur",
+    "conseiller": "Conseiller ANPE",
+    "agent_visas": "Agent instructeur visas",
+    "representant_ministeriel": "Représentant ministériel",
+    "demandeur": "Demandeur d'emploi",
+    "employeur": "Employeur"
+  },
+  "devTools": {
+    "title": "Aperçu des rôles",
+    "description": "Outil de développement : prévisualisez la plateforme avec un autre profil.",
+    "role": "Rôle",
+    "region": "Région",
+    "nationalScope": "Portée nationale"
+  },
+  "status": {
+    "offer": {
+      "brouillon": "Brouillon",
+      "en_attente": "En attente de validation",
+      "publiee": "Publiée",
+      "suspendue": "Suspendue",
+      "cloturee": "Clôturée",
+      "archivee": "Archivée"
+    },
+    "application": {
+      "recue": "Reçue",
+      "preselectionnee": "Présélectionnée",
+      "entretien": "Entretien",
+      "retenue": "Retenue",
+      "rejetee": "Rejetée"
+    },
+    "account": {
+      "en_attente": "En attente",
+      "valide": "Validé",
+      "rejete": "Rejeté",
+      "desactive": "Désactivé"
+    },
+    "card": {
+      "active": "Active",
+      "suspendue": "Suspendue",
+      "revoquee": "Révoquée"
+    },
+    "visa": {
+      "en_cours": "En cours",
+      "approuve": "Approuvé",
+      "rejete": "Rejeté",
+      "complements_requis": "Compléments requis"
+    },
+    "agent": {
+      "en_ligne": "En ligne",
+      "inactif": "Inactif",
+      "hors_ligne": "Hors ligne"
+    },
+    "document": {
+      "verifie": "Vérifié",
+      "en_attente": "En attente",
+      "rejete": "Rejeté",
+      "a_fournir": "À fournir"
+    }
+  },
+  "visa": {
+    "steps": {
+      "depot": "Dépôt de la demande",
+      "controle_pieces": "Contrôle des pièces",
+      "instruction_anpe": "Instruction ANPE",
+      "avis_travail": "Avis Ministère du Travail",
+      "avis_interieur": "Avis Ministère de l'Intérieur",
+      "decision_finale": "Décision finale",
+      "delivrance": "Délivrance du visa"
+    },
+    "sla": {
+      "remaining": "Délai : {days} jour(s) restant(s)",
+      "overdue": "En retard de {days} jour(s)",
+      "target": "Délai cible : {days} jour(s)"
+    }
+  },
+  "matching": {
+    "score": "Score de correspondance",
+    "criteria": {
+      "competences": "Compétences",
+      "experience": "Expérience",
+      "localisation": "Localisation",
+      "diplome": "Diplôme",
+      "disponibilite": "Disponibilité"
+    }
+  },
+  "errors": {
+    "title": "Une erreur est survenue",
+    "description": "Impossible d'afficher cette page. Réessayez ou revenez à l'accueil.",
+    "retry": "Réessayer",
+    "backHome": "Retour à l'accueil",
+    "notFoundTitle": "Page introuvable",
+    "notFoundDescription": "La page que vous recherchez n'existe pas ou a été déplacée."
+  }
+}

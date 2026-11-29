@@ -198,6 +198,21 @@ export const staffNav: readonly NavItem[] = [
   },
 ];
 
+/**
+ * Nav sets keyed by zone.
+ *
+ * Client components look the set up by key rather than receiving it as a prop:
+ * a NavItem holds an icon *component*, which React cannot serialise across the
+ * server/client boundary.
+ */
+export const NAV_SETS = {
+  staff: () => staffNav,
+  jobSeeker: () => jobSeekerNav,
+  employer: () => employerNav,
+} as const;
+
+export type NavKey = keyof typeof NAV_SETS;
+
 export function visibleNav(items: readonly NavItem[], role: Role) {
   return items.filter((item) => item.roles.includes(role));
 }

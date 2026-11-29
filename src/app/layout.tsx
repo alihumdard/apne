@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
+
+import { Providers } from "@/app/providers";
+import { siteSettings } from "@/config/settings";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,11 +18,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "ANPE Niger",
-    template: "%s | ANPE Niger",
+    default: `${siteSettings.agencyShortName} ${siteSettings.country}`,
+    template: `%s | ${siteSettings.agencyShortName} ${siteSettings.country}`,
   },
-  description:
-    "Agence Nationale Pour la Promotion de l'Emploi du Niger - offres d'emploi, accompagnement et services aux demandeurs d'emploi.",
+  description: `${siteSettings.agencyName} — offres d'emploi, accompagnement et services aux demandeurs d'emploi.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -27,7 +30,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="fr"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <NextIntlClientProvider>
+          <Providers>{children}</Providers>
+        </NextIntlClientProvider>
+      </body>
     </html>
   );
 }

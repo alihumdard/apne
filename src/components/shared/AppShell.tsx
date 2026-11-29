@@ -1,0 +1,90 @@
+"use client";
+
+import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useEffect, useState, type ReactNode } from "react";
+
+import { AppSidebar } from "@/components/shared/AppSidebar";
+import { AppTopbar } from "@/components/shared/AppTopbar";
+import { RoleSwitcher } from "@/features/auth/RoleSwitcher";
+import { Button } from "@/components/ui/button";
+import type { NavKey } from "@/config/navigation";
+
+/**
+ * Layout shell for the three authenticated zones.
+ *
+ * The sidebar is fixed from `lg` up and becomes an overlay drawer below it,
+ * so the staff workspace stays usable on a tablet in a regional office.
+ *
+ * Takes a `navKey` rather than the nav array: server layouts render this, and
+ * a NavItem carries an icon component that cannot cross the boundary.
+ */
+export function AppShell({
+  navKey,
+  subtitle,
+  children,
+}: {
+  navKey: NavKey;
+  subtitle?: string;
+  children: ReactNode;
+}) {
+  const t = useTranslations();
+  const [isDrawerOpen, setDrawerOpen] = useState(false);
+
+  // Escape closes the drawer; body scroll is locked while it is open.
+  useEffect(() => {
+    if (!isDrawerOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDrawerOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [isDrawerOpen]);
+
+  return (
+    <div className="min-h-screen bg-canvas">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden lg:block">
+        <AppSidebar navKey={navKey} subtitle={subtitle} />
+      </aside>
+
+      {isDrawerOpen ? (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <button
+            type="button"
+            className="absolute inset-0 bg-foreground/50"
+            onClick={() => setDrawerOpen(false)}
+            aria-label={t("common.closeMenu")}
+          />
+          <div className="absolute inset-y-0 left-0 shadow-xl">
+            <AppSidebar
+              navKey={navKey}
+              subtitle={subtitle}
+              onNavigate={() => setDrawerOpen(false)}
+            />
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setDrawerOpen(false)}
+              aria-label={t("common.closeMenu")}
+              className="absolute top-3 right-3 text-sidebar-foreground hover:bg-sidebar-foreground/10"
+            >
+              <X className="size-5" aria-hidden="true" />
+            </Button>
+          </div>
+        </div>
+      ) : null}
+
+      <div className="lg:pl-64">
+        <AppTopbar onOpenSidebar={() => setDrawerOpen(true)} />
+        <div className="border-b border-border bg-surface px-4 py-2 md:hidden">
+          <RoleSwitcher />
+        </div>
+        <main className="p-4 sm:p-6">{children}</main>
+      </div>
+    </div>
+  );
+}
