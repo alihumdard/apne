@@ -1,6 +1,22 @@
 import { ApiError } from "@/lib/api/errors";
 import type { ListParams } from "@/lib/api/types";
+import {
+  getApplication,
+  listApplications,
+} from "@/mocks/handlers/applications";
 import { verifyCard } from "@/mocks/handlers/cards";
+import {
+  getCurrentEmployer,
+  getEmployerDashboard,
+  getEmployerUsers,
+} from "@/mocks/handlers/employers";
+import {
+  getCurrentJobSeeker,
+  getJobSeeker,
+  getJobSeekerDashboard,
+  listJobSeekers,
+  listRecommendedOffers,
+} from "@/mocks/handlers/jobSeekers";
 import {
   getOffer,
   getOfferFacets,
@@ -8,6 +24,7 @@ import {
   listPublicOffers,
   listSimilarOffers,
 } from "@/mocks/handlers/offers";
+import { getVisa, listVisas } from "@/mocks/handlers/visas";
 
 /**
  * In-process stand-in for the HTTP layer.
@@ -15,9 +32,6 @@ import {
  * Dispatching on the same paths the Laravel API will expose keeps the service
  * modules honest: they are written against real URLs, not against fixture
  * imports, so swapping transports touches only lib/api/client.ts.
- *
- * MSW was considered and rejected — a service worker buys fidelity we do not
- * need (we own both sides) at the cost of dev/prod divergence and SSR setup.
  */
 
 /** Latency so loading and empty states are visible during the demo. */
@@ -31,12 +45,10 @@ type Handler = (context: {
 
 type Route = { method: string; pattern: RegExp; handle: Handler };
 
+/** More specific patterns must come before their generic siblings. */
 const routes: Route[] = [
-  {
-    method: "GET",
-    pattern: /^\/offers\/facets$/,
-    handle: () => getOfferFacets(),
-  },
+  // Offers
+  { method: "GET", pattern: /^\/offers\/facets$/, handle: () => getOfferFacets() },
   {
     method: "GET",
     pattern: /^\/offers\/public$/,
@@ -52,17 +64,85 @@ const routes: Route[] = [
     pattern: /^\/offers\/([^/]+)$/,
     handle: ({ match }) => {
       const offer = getOffer(match[1]);
-      if (!offer) {
-        throw new ApiError(404, { message: "Offre introuvable." });
-      }
+      if (!offer) throw new ApiError(404, { message: "Offre introuvable." });
       return offer;
+    },
+  },
+  { method: "GET", pattern: /^\/offers$/, handle: ({ params }) => listOffers(params) },
+
+  // Job seekers
+  { method: "GET", pattern: /^\/me\/job-seeker$/, handle: () => getCurrentJobSeeker() },
+  {
+    method: "GET",
+    pattern: /^\/job-seekers\/([^/]+)\/recommended-offers$/,
+    handle: ({ match, params }) => listRecommendedOffers(match[1], params),
+  },
+  {
+    method: "GET",
+    pattern: /^\/job-seekers\/([^/]+)\/dashboard$/,
+    handle: ({ match }) => getJobSeekerDashboard(match[1]),
+  },
+  {
+    method: "GET",
+    pattern: /^\/job-seekers\/([^/]+)$/,
+    handle: ({ match }) => {
+      const seeker = getJobSeeker(match[1]);
+      if (!seeker) {
+        throw new ApiError(404, { message: "Demandeur introuvable." });
+      }
+      return seeker;
     },
   },
   {
     method: "GET",
-    pattern: /^\/offers$/,
-    handle: ({ params }) => listOffers(params),
+    pattern: /^\/job-seekers$/,
+    handle: ({ params }) => listJobSeekers(params),
   },
+
+  // Employers
+  { method: "GET", pattern: /^\/me\/employer$/, handle: () => getCurrentEmployer() },
+  {
+    method: "GET",
+    pattern: /^\/employers\/([^/]+)\/dashboard$/,
+    handle: ({ match }) => getEmployerDashboard(match[1]),
+  },
+  {
+    method: "GET",
+    pattern: /^\/employers\/([^/]+)\/users$/,
+    handle: ({ match }) => getEmployerUsers(match[1]),
+  },
+
+  // Applications
+  {
+    method: "GET",
+    pattern: /^\/applications\/([^/]+)$/,
+    handle: ({ match }) => {
+      const application = getApplication(match[1]);
+      if (!application) {
+        throw new ApiError(404, { message: "Candidature introuvable." });
+      }
+      return application;
+    },
+  },
+  {
+    method: "GET",
+    pattern: /^\/applications$/,
+    handle: ({ params }) => listApplications(params),
+  },
+
+  // Work visas
+  {
+    method: "GET",
+    pattern: /^\/visas\/([^/]+)$/,
+    handle: ({ match }) => {
+      const visa = getVisa(match[1]);
+      if (!visa) throw new ApiError(404, { message: "Dossier introuvable." });
+      return visa;
+    },
+  },
+  { method: "GET", pattern: /^\/visas$/, handle: ({ params }) => listVisas(params) },
+
+  // Public card verification
   {
     method: "GET",
     pattern: /^\/verify\/([^/]+)$/,
@@ -82,11 +162,7 @@ export async function mockRequest<T>(
     if (route.method !== method) continue;
     const match = path.match(route.pattern);
     if (match) {
-      return route.handle({
-        params: params ?? {},
-        body,
-        match,
-      }) as T;
+      return route.handle({ params: params ?? {}, body, match }) as T;
     }
   }
 

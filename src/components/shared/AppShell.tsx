@@ -2,7 +2,7 @@
 
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 
 import { AppSidebar } from "@/components/shared/AppSidebar";
 import { AppTopbar } from "@/components/shared/AppTopbar";
@@ -48,7 +48,11 @@ export function AppShell({
   return (
     <div className="min-h-screen bg-canvas">
       <aside className="fixed inset-y-0 left-0 z-40 hidden lg:block">
-        <AppSidebar navKey={navKey} subtitle={subtitle} />
+        {/* AppSidebar reads usePathname() for the active item, which cannot be
+            prerendered. The fallback holds the layout while it streams. */}
+        <Suspense fallback={<SidebarFallback />}>
+          <AppSidebar navKey={navKey} subtitle={subtitle} />
+        </Suspense>
       </aside>
 
       {isDrawerOpen ? (
@@ -87,4 +91,9 @@ export function AppShell({
       </div>
     </div>
   );
+}
+
+/** Holds the sidebar's footprint while the active state streams in. */
+function SidebarFallback() {
+  return <div className="h-full w-64 bg-sidebar" aria-hidden="true" />;
 }

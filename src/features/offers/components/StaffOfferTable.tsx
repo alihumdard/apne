@@ -15,12 +15,18 @@ import { useListParams } from "@/lib/use-list-params";
 import { SECTORS, type JobOffer } from "@/types/offers";
 
 /**
- * Staff offer management (original mockup 05) — the first DataTable consumer.
+ * Offer management table (original mockup 05).
+ *
+ * Shared by the staff workspace and the employer space; passing `employerId`
+ * scopes it to one company's offers.
  */
-export function StaffOfferTable() {
+export function StaffOfferTable({ employerId }: { employerId?: string } = {}) {
   const t = useTranslations();
   const { params, setParams, resetFilters } = useListParams();
-  const { data, isPending, isError, refetch } = useOffers(params);
+  const { data, isPending, isError, refetch } = useOffers({
+    ...params,
+    filter: { ...params.filter, employeur_id: employerId },
+  });
 
   const columns: Column<JobOffer>[] = [
     {
@@ -39,13 +45,17 @@ export function StaffOfferTable() {
         </div>
       ),
     },
-    {
-      key: "employeur",
-      header: t("offers.employer"),
-      cell: (offer) => (
-        <span className="text-sm">{offer.employeur.raison_sociale}</span>
-      ),
-    },
+    ...(employerId
+      ? []
+      : [
+          {
+            key: "employeur",
+            header: t("offers.employer"),
+            cell: (offer: JobOffer) => (
+              <span className="text-sm">{offer.employeur.raison_sociale}</span>
+            ),
+          },
+        ]),
     {
       key: "secteur",
       header: t("common.sector"),

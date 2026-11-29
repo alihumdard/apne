@@ -1,0 +1,344 @@
+"use client";
+
+import { Eye, FileText, Info, Save, Send } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+
+import { FormField } from "@/components/shared/FormField";
+import { SelectField } from "@/components/shared/SelectField";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input, Textarea } from "@/components/ui/input";
+import { REGIONS } from "@/config/roles";
+import { formatDate, formatSalaryRange } from "@/lib/format";
+import { useForm, useWatch } from "react-hook-form";
+import {
+  CONTRACT_TYPES,
+  EDUCATION_LEVELS,
+  EXPERIENCE_LEVELS,
+  SECTORS,
+} from "@/types/offers";
+import { currentEmployer } from "@/mocks/handlers/employers";
+
+type OfferDraft = {
+  intitule: string;
+  secteur: string;
+  region_code: string;
+  type_contrat: string;
+  nombre_postes: number;
+  description: string;
+  competences: string;
+  experience: string;
+  niveau_etudes: string;
+  salaire_min: string;
+  salaire_max: string;
+  date_limite: string;
+};
+
+/**
+ * S14 — publish a job offer, with the live preview beside the form so the
+ * employer sees the card exactly as job seekers will.
+ */
+export function PublishOfferForm() {
+  const t = useTranslations();
+  const [submitted, setSubmitted] = useState<string | null>(null);
+
+  const { register, control, handleSubmit } = useForm<OfferDraft>({
+    defaultValues: {
+      intitule: "",
+      secteur: "numerique",
+      region_code: "niamey",
+      type_contrat: "cdi",
+      nombre_postes: 1,
+      description: "",
+      competences: "",
+      experience: "1_3_ans",
+      niveau_etudes: "licence",
+      salaire_min: "",
+      salaire_max: "",
+      date_limite: "",
+    },
+  });
+
+  // useWatch subscribes to the form store rather than returning a function,
+  // so the live preview re-renders without defeating the React Compiler.
+  const draft = useWatch({ control });
+  const skills = (draft.competences ?? "")
+    .split(",")
+    .map((skill) => skill.trim())
+    .filter(Boolean);
+
+  return (
+    <form
+      onSubmit={handleSubmit(() => setSubmitted("submitted"))}
+      className="grid gap-5 lg:grid-cols-[1fr_380px]"
+      noValidate
+    >
+      <div className="space-y-5">
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              <Info className="size-4" aria-hidden="true" />
+              Informations générales
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-4 sm:grid-cols-2">
+            <FormField label={t("employer.offerTitle")} required className="sm:col-span-2">
+              {(field) => (
+                <Input
+                  {...field}
+                  {...register("intitule")}
+                  placeholder="Technicien informatique"
+                />
+              )}
+            </FormField>
+            <SelectField
+              control={control}
+              name="secteur"
+              label={t("common.sector")}
+              placeholder={t("auth.selectSector")}
+              required
+              options={SECTORS.map((sector) => ({
+                value: sector,
+                label: t(`sectors.${sector}`),
+              }))}
+            />
+            <SelectField
+              control={control}
+              name="region_code"
+              label={t("common.region")}
+              placeholder={t("auth.selectRegion")}
+              required
+              options={REGIONS.map((region) => ({
+                value: region.code,
+                label: region.name,
+              }))}
+            />
+            <SelectField
+              control={control}
+              name="type_contrat"
+              label={t("offers.contractType")}
+              placeholder={t("offers.contractType")}
+              required
+              options={CONTRACT_TYPES.map((type) => ({
+                value: type,
+                label: t(`contractTypes.${type}`),
+              }))}
+            />
+            <FormField label={t("offers.positions")} required>
+              {(field) => (
+                <Input
+                  {...field}
+                  {...register("nombre_postes", { valueAsNumber: true })}
+                  type="number"
+                  min={1}
+                />
+              )}
+            </FormField>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              <FileText className="size-4" aria-hidden="true" />
+              {t("offers.description")}
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <FormField label={t("offers.description")} required>
+              {(field) => (
+                <Textarea
+                  {...field}
+                  {...register("description")}
+                  rows={6}
+                  placeholder="Décrivez le poste, les missions et le contexte."
+                />
+              )}
+            </FormField>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("offers.profile")}</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-4 sm:grid-cols-2">
+            <FormField
+              label={t("offers.skills")}
+              hint="Séparez les compétences par une virgule."
+              required
+              className="sm:col-span-2"
+            >
+              {(field) => (
+                <Input
+                  {...field}
+                  {...register("competences")}
+                  placeholder="Réseaux, Maintenance, Windows"
+                />
+              )}
+            </FormField>
+            <SelectField
+              control={control}
+              name="experience"
+              label={t("offers.experience")}
+              placeholder={t("offers.experience")}
+              required
+              options={EXPERIENCE_LEVELS.map((level) => ({
+                value: level,
+                label: t(`experienceLevels.${level}`),
+              }))}
+            />
+            <SelectField
+              control={control}
+              name="niveau_etudes"
+              label={t("offers.educationLevel")}
+              placeholder={t("offers.educationLevel")}
+              required
+              options={EDUCATION_LEVELS.map((level) => ({
+                value: level,
+                label: t(`educationLevels.${level}`),
+              }))}
+            />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Conditions</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-4 sm:grid-cols-3">
+            <FormField label="Salaire min. (FCFA)">
+              {(field) => (
+                <Input
+                  {...field}
+                  {...register("salaire_min")}
+                  type="number"
+                  placeholder="350000"
+                />
+              )}
+            </FormField>
+            <FormField label="Salaire max. (FCFA)">
+              {(field) => (
+                <Input
+                  {...field}
+                  {...register("salaire_max")}
+                  type="number"
+                  placeholder="450000"
+                />
+              )}
+            </FormField>
+            <FormField label={t("offers.deadline")} required>
+              {(field) => (
+                <Input {...field} {...register("date_limite")} type="date" />
+              )}
+            </FormField>
+          </CardContent>
+        </Card>
+      </div>
+
+      <aside className="space-y-5">
+        <Card className="sticky top-20">
+          <CardHeader>
+            <CardTitle>
+              <Eye className="size-4" aria-hidden="true" />
+              Aperçu de l&apos;offre
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <p className="text-xs text-muted-foreground">
+              Voici comment votre offre apparaîtra aux demandeurs d&apos;emploi.
+            </p>
+
+            <div className="rounded-xl border border-border-subtle p-4">
+              <p className="font-bold text-primary-dark">
+                {draft.intitule || t("employer.offerTitle")}
+              </p>
+              <p className="mt-0.5 text-sm text-muted-foreground">
+                {currentEmployer.raison_sociale}
+              </p>
+
+              <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                <Badge tone="muted">
+                  {REGIONS.find((r) => r.code === draft.region_code)?.name}
+                </Badge>
+                <Badge tone="muted">
+                  {t(`contractTypes.${draft.type_contrat ?? "cdi"}`)}
+                </Badge>
+                <Badge tone="muted">
+                  {draft.nombre_postes ?? 1}{" "}
+                  {(draft.nombre_postes ?? 1) > 1 ? "postes" : "poste"}
+                </Badge>
+              </div>
+
+              <p className="mt-3">
+                <Badge tone="primary">
+                  {formatSalaryRange(
+                    draft.salaire_min ? Number(draft.salaire_min) : null,
+                    draft.salaire_max ? Number(draft.salaire_max) : null,
+                    t("offers.negotiable"),
+                  )}
+                </Badge>
+              </p>
+
+              {draft.description ? (
+                <p className="mt-3 line-clamp-3 text-xs leading-5 text-muted-foreground">
+                  {draft.description}
+                </p>
+              ) : null}
+
+              {skills.length ? (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded bg-primary-subtle px-2 py-0.5 text-[11px] text-primary"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+
+              {draft.date_limite ? (
+                <p className="mt-3 text-xs text-muted-foreground">
+                  {t("offers.deadline")} : {formatDate(draft.date_limite)}
+                </p>
+              ) : null}
+            </div>
+
+            <p className="flex items-start gap-2 rounded-lg bg-status-info-subtle px-3 py-2.5 text-xs text-status-info">
+              <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              L&apos;offre sera validée par un conseiller ANPE avant publication.
+            </p>
+
+            {submitted ? (
+              <p
+                role="status"
+                className="rounded-lg bg-status-success-subtle px-3 py-2.5 text-sm text-status-success"
+              >
+                {t("auth.demoNotice")}
+              </p>
+            ) : null}
+
+            <div className="grid gap-2 sm:grid-cols-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setSubmitted("draft")}
+              >
+                <Save aria-hidden="true" />
+                Brouillon
+              </Button>
+              <Button type="submit" variant="accent">
+                <Send aria-hidden="true" />
+                Soumettre
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </aside>
+    </form>
+  );
+}
