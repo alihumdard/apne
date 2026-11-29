@@ -11,17 +11,17 @@ import { StaffDashboard } from "@/features/stats/components/StaffDashboard";
  * duplicating them; the exports and region/period controls are the same.
  */
 export default async function StatisticsPage() {
-  const t = await getTranslations("nav.staff");
+  const t = await getTranslations();
 
   return (
     <section className="space-y-5">
       <PageHeader
-        title={t("statistics")}
-        subtitle="Indicateurs, répartitions et exports."
+        title={t("nav.staff.statistics")}
+        subtitle={t("staff.statisticsSubtitle")}
         icon={ChartColumn}
         breadcrumb={[
-          { label: t("dashboard"), href: "/espace" },
-          { label: t("statistics") },
+          { label: t("nav.staff.dashboard"), href: "/espace" },
+          { label: t("nav.staff.statistics") },
         ]}
       />
       <Suspense fallback={<Skeleton className="h-96 rounded-xl" />}>

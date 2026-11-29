@@ -47,6 +47,13 @@ export function AppShell({
 
   return (
     <div className="min-h-screen bg-canvas">
+      {/* Lets keyboard users jump past the sidebar and top bar. */}
+      <a
+        href="#contenu"
+        className="sr-only rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[100]"
+      >
+        {t("common.skipToContent")}
+      </a>
       <aside className="fixed inset-y-0 left-0 z-40 hidden lg:block">
         {/* AppSidebar reads usePathname() for the active item, which cannot be
             prerendered. The fallback holds the layout while it streams. */}
@@ -87,7 +94,7 @@ export function AppShell({
         <div className="border-b border-border bg-surface px-4 py-2 md:hidden">
           <RoleSwitcher />
         </div>
-        <main className="p-4 sm:p-6">{children}</main>
+        <main id="contenu" className="p-4 sm:p-6">{children}</main>
       </div>
     </div>
   );

@@ -317,7 +317,7 @@ function EmployerFields() {
             <Input
               {...field}
               {...register("rccm")}
-              placeholder="NI-NIA-2026-B-1234"
+              placeholder={t("rccmPlaceholder")}
             />
           )}
         </FormField>

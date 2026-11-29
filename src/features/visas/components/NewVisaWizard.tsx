@@ -128,10 +128,7 @@ export function NewVisaWizard() {
                               }
                             >
                               <Upload aria-hidden="true" />
-                              {t("common.download").replace(
-                                "Télécharger",
-                                "Téléverser",
-                              )}
+                              {t("common.upload")}
                             </Button>
                           ) : null}
                         </div>

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { SkipLink } from "@/components/shared/SkipLink";
 import { PublicFooter } from "@/components/shared/public/PublicFooter";
 import { PublicHeader } from "@/components/shared/public/PublicHeader";
 
@@ -10,8 +11,9 @@ import { PublicHeader } from "@/components/shared/public/PublicHeader";
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
+      <SkipLink />
       <PublicHeader />
-      <main className="flex-1">{children}</main>
+      <main id="contenu" className="flex-1">{children}</main>
       <PublicFooter />
     </div>
   );

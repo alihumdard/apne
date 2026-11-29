@@ -68,7 +68,11 @@ export function FileUpload({
       </div>
 
       {/* The input stays in the DOM for keyboard and screen-reader users; the
-          button simply forwards the click. */}
+          button simply forwards the click. The label is visually hidden but
+          gives the control its accessible name. */}
+      <label htmlFor={inputId} className="sr-only">
+        {t("browse")}
+      </label>
       <input
         ref={inputRef}
         id={inputId}

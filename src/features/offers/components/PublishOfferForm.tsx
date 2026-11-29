@@ -80,7 +80,7 @@ export function PublishOfferForm() {
           <CardHeader>
             <CardTitle>
               <Info className="size-4" aria-hidden="true" />
-              Informations générales
+              {t("publishOffer.generalInfo")}
             </CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
@@ -89,7 +89,7 @@ export function PublishOfferForm() {
                 <Input
                   {...field}
                   {...register("intitule")}
-                  placeholder="Technicien informatique"
+                  placeholder={t("publishOffer.titlePlaceholder")}
                 />
               )}
             </FormField>
@@ -153,7 +153,7 @@ export function PublishOfferForm() {
                   {...field}
                   {...register("description")}
                   rows={6}
-                  placeholder="Décrivez le poste, les missions et le contexte."
+                  placeholder={t("publishOffer.descriptionPlaceholder")}
                 />
               )}
             </FormField>
@@ -167,7 +167,7 @@ export function PublishOfferForm() {
           <CardContent className="grid gap-4 sm:grid-cols-2">
             <FormField
               label={t("offers.skills")}
-              hint="Séparez les compétences par une virgule."
+              hint={t("publishOffer.skillsHint")}
               required
               className="sm:col-span-2"
             >
@@ -175,7 +175,7 @@ export function PublishOfferForm() {
                 <Input
                   {...field}
                   {...register("competences")}
-                  placeholder="Réseaux, Maintenance, Windows"
+                  placeholder={t("publishOffer.skillsPlaceholder")}
                 />
               )}
             </FormField>
@@ -206,10 +206,10 @@ export function PublishOfferForm() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Conditions</CardTitle>
+            <CardTitle>{t("publishOffer.conditions")}</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-3">
-            <FormField label="Salaire min. (FCFA)">
+            <FormField label={t("publishOffer.salaryMin")}>
               {(field) => (
                 <Input
                   {...field}
@@ -219,7 +219,7 @@ export function PublishOfferForm() {
                 />
               )}
             </FormField>
-            <FormField label="Salaire max. (FCFA)">
+            <FormField label={t("publishOffer.salaryMax")}>
               {(field) => (
                 <Input
                   {...field}
@@ -243,12 +243,12 @@ export function PublishOfferForm() {
           <CardHeader>
             <CardTitle>
               <Eye className="size-4" aria-hidden="true" />
-              Aperçu de l&apos;offre
+              {t("publishOffer.preview")}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <p className="text-xs text-muted-foreground">
-              Voici comment votre offre apparaîtra aux demandeurs d&apos;emploi.
+              {t("publishOffer.previewHint")}
             </p>
 
             <div className="rounded-xl border border-border-subtle p-4">
@@ -267,8 +267,9 @@ export function PublishOfferForm() {
                   {t(`contractTypes.${draft.type_contrat ?? "cdi"}`)}
                 </Badge>
                 <Badge tone="muted">
-                  {draft.nombre_postes ?? 1}{" "}
-                  {(draft.nombre_postes ?? 1) > 1 ? "postes" : "poste"}
+                  {t("publishOffer.positions", {
+                    count: draft.nombre_postes ?? 1,
+                  })}
                 </Badge>
               </div>
 
@@ -310,7 +311,7 @@ export function PublishOfferForm() {
 
             <p className="flex items-start gap-2 rounded-lg bg-status-info-subtle px-3 py-2.5 text-xs text-status-info">
               <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              L&apos;offre sera validée par un conseiller ANPE avant publication.
+              {t("publishOffer.validationNotice")}
             </p>
 
             {submitted ? (
@@ -329,11 +330,11 @@ export function PublishOfferForm() {
                 onClick={() => setSubmitted("draft")}
               >
                 <Save aria-hidden="true" />
-                Brouillon
+                {t("publishOffer.saveDraft")}
               </Button>
               <Button type="submit" variant="accent">
                 <Send aria-hidden="true" />
-                Soumettre
+                {t("publishOffer.submit")}
               </Button>
             </div>
           </CardContent>

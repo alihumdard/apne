@@ -39,11 +39,11 @@ export function AnpeCardView({ card }: { card: AnpeCard }) {
           <div className="flex flex-wrap gap-2">
             <Button variant="accent">
               <Download aria-hidden="true" />
-              {t("downloadCv").replace("mon CV", "ma carte")}
+              {t("downloadCard")}
             </Button>
             <Button variant="outline">
               <Printer aria-hidden="true" />
-              {t("cardTitle").replace("Ma carte ANPE", "Imprimer")}
+              {t("printCard")}
             </Button>
           </div>
         </CardContent>

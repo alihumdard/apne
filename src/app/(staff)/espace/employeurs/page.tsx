@@ -1,9 +1,10 @@
 import { Building2 } from "lucide-react";
+import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 
-import { EmptyState } from "@/components/shared/EmptyState";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmployerTable } from "@/features/employers/components/EmployerTable";
 
 /** Mockup 04 — employer management. */
 export default async function StaffEmployersPage() {
@@ -20,15 +21,9 @@ export default async function StaffEmployersPage() {
           { label: t("employersTitle") },
         ]}
       />
-      <Card>
-        <CardContent>
-          <EmptyState
-            icon={Building2}
-            title={t("employersTitle")}
-            description={t("employersSubtitle")}
-          />
-        </CardContent>
-      </Card>
+      <Suspense fallback={<Skeleton className="h-96 rounded-xl" />}>
+        <EmployerTable />
+      </Suspense>
     </section>
   );
 }

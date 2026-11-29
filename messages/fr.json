@@ -40,7 +40,9 @@
     "required": "Obligatoire",
     "optional": "Facultatif",
     "yes": "Oui",
-    "no": "Non"
+    "no": "Non",
+    "upload": "Téléverser",
+    "skipToContent": "Aller au contenu principal"
   },
   "table": {
     "noResults": "Aucun résultat",
@@ -374,7 +376,9 @@
     "activationSuccess": "Votre compte a été activé avec succès.",
     "activationSuccessHint": "Vous pouvez maintenant vous connecter à votre espace ANPE.",
     "verifyCode": "Vérifier le code",
-    "demoNotice": "Prototype : aucune donnée n'est envoyée et aucun compte n'est créé."
+    "demoNotice": "Prototype : aucune donnée n'est envoyée et aucun compte n'est créé.",
+    "activationCodeValidity": "Code à usage unique, valable {days} jours.",
+    "rccmPlaceholder": "NI-NIA-2026-B-1234"
   },
   "publicPages": {
     "employersTitle": "Espace employeurs",
@@ -559,7 +563,9 @@
     "cardQrText": "En scannant le QR code de cette carte, vous serez redirigé vers la page publique de vérification de l'ANPE, qui confirme son authenticité et son statut.",
     "cardValidMessage": "Votre carte ANPE est valide et vous permet de justifier votre inscription comme demandeur d'emploi.",
     "settingsTitle": "Paramètres",
-    "settingsSubtitle": "Gérez vos préférences et la sécurité de votre compte."
+    "settingsSubtitle": "Gérez vos préférences et la sécurité de votre compte.",
+    "downloadCard": "Télécharger (PDF)",
+    "printCard": "Imprimer"
   },
   "employer": {
     "dashboardTitle": "Tableau de bord",
@@ -682,7 +688,8 @@
     "issuedOn": "Date d'émission",
     "expiresOn": "Validité",
     "holder": "Titulaire",
-    "generateCards": "Générer des cartes"
+    "generateCards": "Générer des cartes",
+    "statisticsSubtitle": "Indicateurs, répartitions et exports."
   },
   "supervision": {
     "title": "Supervision des agents",
@@ -848,5 +855,23 @@
     "favourable": "Avis favorable",
     "unfavourable": "Avis défavorable",
     "approve": "Approuver"
+  },
+  "publishOffer": {
+    "subtitle": "Créez et soumettez une nouvelle offre d'emploi.",
+    "generalInfo": "Informations générales",
+    "titlePlaceholder": "Technicien informatique",
+    "descriptionPlaceholder": "Décrivez le poste, les missions et le contexte.",
+    "skillsPlaceholder": "Réseaux, Maintenance, Windows",
+    "skillsHint": "Séparez les compétences par une virgule.",
+    "conditions": "Conditions",
+    "salaryMin": "Salaire min. (FCFA)",
+    "salaryMax": "Salaire max. (FCFA)",
+    "preview": "Aperçu de l'offre",
+    "previewHint": "Voici comment votre offre apparaîtra aux demandeurs d'emploi.",
+    "validationNotice": "L'offre sera validée par un conseiller ANPE avant publication.",
+    "saveDraft": "Enregistrer le brouillon",
+    "submit": "Soumettre pour validation",
+    "positions": "{count, plural, one {# poste} other {# postes}}",
+    "rccmPlaceholder": "NI-NIA-2026-B-1234"
   }
 }
