@@ -2,10 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { LogIn, Mail, Phone, UserPlus } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 
 import { Container } from "@/components/shared/Container";
 import { PublicNav } from "@/components/shared/public/PublicNav";
 import { Button } from "@/components/ui/button";
+import { publicNav } from "@/config/navigation";
 import { siteSettings } from "@/config/settings";
 
 /**
@@ -63,7 +65,13 @@ export async function PublicHeader() {
 
       <div className="bg-primary-dark text-primary-foreground">
         <Container className="flex h-12 items-center justify-between gap-4">
-          <PublicNav />
+          {/* PublicNav reads usePathname() for the active item, which cannot
+              be prerendered. The fallback renders the same links without the
+              highlight, so the navigation is in the static shell and the
+              active state streams in. */}
+          <Suspense fallback={<PublicNavFallback />}>
+            <PublicNav />
+          </Suspense>
 
           <div className="hidden items-center gap-2 lg:flex">
             <Button
@@ -87,5 +95,34 @@ export async function PublicHeader() {
         </Container>
       </div>
     </header>
+  );
+}
+
+/**
+ * Static stand-in for PublicNav while the pathname-dependent active state
+ * streams in. Renders the same links so navigation works before hydration.
+ */
+async function PublicNavFallback() {
+  const t = await getTranslations();
+
+  return (
+    <nav aria-label={t("nav.sidebarLabel")} className="flex-1">
+      <span
+        className="inline-flex size-11 items-center justify-center lg:hidden"
+        aria-hidden="true"
+      />
+      <ul className="hidden items-center gap-1 lg:flex">
+        {publicNav.map((item) => (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              className="flex h-12 items-center rounded-md px-3 text-sm font-semibold text-primary-foreground/90 hover:bg-primary-foreground/10 focus-visible:ring-2 focus-visible:ring-primary-foreground/60 focus-visible:outline-none"
+            >
+              {t(item.labelKey)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }
