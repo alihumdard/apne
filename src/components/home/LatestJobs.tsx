@@ -1,8 +1,8 @@
 import { ArrowRight, MapPin } from "lucide-react";
 import Link from "next/link";
 
-import { Container } from "@/components/common/Container";
-import { SectionTitle } from "@/components/common/SectionTitle";
+import { Container } from "@/components/shared/Container";
+import { SectionTitle } from "@/components/shared/SectionTitle";
 
 const jobs = [
   { title: "Agent administratif", company: "Entreprise partenaire", location: "Niamey", salary: "150 000 FCFA" },

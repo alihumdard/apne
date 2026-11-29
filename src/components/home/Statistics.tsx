@@ -1,6 +1,6 @@
 import { BriefcaseBusiness, Building2, GraduationCap, Handshake, Target, Users } from "lucide-react";
 
-import { Container } from "@/components/common/Container";
+import { Container } from "@/components/shared/Container";
 
 const statistics = [
   { icon: BriefcaseBusiness, value: "1 250+", label: "Offres disponibles" },

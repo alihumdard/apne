@@ -20,6 +20,13 @@ export function useListParams(defaults?: Partial<ListParams>) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  // Callers pass an object literal, whose identity changes every render. Only
+  // the values matter, so memoise on those to keep `params` stable.
+  const defaultPerPage = defaults?.per_page ?? DEFAULT_PER_PAGE;
+  const defaultSort = defaults?.sort;
+  const defaultFilter = defaults?.filter;
+  const defaultFilterKey = JSON.stringify(defaultFilter ?? {});
+
   const params = useMemo<ListParams>(() => {
     const filter: Record<string, string> = {};
     for (const [key, value] of searchParams.entries()) {
@@ -30,15 +37,15 @@ export function useListParams(defaults?: Partial<ListParams>) {
 
     return {
       page: Number(searchParams.get("page")) || 1,
-      per_page:
-        Number(searchParams.get("per_page")) ||
-        defaults?.per_page ||
-        DEFAULT_PER_PAGE,
-      sort: searchParams.get("sort") ?? defaults?.sort ?? undefined,
+      per_page: Number(searchParams.get("per_page")) || defaultPerPage,
+      sort: searchParams.get("sort") ?? defaultSort ?? undefined,
       search: searchParams.get("search") ?? undefined,
-      filter: { ...defaults?.filter, ...filter },
+      filter: { ...defaultFilter, ...filter },
     };
-  }, [searchParams, defaults]);
+    // defaultFilterKey stands in for defaultFilter, which is a new object each
+    // render; eslint cannot see that the key covers it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams, defaultPerPage, defaultSort, defaultFilterKey]);
 
   const setParams = useCallback(
     (next: Partial<ListParams>) => {
@@ -50,7 +57,10 @@ export function useListParams(defaults?: Partial<ListParams>) {
 
       const query = new URLSearchParams();
       if (merged.page && merged.page > 1) query.set("page", String(merged.page));
-      if (merged.per_page && merged.per_page !== DEFAULT_PER_PAGE) {
+      // Compare against the caller's default, not the global one: a screen
+      // using per_page 8 would otherwise drop it from the URL and silently
+      // reset to 10 on the next filter change.
+      if (merged.per_page && merged.per_page !== defaultPerPage) {
         query.set("per_page", String(merged.per_page));
       }
       if (merged.sort) query.set("sort", merged.sort);
@@ -66,7 +76,7 @@ export function useListParams(defaults?: Partial<ListParams>) {
         scroll: false,
       });
     },
-    [params, pathname, router],
+    [params, pathname, router, defaultPerPage],
   );
 
   const resetFilters = useCallback(() => {

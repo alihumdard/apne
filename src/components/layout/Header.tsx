@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { Container } from "@/components/common/Container";
+import { Container } from "@/components/shared/Container";
 import { Navbar } from "@/components/layout/Navbar";
 
 export function Header() {

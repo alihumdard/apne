@@ -1,7 +1,7 @@
 import { Building2, GraduationCap, Landmark, Users } from "lucide-react";
 
-import { Container } from "@/components/common/Container";
-import { SectionTitle } from "@/components/common/SectionTitle";
+import { Container } from "@/components/shared/Container";
+import { SectionTitle } from "@/components/shared/SectionTitle";
 
 const partners = [
   { icon: Landmark, label: "Ministère du Travail" },

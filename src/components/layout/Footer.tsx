@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import { Container } from "@/components/common/Container";
+import { Container } from "@/components/shared/Container";
 
 export function Footer() {
   return (

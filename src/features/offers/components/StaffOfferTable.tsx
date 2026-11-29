@@ -1,0 +1,152 @@
+"use client";
+
+import Link from "next/link";
+import { useTranslations } from "next-intl";
+
+import { DataTable, type Column } from "@/components/shared/DataTable";
+import { FilterBar } from "@/components/shared/FilterBar";
+import { StatusBadge } from "@/components/shared/StatusBadge";
+import { Button } from "@/components/ui/button";
+import { REGIONS } from "@/config/roles";
+import { OFFER_STATUSES } from "@/config/statuses";
+import { useOffers } from "@/features/offers/hooks";
+import { formatDate, formatNumber } from "@/lib/format";
+import { useListParams } from "@/lib/use-list-params";
+import { SECTORS, type JobOffer } from "@/types/offers";
+
+/**
+ * Staff offer management (original mockup 05) — the first DataTable consumer.
+ */
+export function StaffOfferTable() {
+  const t = useTranslations();
+  const { params, setParams, resetFilters } = useListParams();
+  const { data, isPending, isError, refetch } = useOffers(params);
+
+  const columns: Column<JobOffer>[] = [
+    {
+      key: "intitule",
+      header: t("offers.staffTitle"),
+      sortable: true,
+      cell: (offer) => (
+        <div className="min-w-0">
+          <Link
+            href={`/offres/${offer.id}`}
+            className="rounded-sm font-bold text-primary-dark hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          >
+            {offer.intitule}
+          </Link>
+          <p className="text-xs text-muted-foreground">{offer.id}</p>
+        </div>
+      ),
+    },
+    {
+      key: "employeur",
+      header: t("offers.employer"),
+      cell: (offer) => (
+        <span className="text-sm">{offer.employeur.raison_sociale}</span>
+      ),
+    },
+    {
+      key: "secteur",
+      header: t("common.sector"),
+      cell: (offer) => (
+        <span className="text-sm">{t(`sectors.${offer.secteur}`)}</span>
+      ),
+    },
+    {
+      key: "lieu",
+      header: t("offers.location"),
+      cell: (offer) => <span className="text-sm">{offer.lieu}</span>,
+    },
+    {
+      key: "date_publication",
+      header: t("offers.publishedOn", { date: "" }).trim(),
+      sortable: true,
+      cell: (offer) => (
+        <span className="text-sm whitespace-nowrap">
+          {formatDate(offer.date_publication)}
+        </span>
+      ),
+    },
+    {
+      key: "statut",
+      header: t("common.status"),
+      cell: (offer) => <StatusBadge kind="offer" status={offer.statut} />,
+    },
+    {
+      key: "nb_candidatures",
+      header: t("offers.applications"),
+      sortable: true,
+      className: "text-right",
+      headerClassName: "text-right",
+      cell: (offer) => (
+        <span className="font-semibold">
+          {formatNumber(offer.nb_candidatures)}
+        </span>
+      ),
+    },
+    {
+      key: "actions",
+      header: t("common.actions"),
+      className: "text-right",
+      headerClassName: "text-right",
+      cell: (offer) => (
+        <Button asChild variant="ghost" size="sm">
+          <Link href={`/offres/${offer.id}`}>{t("common.view")}</Link>
+        </Button>
+      ),
+    },
+  ];
+
+  const filterFields = [
+    {
+      key: "statut",
+      label: t("common.status"),
+      options: OFFER_STATUSES.map((status) => ({
+        value: status,
+        label: t(`status.offer.${status}`),
+      })),
+    },
+    {
+      key: "secteur",
+      label: t("common.sector"),
+      options: SECTORS.map((sector) => ({
+        value: sector,
+        label: t(`sectors.${sector}`),
+      })),
+    },
+    {
+      key: "region_code",
+      label: t("common.region"),
+      options: REGIONS.map((region) => ({
+        value: region.code,
+        label: region.name,
+      })),
+    },
+  ];
+
+  return (
+    <div className="space-y-4">
+      <FilterBar
+        params={params}
+        onChange={setParams}
+        onReset={resetFilters}
+        fields={filterFields}
+        searchPlaceholder={t("offers.searchPlaceholder")}
+      />
+      <DataTable
+        columns={columns}
+        rows={data?.data ?? []}
+        rowKey={(offer) => offer.id}
+        meta={data?.meta}
+        params={params}
+        onParamsChange={setParams}
+        isLoading={isPending}
+        isError={isError}
+        onRetry={() => refetch()}
+        emptyTitle={t("offers.noneTitle")}
+        emptyDescription={t("offers.noneHint")}
+      />
+    </div>
+  );
+}
