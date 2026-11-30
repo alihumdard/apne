@@ -29,7 +29,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="fr"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      // Browser translation extensions rewrite lang and inject nodes before
+      // React hydrates, which React then reports as a mismatch. The warning
+      // describes the extension, not our markup, so it is suppressed here.
+      suppressHydrationWarning
     >
+      <head>
+        {/* The interface is French by design; asking Chrome not to offer a
+            translation keeps it from rewriting the document under React. */}
+        <meta name="google" content="notranslate" />
+      </head>
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
           <Providers>{children}</Providers>

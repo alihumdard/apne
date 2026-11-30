@@ -2,9 +2,9 @@ import { Settings } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { PageHeader } from "@/components/shared/PageHeader";
-import { EmptyState } from "@/components/shared/EmptyState";
-import { Card, CardContent } from "@/components/ui/card";
+import { SeekerSettings } from "@/features/settings/components/SeekerSettings";
 
+/** S11 — job seeker settings. */
 export default async function SeekerSettingsPage() {
   const t = await getTranslations("seeker");
 
@@ -16,15 +16,7 @@ export default async function SeekerSettingsPage() {
         icon={Settings}
         breadcrumb={[{ label: t("settingsTitle") }]}
       />
-      <Card>
-        <CardContent>
-          <EmptyState
-            icon={Settings}
-            title={t("settingsTitle")}
-            description={t("settingsSubtitle")}
-          />
-        </CardContent>
-      </Card>
+      <SeekerSettings />
     </section>
   );
 }

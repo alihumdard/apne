@@ -10,7 +10,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -28,25 +28,39 @@ const SAMPLE_NUMBER = "ANPE-NE-2026-000123";
  * Shows valid, suspended, revoked and not-found states. The response carries
  * no personal data beyond the holder's first name and surname initial.
  */
-export function CardVerifier() {
+export function CardVerifier({ initialToken }: { initialToken?: string }) {
   const t = useTranslations("verification");
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(initialToken ?? "");
   const [result, setResult] = useState<CardVerification | null>(null);
   const [isPending, setPending] = useState(false);
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!value.trim()) return;
+  const verify = useCallback(async (candidate: string) => {
+    const trimmed = candidate.trim();
+    if (!trimmed) return;
 
     setPending(true);
     try {
-      const response = await cardsService.verify(value.trim());
+      const response = await cardsService.verify(trimmed);
       setResult(response.data);
     } catch {
-      setResult({ found: false, numero: value.trim() });
+      setResult({ found: false, numero: trimmed });
     } finally {
       setPending(false);
     }
+  }, []);
+
+  // A scanned QR arrives as a token in the URL, so verify it on arrival
+  // rather than making the holder press a button they did not ask for.
+  const scanned = useRef(false);
+  useEffect(() => {
+    if (!initialToken || scanned.current) return;
+    scanned.current = true;
+    void verify(initialToken);
+  }, [initialToken, verify]);
+
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void verify(value);
   }
 
   return (
