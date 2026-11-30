@@ -33,13 +33,11 @@ export async function HomePartners() {
             return (
               <li
                 key={partner.label}
-                className="flex min-h-20 items-center gap-3 rounded-xl border border-border-subtle bg-surface px-4 py-3"
+                className="flex min-h-24 items-center gap-4 rounded-xl border border-border-subtle bg-surface px-5 py-4"
               >
-                <Icon
-                  className="size-8 shrink-0 text-primary"
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                />
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-subtle text-primary">
+                  <Icon className="size-6" strokeWidth={1.7} aria-hidden="true" />
+                </span>
                 <span className="text-xs font-semibold text-foreground sm:text-sm">
                   {partner.label}
                 </span>

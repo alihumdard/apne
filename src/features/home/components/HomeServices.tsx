@@ -39,10 +39,10 @@ export async function HomeServices() {
               <li key={service.label}>
                 <Link
                   href={service.href}
-                  className="flex h-full flex-col items-center gap-3 rounded-xl border border-border-subtle bg-surface p-5 text-center transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="flex h-full flex-col items-center gap-4 rounded-xl border border-border-subtle bg-surface p-6 text-center transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
-                  <span className="flex size-12 items-center justify-center rounded-xl bg-primary-subtle text-primary">
-                    <Icon className="size-6" aria-hidden="true" />
+                  <span className="flex size-16 items-center justify-center rounded-2xl bg-primary-subtle text-primary">
+                    <Icon className="size-8" strokeWidth={1.7} aria-hidden="true" />
                   </span>
                   <span className="text-sm font-bold text-primary-dark">
                     {service.label}

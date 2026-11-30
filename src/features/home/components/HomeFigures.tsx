@@ -74,15 +74,15 @@ export async function HomeFigures() {
                 return (
                   <div
                     key={figure.label}
-                    className="flex flex-col items-center gap-1.5 rounded-xl bg-surface p-4 text-center shadow-sm"
+                    className="flex flex-col items-center gap-2 rounded-xl bg-surface p-5 text-center shadow-sm"
                   >
                     <span
-                      className={`flex size-10 items-center justify-center rounded-lg ${figure.tone}`}
+                      className={`flex size-14 items-center justify-center rounded-xl ${figure.tone}`}
                       aria-hidden="true"
                     >
-                      <Icon className="size-5" />
+                      <Icon className="size-7" strokeWidth={1.7} />
                     </span>
-                    <dd className="text-xl font-extrabold text-primary-dark">
+                    <dd className="text-2xl font-extrabold text-primary-dark">
                       {formatNumber(figure.value)}
                     </dd>
                     <dt className="text-xs leading-tight text-muted-foreground">

@@ -18,7 +18,7 @@ export async function HomeHero() {
     <section className="relative overflow-hidden bg-[color-mix(in_srgb,var(--anpe-orange-50)_65%,white)]">
       {/* Photo panel, anchored to the right edge of the viewport rather than
           the container, so it bleeds off-screen as in the artwork. */}
-      <div className="absolute inset-y-0 right-0 hidden w-[52%] lg:block">
+      <div className="absolute inset-y-0 right-0 hidden w-[50%] lg:block">
         <div
           className="absolute inset-0 bg-accent"
           style={{ clipPath: "ellipse(100% 110% at 100% 50%)" }}
@@ -33,15 +33,15 @@ export async function HomeHero() {
             alt=""
             fill
             priority
-            sizes="52vw"
+            sizes="50vw"
             className="object-cover object-center"
           />
         </div>
       </div>
 
       <Container className="relative">
-        <div className="max-w-xl py-9 lg:w-[46%] lg:max-w-none lg:py-14">
-          <h1 className="text-3xl font-extrabold leading-[1.12] tracking-tight text-primary-dark sm:text-4xl lg:text-[2.45rem]">
+        <div className="max-w-xl py-10 lg:w-[48%] lg:max-w-none lg:py-20">
+          <h1 className="text-3xl font-extrabold leading-[1.12] tracking-tight text-primary-dark sm:text-4xl lg:text-[2.6rem]">
             {t("heroTitle")}
           </h1>
           <p className="mt-4 max-w-md text-sm leading-7 text-foreground/75 sm:text-base">

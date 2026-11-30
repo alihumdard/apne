@@ -57,7 +57,7 @@ export function PublicNav() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex h-12 cursor-pointer items-center border-b-2 px-3.5 text-sm font-semibold transition-colors",
+                    "flex h-14 cursor-pointer items-center border-b-[3px] px-4 text-[0.95rem] font-semibold transition-colors",
                     "focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none",
                     active
                       ? "border-accent text-accent"
@@ -86,7 +86,7 @@ export function PublicNav() {
                 }
                 aria-expanded={openMenu === item.href}
                 className={cn(
-                  "flex h-12 cursor-pointer items-center gap-1 border-b-2 px-3.5 text-sm font-semibold transition-colors",
+                  "flex h-14 cursor-pointer items-center gap-1.5 border-b-[3px] px-4 text-[0.95rem] font-semibold transition-colors",
                   "focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none",
                   active
                     ? "border-accent text-accent"
