@@ -85,8 +85,8 @@ export async function PublicFooter() {
         </svg>
       </div>
 
-      <Container className="grid gap-8 py-10 md:grid-cols-2 lg:grid-cols-5">
-        <div>
+      <Container className="grid grid-cols-2 gap-x-5 gap-y-8 py-8 sm:gap-8 sm:py-10 md:grid-cols-2 lg:grid-cols-5">
+        <div className="col-span-2 sm:col-span-1">
           <div className="flex items-center gap-3">
             <Image
               src="/anpe-logo-footer.png"
@@ -148,7 +148,7 @@ export async function PublicFooter() {
           </ul>
         </nav>
 
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <FooterHeading>{t("footer.contact")}</FooterHeading>
           <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/80">
             <li className="flex items-center gap-2">
@@ -201,7 +201,7 @@ export async function PublicFooter() {
           </ul>
         </div>
 
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <FooterHeading>{t("footer.newsletter")}</FooterHeading>
           <p className="mt-4 text-sm text-primary-foreground/80">
             {t("footer.newsletterText")}

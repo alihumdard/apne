@@ -18,7 +18,7 @@ export async function HomePartners() {
     <section className="pb-12">
       <Container>
         <div className="text-center">
-          <h2 className="text-2xl font-extrabold text-primary-dark sm:text-3xl">
+          <h2 className="text-xl font-extrabold text-primary-dark sm:text-2xl lg:text-3xl">
             {t("partnersTitle")}
           </h2>
           <div
@@ -27,18 +27,18 @@ export async function HomePartners() {
           />
         </div>
 
-        <ul className="mt-7 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <ul className="mt-5 grid grid-cols-2 gap-2 sm:mt-7 sm:gap-4 lg:grid-cols-4">
           {partners.map((partner) => {
             const Icon = partner.icon;
             return (
               <li
                 key={partner.label}
-                className="flex min-h-24 items-center gap-4 rounded-xl border border-border-subtle bg-surface px-5 py-4"
+                className="flex min-h-20 items-center gap-2 rounded-xl border border-border-subtle bg-surface px-3 py-3 sm:min-h-24 sm:gap-4 sm:px-5 sm:py-4"
               >
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-subtle text-primary">
-                  <Icon className="size-6" strokeWidth={1.7} aria-hidden="true" />
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary-subtle text-primary sm:size-12">
+                  <Icon className="size-5 sm:size-6" strokeWidth={1.7} aria-hidden="true" />
                 </span>
-                <span className="text-xs font-semibold text-foreground sm:text-sm">
+                <span className="text-[0.68rem] font-semibold leading-tight text-foreground sm:text-sm">
                   {partner.label}
                 </span>
               </li>

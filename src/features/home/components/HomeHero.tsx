@@ -40,15 +40,15 @@ export async function HomeHero() {
       </div>
 
       <Container className="relative">
-        <div className="max-w-xl py-10 lg:w-[48%] lg:max-w-none lg:py-20">
-          <h1 className="text-3xl font-extrabold leading-[1.12] tracking-tight text-primary-dark sm:text-4xl lg:text-[2.6rem]">
+        <div className="max-w-xl py-6 sm:py-10 lg:w-[48%] lg:max-w-none lg:py-20">
+          <h1 className="text-[1.35rem] font-extrabold leading-[1.15] tracking-tight text-primary-dark sm:text-3xl md:text-4xl lg:text-[2.6rem]">
             {t("heroTitle")}
           </h1>
-          <p className="mt-4 max-w-md text-sm leading-7 text-foreground/75 sm:text-base">
+          <p className="mt-3 max-w-md text-sm leading-6 text-foreground/75 sm:mt-4 sm:text-base sm:leading-7">
             {t("heroText")}
           </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Button asChild variant="accent" size="lg" className="rounded-full">
+          <div className="mt-5 flex gap-2 sm:mt-7 sm:flex-row sm:gap-3">
+            <Button asChild variant="accent" size="lg" className="min-w-0 flex-1 rounded-full px-3 text-xs sm:w-auto sm:flex-none sm:px-6 sm:text-base">
               <Link href="/offres">
                 <Search aria-hidden="true" />
                 {t("heroSearchCta")}
@@ -58,7 +58,7 @@ export async function HomeHero() {
               asChild
               variant="outline"
               size="lg"
-              className="rounded-full border-2 bg-surface"
+              className="min-w-0 flex-1 rounded-full border-2 bg-surface px-3 text-xs sm:w-auto sm:flex-none sm:px-6 sm:text-base"
             >
               <Link href="/employeurs">
                 <Building2 aria-hidden="true" />
@@ -69,11 +69,12 @@ export async function HomeHero() {
         </div>
 
         {/* Below lg the photo sits under the text instead of beside it. */}
-        <div className="relative -mx-4 h-56 sm:-mx-6 sm:h-72 lg:hidden">
+        <div className="relative mb-6 h-44 overflow-hidden rounded-xl sm:mb-8 sm:h-72 sm:rounded-2xl lg:hidden">
           <Image
             src="/anpe-hero.png"
             alt=""
             fill
+            priority
             sizes="100vw"
             className="object-cover object-center"
           />

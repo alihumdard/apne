@@ -29,14 +29,14 @@ export function PublicNav() {
       item.children?.some((child) => isActive(child.href)));
 
   return (
-    <nav aria-label={t("nav.sidebarLabel")} className="flex-1">
+    <nav aria-label={t("nav.sidebarLabel")} className="flex flex-1 justify-end lg:block">
       <button
         type="button"
         onClick={() => setOpen((open) => !open)}
         aria-expanded={isOpen}
         aria-controls="public-nav-panel"
         aria-label={isOpen ? t("common.closeMenu") : t("common.openMenu")}
-        className="inline-flex size-11 items-center justify-center rounded-lg text-primary-dark hover:bg-canvas focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none lg:hidden"
+        className="ml-auto inline-flex size-11 cursor-pointer items-center justify-center rounded-lg text-primary-dark hover:bg-canvas focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none lg:hidden"
       >
         {isOpen ? (
           <X className="size-5" aria-hidden="true" />
@@ -120,7 +120,7 @@ export function PublicNav() {
       {isOpen ? (
         <div
           id="public-nav-panel"
-          className="absolute inset-x-0 top-full border-t border-border-subtle bg-surface shadow-lg lg:hidden"
+          className="absolute inset-x-0 top-full mt-5 border-t border-border-subtle bg-surface shadow-lg lg:hidden"
         >
           <ul className="mx-auto max-w-7xl px-4 py-2 sm:px-6">
             {publicNav.map((item) => {

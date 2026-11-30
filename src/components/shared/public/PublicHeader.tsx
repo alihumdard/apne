@@ -20,8 +20,8 @@ export async function PublicHeader() {
   const t = await getTranslations();
 
   return (
-    <header className="sticky top-0 z-50 bg-surface shadow-sm">
-      <Container className="flex flex-wrap items-center justify-between gap-4 py-4">
+    <header className="sticky top-0 z-50 min-h-20 bg-surface shadow-sm">
+      <Container className="flex flex-nowrap items-center justify-between gap-2 py-4 sm:gap-4">
         <Link
           href="/"
           className="flex items-center gap-3 rounded-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
@@ -32,34 +32,34 @@ export async function PublicHeader() {
             alt=""
             width={80}
             height={80}
-            className="size-16 shrink-0 object-contain sm:size-20"
+            className="size-12 shrink-0 object-contain sm:size-16 lg:size-20"
             priority
           />
           <span className="leading-tight">
-            <span className="block text-[1.7rem] font-extrabold leading-none tracking-tight text-primary">
+            <span className="block text-xl font-extrabold leading-none tracking-tight text-primary sm:text-2xl lg:text-[1.7rem]">
               {siteSettings.agencyShortName}
             </span>
-            <span className="mt-1 block max-w-64 text-[11px] font-bold uppercase leading-snug text-primary-dark">
+            <span className="mt-1 hidden max-w-64 text-[11px] font-bold uppercase leading-snug text-primary-dark sm:block">
               {siteSettings.agencyName}
             </span>
           </span>
         </Link>
 
-        <div className="flex flex-wrap items-center gap-x-7 gap-y-2 text-sm text-foreground">
-          <span className="flex items-center gap-1.5">
+        <div className="mr-16 flex items-center gap-x-7 gap-y-2 text-sm text-foreground lg:mr-0">
+          <span className="hidden items-center gap-1.5 xl:flex">
             <MapPin className="size-5 shrink-0 text-accent" aria-hidden="true" />
             {t("nav.public.headquarters")}
           </span>
           <a
             href={`tel:${siteSettings.contact.phone.replace(/\s/g, "")}`}
-            className="flex items-center gap-1.5 rounded-sm hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            className="hidden items-center gap-1.5 rounded-sm hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none md:flex"
           >
             <Phone className="size-5 shrink-0 text-accent" aria-hidden="true" />
             {siteSettings.contact.phone}
           </a>
           <a
             href={`mailto:${siteSettings.contact.email}`}
-            className="flex items-center gap-1.5 rounded-sm hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            className="hidden items-center gap-1.5 rounded-sm hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none lg:flex"
           >
             <Mail className="size-5 shrink-0 text-accent" aria-hidden="true" />
             {siteSettings.contact.email}
@@ -68,8 +68,8 @@ export async function PublicHeader() {
         </div>
       </Container>
 
-      <div className="border-t border-border-subtle bg-surface">
-        <Container className="flex items-center justify-between gap-4">
+      <div className="relative z-[60] -mt-16 border-t-0 bg-transparent lg:mt-0 lg:border-t lg:border-border-subtle lg:bg-surface">
+        <Container className="flex items-center justify-between gap-4 lg:pr-8">
           {/* PublicNav reads usePathname() for the active item, which cannot be
               prerendered. The fallback renders the same links without the
               highlight, so navigation stays in the static shell. */}
@@ -97,7 +97,7 @@ async function PublicNavFallback() {
   const t = await getTranslations();
 
   return (
-    <nav aria-label={t("nav.sidebarLabel")} className="flex-1">
+    <nav aria-label={t("nav.sidebarLabel")} className="flex flex-1 justify-end lg:block">
       <span
         className="inline-flex size-11 items-center justify-center lg:hidden"
         aria-hidden="true"

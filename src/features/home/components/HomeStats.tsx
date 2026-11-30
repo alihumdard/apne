@@ -22,24 +22,24 @@ export async function HomeStats() {
   return (
     <section className="pb-10">
       <Container>
-        <dl className="grid divide-y divide-primary-foreground/15 rounded-2xl bg-primary-dark px-4 py-5 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <dl className="grid grid-cols-2 divide-x divide-y divide-primary-foreground/15 rounded-2xl bg-primary-dark px-2 py-2 sm:px-4 sm:py-5 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {stats.map((stat) => {
             const Icon = stat.icon;
             return (
               <div
                 key={stat.label}
-                className="flex items-center justify-center gap-3 px-4 py-4"
+                className="flex items-center justify-center gap-2 px-1 py-3 sm:gap-3 sm:px-4 sm:py-4"
               >
                 <Icon
-                  className="size-8 shrink-0 text-primary-foreground/80"
+                  className="size-5 shrink-0 text-primary-foreground/80 sm:size-8"
                   strokeWidth={1.6}
                   aria-hidden="true"
                 />
                 <div className="min-w-0">
-                  <dd className="text-2xl font-extrabold text-primary-foreground">
+                  <dd className="text-lg font-extrabold leading-tight text-primary-foreground sm:text-2xl">
                     {stat.value}
                   </dd>
-                  <dt className="text-xs text-primary-foreground/75">
+                  <dt className="text-[0.65rem] leading-tight text-primary-foreground/75 sm:text-xs">
                     {stat.label}
                   </dt>
                 </div>
