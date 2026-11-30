@@ -15,23 +15,23 @@ import {
   UserPlus,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 
 import { Container } from "@/components/shared/Container";
 import { siteSettings } from "@/config/settings";
 
 /**
  * Public footer following the artwork: identity, quick links, online services,
- * contact and a newsletter box, over a legal strip.
+ * contact and newsletter as five columns, over a legal strip.
  *
- * Contacts stay placeholders until ANPE confirms them (correction G5), and the
- * version label satisfies G1.
+ * Contacts stay placeholders until ANPE confirms them (correction G5).
  */
 export async function PublicFooter() {
   const t = await getTranslations();
 
   const quickLinks = [
     { href: "/", label: t("nav.public.home") },
-    { href: "/a-propos", label: t("nav.public.about") },
+    { href: "/a-propos", label: t("footer.aboutAnpe") },
     { href: "/services", label: t("nav.public.services") },
     { href: "/offres", label: t("nav.public.offers") },
     { href: "/employeurs", label: t("nav.public.employers") },
@@ -44,11 +44,13 @@ export async function PublicFooter() {
     { href: "/inscription", icon: UserPlus, label: t("footer.createAccount") },
     { href: "/carte-anpe", icon: IdCard, label: t("nav.public.card") },
     { href: "/visas-travail", icon: Globe, label: t("footer.visaRequests") },
-    { href: "/employeurs", icon: Briefcase, label: t("nav.public.employerSpace") },
+    {
+      href: "/employeurs",
+      icon: Briefcase,
+      label: t("nav.public.employerSpace"),
+    },
   ];
 
-  // lucide v1 dropped brand marks. Generic icons stand in, which also suits
-  // correction G6: no brand assets until ANPE confirms them.
   const socials = [
     { icon: MessageCircle, label: "Facebook" },
     { icon: AtSign, label: "LinkedIn" },
@@ -75,21 +77,21 @@ export async function PublicFooter() {
         </svg>
       </div>
 
-      <Container className="grid gap-8 py-12 md:grid-cols-2 lg:grid-cols-4">
+      <Container className="grid gap-8 py-10 md:grid-cols-2 lg:grid-cols-5">
         <div>
           <div className="flex items-center gap-3">
             <Image
               src={siteSettings.logo.src}
               alt=""
-              width={48}
-              height={48}
-              className="size-12 shrink-0 object-contain"
+              width={44}
+              height={44}
+              className="size-11 shrink-0 object-contain"
             />
             <div className="leading-tight">
-              <p className="text-xl font-extrabold">
+              <p className="text-lg font-extrabold">
                 {siteSettings.agencyShortName}
               </p>
-              <p className="max-w-44 text-[10px] font-bold uppercase text-primary-foreground/70">
+              <p className="max-w-40 text-[9px] font-bold text-primary-foreground/70 uppercase">
                 {siteSettings.agencyName}
               </p>
             </div>
@@ -100,15 +102,17 @@ export async function PublicFooter() {
         </div>
 
         <nav aria-label={t("footer.quickLinks")}>
-          <p className="font-bold">{t("footer.quickLinks")}</p>
-          <div className="mt-2 h-0.5 w-10 rounded-full bg-accent" aria-hidden="true" />
+          <FooterHeading>{t("footer.quickLinks")}</FooterHeading>
           <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/80">
             {quickLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="rounded-sm hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-primary-foreground/60 focus-visible:outline-none"
+                  className="flex cursor-pointer items-center gap-2 rounded-sm hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-primary-foreground/60 focus-visible:outline-none"
                 >
+                  <span className="text-accent" aria-hidden="true">
+                    ›
+                  </span>
                   {link.label}
                 </Link>
               </li>
@@ -117,8 +121,7 @@ export async function PublicFooter() {
         </nav>
 
         <nav aria-label={t("footer.onlineServices")}>
-          <p className="font-bold">{t("footer.onlineServices")}</p>
-          <div className="mt-2 h-0.5 w-10 rounded-full bg-accent" aria-hidden="true" />
+          <FooterHeading>{t("footer.onlineServices")}</FooterHeading>
           <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/80">
             {services.map((service) => {
               const Icon = service.icon;
@@ -126,7 +129,7 @@ export async function PublicFooter() {
                 <li key={service.label}>
                   <Link
                     href={service.href}
-                    className="flex items-center gap-2 rounded-sm hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-primary-foreground/60 focus-visible:outline-none"
+                    className="flex cursor-pointer items-center gap-2 rounded-sm hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-primary-foreground/60 focus-visible:outline-none"
                   >
                     <Icon className="size-4 shrink-0" aria-hidden="true" />
                     {service.label}
@@ -138,28 +141,36 @@ export async function PublicFooter() {
         </nav>
 
         <div>
-          <p className="font-bold">{t("footer.contact")}</p>
-          <div className="mt-2 h-0.5 w-10 rounded-full bg-accent" aria-hidden="true" />
+          <FooterHeading>{t("footer.contact")}</FooterHeading>
           <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/80">
             <li className="flex items-center gap-2">
-              <MapPin className="size-4 shrink-0" aria-hidden="true" />
+              <MapPin
+                className="size-4 shrink-0 text-accent"
+                aria-hidden="true"
+              />
               {t("nav.public.headquarters")}
             </li>
             <li>
               <a
                 href={`tel:${siteSettings.contact.phone.replace(/\s/g, "")}`}
-                className="flex items-center gap-2 rounded-sm hover:text-primary-foreground"
+                className="flex cursor-pointer items-center gap-2 rounded-sm hover:text-primary-foreground"
               >
-                <Phone className="size-4 shrink-0" aria-hidden="true" />
+                <Phone
+                  className="size-4 shrink-0 text-accent"
+                  aria-hidden="true"
+                />
                 {siteSettings.contact.phone}
               </a>
             </li>
             <li>
               <a
                 href={`mailto:${siteSettings.contact.email}`}
-                className="flex items-center gap-2 rounded-sm hover:text-primary-foreground"
+                className="flex cursor-pointer items-center gap-2 rounded-sm hover:text-primary-foreground"
               >
-                <Mail className="size-4 shrink-0" aria-hidden="true" />
+                <Mail
+                  className="size-4 shrink-0 text-accent"
+                  aria-hidden="true"
+                />
                 {siteSettings.contact.email}
               </a>
             </li>
@@ -170,23 +181,25 @@ export async function PublicFooter() {
               const Icon = social.icon;
               return (
                 <li key={social.label}>
-                  <span
-                    className="flex size-9 items-center justify-center rounded-full bg-primary-foreground/10"
-                    title={social.label}
+                  <a
+                    href="#"
+                    aria-label={social.label}
+                    className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-primary-foreground/10 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-primary-foreground/60 focus-visible:outline-none"
                   >
                     <Icon className="size-4" aria-hidden="true" />
-                    <span className="sr-only">{social.label}</span>
-                  </span>
+                  </a>
                 </li>
               );
             })}
           </ul>
+        </div>
 
-          <p className="mt-5 text-sm font-bold">{t("footer.newsletter")}</p>
-          <p className="mt-1 text-xs text-primary-foreground/70">
+        <div>
+          <FooterHeading>{t("footer.newsletter")}</FooterHeading>
+          <p className="mt-4 text-sm text-primary-foreground/80">
             {t("footer.newsletterText")}
           </p>
-          <form className="mt-3 flex gap-2">
+          <form className="mt-4 flex gap-2">
             <label htmlFor="newsletter-email" className="sr-only">
               {t("footer.emailPlaceholder")}
             </label>
@@ -199,7 +212,7 @@ export async function PublicFooter() {
             <button
               type="submit"
               aria-label={t("footer.subscribe")}
-              className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+              className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-accent text-accent-foreground hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
             >
               <Send className="size-4" aria-hidden="true" />
             </button>
@@ -211,20 +224,33 @@ export async function PublicFooter() {
         <Container className="flex flex-wrap items-center justify-between gap-3 py-4 text-xs text-primary-foreground/75">
           <span>{t("footer.copyright")}</span>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span>{t("footer.legal")}</span>
+            <span className="cursor-pointer hover:text-primary-foreground">
+              {t("footer.legal")}
+            </span>
             <span aria-hidden="true">|</span>
-            <span>{t("footer.privacy")}</span>
+            <span className="cursor-pointer hover:text-primary-foreground">
+              {t("footer.privacy")}
+            </span>
             <span aria-hidden="true">|</span>
-            <span>{t("footer.terms")}</span>
+            <span className="cursor-pointer hover:text-primary-foreground">
+              {t("footer.terms")}
+            </span>
           </div>
         </Container>
       </div>
-
-      <div className="border-t border-primary-foreground/15 bg-primary-dark">
-        <Container className="py-2.5 text-center text-[11px] font-semibold text-primary-foreground/60">
-          {siteSettings.versionLabel}
-        </Container>
-      </div>
     </footer>
+  );
+}
+
+/** Column heading with the orange underline used across the footer. */
+function FooterHeading({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <p className="font-bold">{children}</p>
+      <div
+        className="mt-2 h-0.5 w-10 rounded-full bg-accent"
+        aria-hidden="true"
+      />
+    </>
   );
 }
