@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Mail, MapPin, Phone, UserCircle } from "lucide-react";
+import { Mail, MapPin, Phone, UserCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { Container } from "@/components/shared/Container";
+import { LanguageSwitcher } from "@/components/shared/public/LanguageSwitcher";
 import { PublicNav } from "@/components/shared/public/PublicNav";
 import { Button } from "@/components/ui/button";
 import { publicNav } from "@/config/navigation";
@@ -63,10 +64,7 @@ export async function PublicHeader() {
             <Mail className="size-5 shrink-0 text-accent" aria-hidden="true" />
             {siteSettings.contact.email}
           </a>
-          <span className="flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm font-semibold">
-            FR
-            <ChevronDown className="size-3.5" aria-hidden="true" />
-          </span>
+          <LanguageSwitcher />
         </div>
       </Container>
 

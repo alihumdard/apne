@@ -42,7 +42,9 @@
     "yes": "Oui",
     "no": "Non",
     "upload": "Téléverser",
-    "skipToContent": "Aller au contenu principal"
+    "skipToContent": "Aller au contenu principal",
+    "language": "Langue",
+    "comingSoon": "Bientôt"
   },
   "table": {
     "noResults": "Aucun résultat",
