@@ -61,7 +61,7 @@ export function PublicNav() {
                     "focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none",
                     active
                       ? "border-accent text-accent"
-                      : "border-transparent text-foreground hover:text-primary",
+                      : "border-transparent text-foreground hover:border-accent/40 hover:text-primary",
                   )}
                 >
                   {t(item.labelKey)}
@@ -90,7 +90,7 @@ export function PublicNav() {
                   "focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none",
                   active
                     ? "border-accent text-accent"
-                    : "border-transparent text-foreground hover:text-primary",
+                    : "border-transparent text-foreground hover:border-accent/40 hover:text-primary",
                 )}
               >
                 {t(item.labelKey)}

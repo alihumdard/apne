@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 
 import { HomeAbout } from "@/features/home/components/HomeAbout";
 import { HomeEntryCards } from "@/features/home/components/HomeEntryCards";
+import { HomeFigures } from "@/features/home/components/HomeFigures";
 import { HomeHero } from "@/features/home/components/HomeHero";
+import { HomePartners } from "@/features/home/components/HomePartners";
+import { HomeServices } from "@/features/home/components/HomeServices";
 import { HomeStats } from "@/features/home/components/HomeStats";
 
 export const metadata: Metadata = {
@@ -10,18 +13,18 @@ export const metadata: Metadata = {
 };
 
 /**
- * Public homepage, following the approved artwork: hero, quick-access bar,
- * mission block and the key-figures band.
- *
- * Fully static — no data reads, so the whole page prerenders.
+ * Public homepage. Fully static — no data reads, so the whole page prerenders.
  */
 export default function Home() {
   return (
     <>
       <HomeHero />
       <HomeEntryCards />
+      <HomeServices />
       <HomeAbout />
+      <HomeFigures />
       <HomeStats />
+      <HomePartners />
     </>
   );
 }

@@ -348,7 +348,14 @@
     "pillarSupport": "Accompagner",
     "statRegistered": "Demandeurs inscrits",
     "statPartners": "Employeurs partenaires",
-    "statRegions": "Directions régionales"
+    "statRegions": "Directions régionales",
+    "figuresTitle": "Chiffres clés",
+    "figuresSubtitle": "L'activité de l'ANPE en quelques chiffres.",
+    "figureSeekers": "Demandeurs inscrits",
+    "figureOffers": "Offres d'emploi",
+    "figurePlacements": "Placements",
+    "figureVisas": "Visas de travail",
+    "partnerProfessional": "Organisations professionnelles"
   },
   "auth": {
     "loginTitle": "Connexion",

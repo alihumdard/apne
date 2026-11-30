@@ -19,7 +19,7 @@ export async function PublicHeader() {
   const t = await getTranslations();
 
   return (
-    <header className="relative z-50 bg-surface">
+    <header className="sticky top-0 z-50 bg-surface shadow-sm">
       <Container className="flex flex-wrap items-center justify-between gap-4 py-2.5">
         <Link
           href="/"
@@ -70,7 +70,7 @@ export async function PublicHeader() {
         </div>
       </Container>
 
-      <div className="border-t border-border-subtle">
+      <div className="border-t border-border-subtle bg-surface">
         <Container className="flex items-center justify-between gap-4">
           {/* PublicNav reads usePathname() for the active item, which cannot be
               prerendered. The fallback renders the same links without the
