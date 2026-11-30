@@ -5,7 +5,6 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { Container } from "@/components/shared/Container";
-import { LanguageSwitcher } from "@/components/shared/public/LanguageSwitcher";
 import { PublicNav } from "@/components/shared/public/PublicNav";
 import { Button } from "@/components/ui/button";
 import { publicNav } from "@/config/navigation";
@@ -24,7 +23,7 @@ export async function PublicHeader() {
       <Container className="flex flex-nowrap items-center justify-between gap-2 py-4 sm:gap-4">
         <Link
           href="/"
-          className="flex items-center gap-3 rounded-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          className="flex items-center gap-1.5 rounded-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
           aria-label={`${siteSettings.agencyShortName} — ${t("nav.public.home")}`}
         >
           <Image
@@ -45,7 +44,7 @@ export async function PublicHeader() {
           </span>
         </Link>
 
-        <div className="mr-16 flex items-center gap-x-7 gap-y-2 text-sm text-foreground lg:mr-0">
+        <div className="hidden items-center gap-x-7 gap-y-2 text-sm text-foreground md:flex">
           <span className="hidden items-center gap-1.5 xl:flex">
             <MapPin className="size-5 shrink-0 text-accent" aria-hidden="true" />
             {t("nav.public.headquarters")}
@@ -64,7 +63,6 @@ export async function PublicHeader() {
             <Mail className="size-5 shrink-0 text-accent" aria-hidden="true" />
             {siteSettings.contact.email}
           </a>
-          <LanguageSwitcher />
         </div>
       </Container>
 
