@@ -13,9 +13,9 @@ export async function HomeStats() {
   const t = await getTranslations("home");
 
   const stats = [
-    { icon: Users, value: "+100 000", label: t("statRegistered") },
-    { icon: Building2, value: "+5 000", label: t("statPartners") },
-    { icon: Briefcase, value: "+25 000", label: t("statOffers") },
+    { icon: Users, value: "+100,000", label: t("statRegistered") },
+    { icon: Building2, value: "+5,000", label: t("statPartners") },
+    { icon: Briefcase, value: "+25,000", label: t("statOffers") },
     { icon: MapPin, value: "8", label: t("statRegions") },
   ];
 

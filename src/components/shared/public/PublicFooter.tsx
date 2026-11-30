@@ -57,6 +57,24 @@ export async function PublicFooter() {
 
   return (
     <footer className="mt-auto bg-primary-dark text-primary-foreground">
+      {/* Wave separating the page from the footer, as in the artwork. */}
+      <div className="-mt-px bg-surface" aria-hidden="true">
+        <svg
+          viewBox="0 0 1440 70"
+          preserveAspectRatio="none"
+          className="block h-10 w-full sm:h-14"
+        >
+          <path
+            d="M0 70V34c240-40 480 24 720 18s480-62 720-30v48z"
+            className="fill-accent"
+          />
+          <path
+            d="M0 70V46c240-38 480 22 720 16s480-58 720-28v36z"
+            className="fill-primary-dark"
+          />
+        </svg>
+      </div>
+
       <Container className="grid gap-8 py-12 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">
