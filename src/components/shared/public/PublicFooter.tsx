@@ -1,15 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  AtSign,
   Briefcase,
   Globe,
   IdCard,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
-  Play,
   Search,
   Send,
   UserPlus,
@@ -18,6 +15,12 @@ import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 import { Container } from "@/components/shared/Container";
+import {
+  FacebookIcon,
+  LinkedInIcon,
+  WhatsAppIcon,
+  YouTubeIcon,
+} from "@/components/shared/public/SocialIcons";
 import { siteSettings } from "@/config/settings";
 
 /**
@@ -52,9 +55,14 @@ export async function PublicFooter() {
   ];
 
   const socials = [
-    { icon: MessageCircle, label: "Facebook" },
-    { icon: AtSign, label: "LinkedIn" },
-    { icon: Play, label: "YouTube" },
+    { Icon: FacebookIcon, label: "Facebook", href: "#" },
+    { Icon: LinkedInIcon, label: "LinkedIn", href: "#" },
+    { Icon: YouTubeIcon, label: "YouTube", href: "#" },
+    {
+      Icon: WhatsAppIcon,
+      label: "WhatsApp",
+      href: `https://wa.me/${siteSettings.contact.phone.replace(/\D/g, "")}`,
+    },
   ];
 
   return (
@@ -81,11 +89,11 @@ export async function PublicFooter() {
         <div>
           <div className="flex items-center gap-3">
             <Image
-              src={siteSettings.logo.src}
+              src="/anpe-logo-footer.png"
               alt=""
-              width={44}
-              height={44}
-              className="size-11 shrink-0 object-contain"
+              width={64}
+              height={64}
+              className="size-16 shrink-0 object-contain"
             />
             <div className="leading-tight">
               <p className="text-lg font-extrabold">
@@ -177,16 +185,15 @@ export async function PublicFooter() {
           </ul>
 
           <ul className="mt-5 flex gap-2">
-            {socials.map((social) => {
-              const Icon = social.icon;
+            {socials.map(({ Icon, label, href }) => {
               return (
-                <li key={social.label}>
+                <li key={label}>
                   <a
-                    href="#"
-                    aria-label={social.label}
+                    href={href}
+                    aria-label={label}
                     className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-primary-foreground/10 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-primary-foreground/60 focus-visible:outline-none"
                   >
-                    <Icon className="size-4" aria-hidden="true" />
+                    <Icon className="size-4" />
                   </a>
                 </li>
               );
