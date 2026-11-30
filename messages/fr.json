@@ -66,7 +66,13 @@
       "visas": "Visas de travail",
       "contact": "Contact",
       "login": "Se connecter",
-      "register": "S'inscrire"
+      "register": "S'inscrire",
+      "about": "À propos",
+      "services": "Services",
+      "news": "Actualités",
+      "employerSpace": "Espace Employeur",
+      "memberSpace": "Espace membre",
+      "headquarters": "Siège : Niamey, Niger"
     },
     "jobSeeker": {
       "dashboard": "Tableau de bord",
@@ -279,12 +285,26 @@
   "footer": {
     "about": "À propos",
     "services": "Services en ligne",
-    "blurb": "L'ANPE est un établissement public chargé de mettre en œuvre la politique nationale de l'emploi au Niger, en facilitant l'insertion professionnelle, le recrutement et la mobilité de la main-d'œuvre."
+    "blurb": "L'ANPE est un établissement public chargé de mettre en œuvre la politique nationale de l'emploi au Niger, en facilitant l'insertion professionnelle, le recrutement et la mobilité de la main-d'œuvre.",
+    "quickLinks": "Liens rapides",
+    "onlineServices": "Services en ligne",
+    "contact": "Contact",
+    "newsletter": "Newsletter",
+    "newsletterText": "Recevez nos actualités et offres d'emploi.",
+    "emailPlaceholder": "Votre adresse e-mail",
+    "subscribe": "S'abonner",
+    "searchJobs": "Recherche d'emploi",
+    "createAccount": "Créer un compte",
+    "visaRequests": "Demandes de visa",
+    "legal": "Mentions légales",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
+    "copyright": "© 2026 ANPE – Agence Nationale pour la Promotion de l'Emploi. Tous droits réservés."
   },
   "home": {
-    "heroTitle": "Votre partenaire pour l'emploi au Niger",
-    "heroText": "L'ANPE accompagne les demandeurs d'emploi et les employeurs pour un marché du travail dynamique et inclusif.",
-    "heroSearchCta": "Rechercher une offre",
+    "heroTitle": "Favoriser l'emploi et l'insertion professionnelle au Niger",
+    "heroText": "La plateforme digitale de l'ANPE pour connecter les demandeurs d'emploi, les employeurs et les opportunités professionnelles à travers tout le pays.",
+    "heroSearchCta": "Rechercher un emploi",
     "heroRegisterCta": "Créer un compte",
     "entryJobSeekerTitle": "Je cherche un emploi",
     "entryJobSeekerText": "Consultez les offres et postulez en ligne.",
@@ -314,7 +334,20 @@
     "partnerTechnical": "Partenaires techniques",
     "partnerprofessional": "Organisations professionnelles",
     "latestOffersTitle": "Dernières offres d'emploi",
-    "latestOffersCta": "Toutes les offres"
+    "latestOffersCta": "Toutes les offres",
+    "heroEmployerCta": "Espace Employeur",
+    "entryJobSeekers": "Demandeurs d'emploi",
+    "entryEmployers": "Employeurs",
+    "entryCard": "Carte ANPE (QR)",
+    "entryVisas": "Visas de travail",
+    "missionTitle": "Notre mission",
+    "missionText": "Promouvoir l'emploi, faciliter l'insertion professionnelle et accompagner les entreprises dans le recrutement, tout en soutenant le développement des compétences au Niger.",
+    "pillarOrient": "Orienter",
+    "pillarConnect": "Connecter",
+    "pillarSupport": "Accompagner",
+    "statRegistered": "Demandeurs inscrits",
+    "statPartners": "Employeurs partenaires",
+    "statRegions": "Directions régionales"
   },
   "auth": {
     "loginTitle": "Connexion",
@@ -873,5 +906,15 @@
     "submit": "Soumettre pour validation",
     "positions": "{count, plural, one {# poste} other {# postes}}",
     "rccmPlaceholder": "NI-NIA-2026-B-1234"
+  },
+  "news": {
+    "title": "Actualités",
+    "subtitle": "Les dernières informations de l'ANPE.",
+    "empty": "Aucune actualité pour le moment",
+    "emptyHint": "Les communications de l'ANPE seront publiées sur cette page."
+  },
+  "servicesPage": {
+    "title": "Nos services",
+    "subtitle": "Les services numériques de l'ANPE pour les demandeurs d'emploi et les entreprises."
   }
 }

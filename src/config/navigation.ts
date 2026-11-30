@@ -26,13 +26,28 @@ export type NavItem = {
   roles: readonly Role[];
 };
 
-/** Public top navigation (mockups S01–S03 header). */
+/**
+ * Public top navigation, following the approved homepage artwork.
+ *
+ * "Services" is a dropdown holding the service pages the spec lists
+ * separately (Carte ANPE, Visas de travail), so both the artwork's structure
+ * and the specified destinations are kept.
+ */
 export const publicNav = [
   { href: "/", labelKey: "nav.public.home" },
+  { href: "/a-propos", labelKey: "nav.public.about" },
+  {
+    href: "/services",
+    labelKey: "nav.public.services",
+    children: [
+      { href: "/carte-anpe", labelKey: "nav.public.card" },
+      { href: "/visas-travail", labelKey: "nav.public.visas" },
+      { href: "/employeurs", labelKey: "nav.public.employerSpace" },
+    ],
+  },
   { href: "/offres", labelKey: "nav.public.offers" },
   { href: "/employeurs", labelKey: "nav.public.employers" },
-  { href: "/carte-anpe", labelKey: "nav.public.card" },
-  { href: "/visas-travail", labelKey: "nav.public.visas" },
+  { href: "/actualites", labelKey: "nav.public.news" },
   { href: "/contact", labelKey: "nav.public.contact" },
 ] as const;
 

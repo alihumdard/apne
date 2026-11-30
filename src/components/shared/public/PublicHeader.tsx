@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LogIn, Mail, Phone, UserPlus } from "lucide-react";
+import { ChevronDown, Mail, MapPin, Phone, UserCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
@@ -11,87 +11,80 @@ import { publicNav } from "@/config/navigation";
 import { siteSettings } from "@/config/settings";
 
 /**
- * Public header from the approved homepage revision: a thin contact strip, the
- * ANPE identity, then the dark green navigation bar.
+ * Public header following the approved homepage artwork: a white contact
+ * strip, the ANPE identity on the left, then the navigation row with the
+ * active item underlined in orange.
  */
 export async function PublicHeader() {
   const t = await getTranslations();
 
   return (
-    <header className="relative z-50">
-      <div className="border-b border-border-subtle bg-surface">
-        <Container className="flex h-14 items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="flex items-center gap-3 rounded-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-            aria-label={`${siteSettings.agencyShortName} — ${t("nav.public.home")}`}
-          >
-            <Image
-              src={siteSettings.logo.src}
-              alt=""
-              width={44}
-              height={44}
-              className="size-11 shrink-0 object-contain"
-              priority
-            />
-            <span className="leading-tight">
-              <span className="block text-lg font-extrabold text-primary-dark">
-                {siteSettings.agencyShortName}
-              </span>
-              <span className="hidden text-[11px] text-muted-foreground sm:block">
-                {siteSettings.agencyName}
-              </span>
+    <header className="relative z-50 bg-surface">
+      <Container className="flex flex-wrap items-center justify-between gap-4 py-3">
+        <Link
+          href="/"
+          className="flex items-center gap-3 rounded-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          aria-label={`${siteSettings.agencyShortName} — ${t("nav.public.home")}`}
+        >
+          <Image
+            src={siteSettings.logo.src}
+            alt=""
+            width={56}
+            height={56}
+            className="size-14 shrink-0 object-contain"
+            priority
+          />
+          <span className="leading-tight">
+            <span className="block text-2xl font-extrabold tracking-tight text-primary">
+              {siteSettings.agencyShortName}
             </span>
-          </Link>
+            <span className="block max-w-56 text-[10px] font-bold uppercase leading-tight text-primary-dark">
+              {siteSettings.agencyName}
+            </span>
+          </span>
+        </Link>
 
-          <div className="hidden items-center gap-5 text-xs text-muted-foreground md:flex">
-            <a
-              href={`mailto:${siteSettings.contact.email}`}
-              className="flex items-center gap-1.5 rounded-sm hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-            >
-              <Mail className="size-4" aria-hidden="true" />
-              {siteSettings.contact.email}
-            </a>
-            <a
-              href={`tel:${siteSettings.contact.phone.replace(/\s/g, "")}`}
-              className="flex items-center gap-1.5 rounded-sm hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-            >
-              <Phone className="size-4" aria-hidden="true" />
-              {siteSettings.contact.phone}
-            </a>
-          </div>
-        </Container>
-      </div>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-foreground">
+          <span className="flex items-center gap-1.5">
+            <MapPin className="size-4 shrink-0 text-accent" aria-hidden="true" />
+            {t("nav.public.headquarters")}
+          </span>
+          <a
+            href={`tel:${siteSettings.contact.phone.replace(/\s/g, "")}`}
+            className="flex items-center gap-1.5 rounded-sm hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          >
+            <Phone className="size-4 shrink-0 text-accent" aria-hidden="true" />
+            {siteSettings.contact.phone}
+          </a>
+          <a
+            href={`mailto:${siteSettings.contact.email}`}
+            className="flex items-center gap-1.5 rounded-sm hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+          >
+            <Mail className="size-4 shrink-0 text-accent" aria-hidden="true" />
+            {siteSettings.contact.email}
+          </a>
+          <span className="flex items-center gap-1 rounded-md border border-border px-2.5 py-1 text-xs font-semibold">
+            FR
+            <ChevronDown className="size-3.5" aria-hidden="true" />
+          </span>
+        </div>
+      </Container>
 
-      <div className="bg-primary-dark text-primary-foreground">
-        <Container className="flex h-12 items-center justify-between gap-4">
-          {/* PublicNav reads usePathname() for the active item, which cannot
-              be prerendered. The fallback renders the same links without the
-              highlight, so the navigation is in the static shell and the
-              active state streams in. */}
+      <div className="border-t border-border-subtle">
+        <Container className="flex items-center justify-between gap-4">
+          {/* PublicNav reads usePathname() for the active item, which cannot be
+              prerendered. The fallback renders the same links without the
+              highlight, so navigation stays in the static shell. */}
           <Suspense fallback={<PublicNavFallback />}>
             <PublicNav />
           </Suspense>
 
-          <div className="hidden items-center gap-2 lg:flex">
-            <Button
-              asChild
-              size="sm"
-              variant="ghost"
-              className="text-primary-foreground hover:bg-primary-foreground/10"
-            >
-              <Link href="/connexion">
-                <LogIn aria-hidden="true" />
-                {t("nav.public.login")}
-              </Link>
-            </Button>
-            <Button asChild size="sm" variant="accent">
-              <Link href="/inscription">
-                <UserPlus aria-hidden="true" />
-                {t("nav.public.register")}
-              </Link>
-            </Button>
-          </div>
+          <Button asChild variant="accent" className="hidden shrink-0 rounded-full lg:inline-flex">
+            <Link href="/connexion">
+              <UserCircle aria-hidden="true" />
+              {t("nav.public.memberSpace")}
+            </Link>
+          </Button>
         </Container>
       </div>
     </header>
@@ -116,7 +109,7 @@ async function PublicNavFallback() {
           <li key={item.href}>
             <Link
               href={item.href}
-              className="flex h-12 items-center rounded-md px-3 text-sm font-semibold text-primary-foreground/90 hover:bg-primary-foreground/10 focus-visible:ring-2 focus-visible:ring-primary-foreground/60 focus-visible:outline-none"
+              className="flex h-12 items-center border-b-2 border-transparent px-3 text-sm font-semibold text-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               {t(item.labelKey)}
             </Link>

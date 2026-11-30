@@ -1,99 +1,74 @@
-import Link from "next/link";
-import { ArrowRight, Building2, GraduationCap, Handshake, Landmark } from "lucide-react";
+import Image from "next/image";
+import { Layers, Share2, Target } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { Container } from "@/components/shared/Container";
-import { Button } from "@/components/ui/button";
 
-/** "À propos de l'ANPE" plus the partner strip. */
+/**
+ * "Notre mission" block from the artwork: the ANPE building on the left, the
+ * mission statement and three pillars on the right.
+ */
 export async function HomeAbout() {
   const t = await getTranslations("home");
 
-  const partners = [
-    { icon: Landmark, label: t("partnerMinistry") },
-    { icon: Building2, label: t("partnerInstitutions") },
-    { icon: Handshake, label: t("partnerTechnical") },
-    { icon: GraduationCap, label: t("partnerprofessional") },
+  const pillars = [
+    { icon: Target, label: t("pillarOrient") },
+    { icon: Share2, label: t("pillarConnect") },
+    { icon: Layers, label: t("pillarSupport") },
   ];
 
   return (
-    <>
-      <section className="py-14">
-        <Container className="grid items-center gap-8 lg:grid-cols-2">
-          <div>
-            <h2 className="text-2xl font-extrabold text-primary-dark sm:text-3xl">
-              {t("aboutTitle")}
-            </h2>
-            <p className="mt-4 text-sm leading-7 text-muted-foreground">
-              {t("aboutText")}
-            </p>
-            <Button asChild variant="outline" className="mt-6">
-              <Link href="/a-propos">
-                {t("aboutCta")}
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
+    <section className="py-12">
+      <Container className="grid items-center gap-10 lg:grid-cols-2">
+        <div className="relative">
+          {/* Offset accent block behind the photograph, as in the artwork. */}
+          <div
+            className="absolute -bottom-4 -left-4 size-40 rounded-2xl bg-accent-subtle"
+            aria-hidden="true"
+          />
+          <div className="relative aspect-4/3 overflow-hidden rounded-2xl">
+            <Image
+              src="/anpe-building.png"
+              alt=""
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
           </div>
+        </div>
 
-          {/* Stylised building rather than a photograph: it recolours with the
-              theme and costs no extra request on a slow connection. */}
-          <div className="relative overflow-hidden rounded-2xl bg-primary-subtle p-8">
-            <svg
-              viewBox="0 0 320 180"
-              className="h-auto w-full text-primary"
-              role="img"
-              aria-label={t("aboutTitle")}
-            >
-              <rect x="40" y="60" width="240" height="110" rx="6" fill="currentColor" opacity="0.15" />
-              <rect x="60" y="80" width="200" height="90" rx="4" fill="currentColor" opacity="0.25" />
-              {Array.from({ length: 4 }).map((_, row) =>
-                Array.from({ length: 6 }).map((__, col) => (
-                  <rect
-                    key={`${row}-${col}`}
-                    x={74 + col * 31}
-                    y={92 + row * 19}
-                    width="20"
-                    height="12"
-                    rx="2"
-                    fill="currentColor"
-                    opacity="0.45"
-                  />
-                )),
-              )}
-              <rect x="146" y="20" width="28" height="42" rx="3" fill="currentColor" opacity="0.4" />
-              <path d="M160 10l14 8-14 8z" className="fill-accent" />
-              <rect x="20" y="170" width="280" height="8" rx="4" fill="currentColor" opacity="0.3" />
-            </svg>
-          </div>
-        </Container>
-      </section>
-
-      <section className="border-t border-border-subtle py-12">
-        <Container>
-          <h2 className="text-center text-xl font-extrabold text-primary-dark">
-            {t("partnersTitle")}
+        <div>
+          <h2 className="text-3xl font-extrabold text-primary">
+            {t("missionTitle")}
           </h2>
-          <ul className="mt-7 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {partners.map((partner) => {
-              const Icon = partner.icon;
+          <div className="mt-2 h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
+
+          <p className="mt-5 text-sm leading-7 text-muted-foreground sm:text-base">
+            {t("missionText")}
+          </p>
+
+          <ul className="mt-8 grid grid-cols-3 divide-x divide-border-subtle">
+            {pillars.map((pillar) => {
+              const Icon = pillar.icon;
               return (
                 <li
-                  key={partner.label}
-                  className="flex min-h-20 items-center gap-3 rounded-xl border border-border-subtle bg-surface px-4 py-3"
+                  key={pillar.label}
+                  className="flex flex-col items-center gap-2 px-2 text-center"
                 >
                   <Icon
-                    className="size-7 shrink-0 text-primary"
+                    className="size-7 text-accent"
+                    strokeWidth={1.8}
                     aria-hidden="true"
                   />
-                  <span className="text-xs font-semibold text-foreground sm:text-sm">
-                    {partner.label}
+                  <span className="text-sm font-bold text-primary-dark">
+                    {pillar.label}
                   </span>
                 </li>
               );
             })}
           </ul>
-        </Container>
-      </section>
-    </>
+        </div>
+      </Container>
+    </section>
   );
 }

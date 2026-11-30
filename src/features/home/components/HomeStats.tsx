@@ -1,73 +1,48 @@
-import { Briefcase, Globe, Handshake, Users } from "lucide-react";
+import { Briefcase, Building2, MapPin, Users } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { Container } from "@/components/shared/Container";
-import { formatNumber } from "@/lib/format";
 
 /**
- * "Chiffres clés" band. Figures match the approved homepage revision; they are
- * illustrative placeholders pending real ANPE data.
+ * Key-figures bar from the artwork: a single dark green band with four
+ * figures separated by vertical rules.
+ *
+ * The figures are illustrative placeholders pending real ANPE data.
  */
 export async function HomeStats() {
   const t = await getTranslations("home");
 
   const stats = [
-    {
-      icon: Users,
-      value: 12_580,
-      label: t("statJobSeekers"),
-      tone: "bg-status-success-subtle text-status-success",
-    },
-    {
-      icon: Briefcase,
-      value: 3_240,
-      label: t("statOffers"),
-      tone: "bg-status-info-subtle text-status-info",
-    },
-    {
-      icon: Handshake,
-      value: 2_960,
-      label: t("statPlacements"),
-      tone: "bg-accent-subtle text-accent-hover",
-    },
-    {
-      icon: Globe,
-      value: 420,
-      label: t("statVisas"),
-      tone: "bg-primary-subtle text-primary",
-    },
+    { icon: Users, value: "+100 000", label: t("statRegistered") },
+    { icon: Building2, value: "+5 000", label: t("statPartners") },
+    { icon: Briefcase, value: "+25 000", label: t("statOffers") },
+    { icon: MapPin, value: "8", label: t("statRegions") },
   ];
 
   return (
-    <section className="bg-canvas py-14">
+    <section className="pb-12">
       <Container>
-        <div className="text-center">
-          <h2 className="text-2xl font-extrabold text-primary-dark sm:text-3xl">
-            {t("statsTitle")}
-          </h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t("statsSubtitle")}
-          </p>
-        </div>
-
-        <dl className="mt-9 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <dl className="grid divide-y divide-primary-foreground/15 rounded-2xl bg-primary-dark px-4 py-6 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {stats.map((stat) => {
             const Icon = stat.icon;
             return (
               <div
                 key={stat.label}
-                className="flex flex-col items-center gap-2 rounded-xl border border-border-subtle bg-surface p-6 text-center"
+                className="flex items-center justify-center gap-3 px-4 py-4"
               >
-                <span
-                  className={`flex size-12 items-center justify-center rounded-xl ${stat.tone}`}
+                <Icon
+                  className="size-8 shrink-0 text-primary-foreground/80"
+                  strokeWidth={1.6}
                   aria-hidden="true"
-                >
-                  <Icon className="size-6" />
-                </span>
-                <dd className="text-2xl font-extrabold text-primary-dark">
-                  {formatNumber(stat.value)}
-                </dd>
-                <dt className="text-xs text-muted-foreground">{stat.label}</dt>
+                />
+                <div className="min-w-0">
+                  <dd className="text-2xl font-extrabold text-primary-foreground">
+                    {stat.value}
+                  </dd>
+                  <dt className="text-xs text-primary-foreground/75">
+                    {stat.label}
+                  </dt>
+                </div>
               </div>
             );
           })}
