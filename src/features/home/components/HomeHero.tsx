@@ -29,7 +29,7 @@ export async function HomeHero() {
           style={{ clipPath: "ellipse(98.5% 107% at 100% 50%)" }}
         >
           <Image
-            src="/anpe-hero-clean.png"
+            src="/anpe-hero.png"
             alt=""
             fill
             priority
@@ -71,7 +71,7 @@ export async function HomeHero() {
         {/* Below lg the photo sits under the text instead of beside it. */}
         <div className="relative -mx-4 h-56 sm:-mx-6 sm:h-72 lg:hidden">
           <Image
-            src="/anpe-hero-clean.png"
+            src="/anpe-hero.png"
             alt=""
             fill
             sizes="100vw"

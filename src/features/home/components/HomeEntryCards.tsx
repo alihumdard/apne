@@ -25,17 +25,17 @@ export async function HomeEntryCards() {
   return (
     <section aria-label={t("entryJobSeekers")} className="relative z-10">
       <Container>
-        <ul className="-mt-10 grid divide-y divide-border-subtle overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-lg sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <ul className="-mt-7 grid divide-y divide-border-subtle overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-lg sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {entries.map((entry) => {
             const Icon = entry.icon;
             return (
               <li key={entry.href}>
                 <Link
                   href={entry.href}
-                  className="flex h-full flex-col items-center justify-center gap-2.5 px-4 py-5 text-center transition-colors hover:bg-canvas focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  className="flex h-full flex-col items-center justify-center gap-3 px-4 py-6 text-center transition-colors hover:bg-canvas focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                 >
                   <Icon
-                    className="size-8 shrink-0 text-primary"
+                    className="size-10 shrink-0 text-primary"
                     strokeWidth={1.6}
                     aria-hidden="true"
                   />

@@ -19,15 +19,16 @@ export async function HomeAbout() {
 
   return (
     <section className="py-10">
-      <Container className="grid items-center gap-8 lg:grid-cols-2">
-        <div className="relative">
-          {/* Cream panels peeking out at opposite corners, as in the artwork. */}
+      <Container className="grid items-center gap-10 lg:grid-cols-2">
+        {/* Padded so the offset cream panels stay inside the container and the
+            photo's own edge lines up with the container margin. */}
+        <div className="relative p-4">
           <div
-            className="absolute -top-5 -left-5 h-32 w-40 rounded-3xl bg-accent-subtle"
+            className="absolute top-0 left-0 h-32 w-40 rounded-3xl bg-accent-subtle"
             aria-hidden="true"
           />
           <div
-            className="absolute -right-5 -bottom-5 h-28 w-36 rounded-3xl bg-accent-subtle"
+            className="absolute right-0 bottom-0 h-28 w-36 rounded-3xl bg-accent-subtle"
             aria-hidden="true"
           />
           <div className="relative aspect-video overflow-hidden rounded-2xl shadow-sm">
@@ -60,10 +61,10 @@ export async function HomeAbout() {
               return (
                 <li
                   key={pillar.label}
-                  className="flex flex-col items-center gap-2 px-2 text-center"
+                  className="flex flex-col items-center gap-2.5 px-2 text-center"
                 >
                   <Icon
-                    className="size-7 text-accent"
+                    className="size-9 text-accent"
                     strokeWidth={1.8}
                     aria-hidden="true"
                   />
