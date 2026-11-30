@@ -84,7 +84,7 @@ export function FilterBar({
         className,
       )}
     >
-      <div className="relative min-w-56 flex-1">
+      <div className="relative w-full min-w-0 sm:w-auto sm:min-w-56 sm:flex-1">
         <Search
           className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
           aria-hidden="true"
@@ -116,7 +116,7 @@ export function FilterBar({
           >
             <SelectTrigger
               aria-label={field.label}
-              className="w-auto min-w-40 flex-none"
+              className="w-full min-w-0 flex-none sm:w-auto sm:min-w-40"
             >
               <SelectValue placeholder={field.label} />
             </SelectTrigger>

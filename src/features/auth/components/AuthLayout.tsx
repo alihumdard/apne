@@ -68,7 +68,7 @@ export async function AuthLayout({
             </div>
           </div>
 
-          <div className="p-6 sm:p-10">
+          <div className="p-5 sm:p-8 lg:p-10">
             <h1 className="sr-only">{title}</h1>
             {children}
           </div>

@@ -78,7 +78,7 @@ export function Stepper({
               )}
             </div>
 
-            <span className="min-w-0 text-center">
+            <span className="hidden min-w-0 text-center sm:block">
               <span
                 className={cn(
                   "block truncate text-xs font-semibold",

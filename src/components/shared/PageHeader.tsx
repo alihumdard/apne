@@ -34,7 +34,7 @@ export function PageHeader({
       )}
     >
       <Skyline />
-      <div className="relative flex flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-6">
+      <div className="relative flex flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5">
         <div className="min-w-0 flex-1">
           {breadcrumb?.length ? (
             <Breadcrumb items={breadcrumb} className="mb-2" />
@@ -46,7 +46,7 @@ export function PageHeader({
               </span>
             ) : null}
             <div className="min-w-0">
-              <h1 className="truncate text-xl font-extrabold sm:text-2xl">
+              <h1 className="text-lg font-extrabold break-words sm:truncate sm:text-2xl">
                 {title}
               </h1>
               {subtitle ? (
@@ -58,7 +58,7 @@ export function PageHeader({
           </div>
         </div>
         {actions ? (
-          <div className="flex flex-wrap items-center gap-2">{actions}</div>
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">{actions}</div>
         ) : null}
       </div>
     </header>
@@ -70,7 +70,7 @@ function Skyline() {
   return (
     <svg
       aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 right-0 h-full w-72 text-primary-foreground/10"
+      className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-72 text-primary-foreground/10 sm:block"
       viewBox="0 0 288 96"
       preserveAspectRatio="xMaxYMax slice"
       fill="currentColor"

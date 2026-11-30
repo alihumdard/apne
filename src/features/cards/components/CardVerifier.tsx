@@ -50,7 +50,7 @@ export function CardVerifier() {
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[360px_1fr]">
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,360px)_1fr]">
       <Card className="h-fit">
         <CardHeader>
           <CardTitle>
