@@ -18,8 +18,8 @@ export async function HomeAbout() {
   ];
 
   return (
-    <section className="py-12">
-      <Container className="grid items-center gap-10 lg:grid-cols-2">
+    <section className="py-10">
+      <Container className="grid items-center gap-8 lg:grid-cols-2">
         <div className="relative">
           {/* Cream panels peeking out at opposite corners, as in the artwork. */}
           <div

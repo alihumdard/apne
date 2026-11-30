@@ -20,7 +20,7 @@ export async function PublicHeader() {
 
   return (
     <header className="relative z-50 bg-surface">
-      <Container className="flex flex-wrap items-center justify-between gap-4 py-3">
+      <Container className="flex flex-wrap items-center justify-between gap-4 py-2.5">
         <Link
           href="/"
           className="flex items-center gap-3 rounded-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
@@ -29,9 +29,9 @@ export async function PublicHeader() {
           <Image
             src={siteSettings.logo.src}
             alt=""
-            width={56}
-            height={56}
-            className="size-14 shrink-0 object-contain"
+            width={72}
+            height={72}
+            className="size-16 shrink-0 object-contain sm:size-[72px]"
             priority
           />
           <span className="leading-tight">

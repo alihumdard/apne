@@ -20,9 +20,9 @@ export async function HomeStats() {
   ];
 
   return (
-    <section className="pb-12">
+    <section className="pb-10">
       <Container>
-        <dl className="grid divide-y divide-primary-foreground/15 rounded-2xl bg-primary-dark px-4 py-6 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <dl className="grid divide-y divide-primary-foreground/15 rounded-2xl bg-primary-dark px-4 py-5 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {stats.map((stat) => {
             const Icon = stat.icon;
             return (
