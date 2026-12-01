@@ -20,8 +20,10 @@ export async function PublicHeader() {
 
   return (
     <header className="sticky top-0 z-50 shadow-sm">
-      {/* Brand strip. */}
-      <div className="border-b border-border-subtle bg-surface">
+      {/* Brand strip. Hidden on a phone, where it would hold only the
+          mark: the contacts beside it are already hidden below md, so
+          the mark moves into the green bar instead. */}
+      <div className="hidden border-b border-border-subtle bg-surface lg:block">
         <Container className="flex flex-nowrap items-center justify-between gap-2 py-2 sm:gap-4 sm:py-2.5">
           <Link
             href="/"
@@ -67,7 +69,27 @@ export async function PublicHeader() {
 
       {/* Navigation bar. */}
       <div className="bg-primary">
-        <Container className="flex items-center justify-between gap-4 py-1.5">
+        <Container className="flex items-center justify-between gap-3 py-1.5">
+          {/* The agency's mark, shown here only while the brand strip above
+              is hidden. */}
+          <Link
+            href="/"
+            className="flex shrink-0 items-center gap-2 rounded-sm focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none lg:hidden"
+            aria-label={`${siteSettings.agencyShortName} — ${t("nav.public.home")}`}
+          >
+            <Image
+              src={siteSettings.logo.src}
+              alt=""
+              width={80}
+              height={80}
+              className="size-8 shrink-0 rounded-full bg-surface object-contain p-0.5"
+              priority
+            />
+            <span className="text-base font-extrabold tracking-tight text-primary-foreground">
+              {siteSettings.agencyShortName}
+            </span>
+          </Link>
+
           {/* PublicNav reads usePathname() for the active item, which cannot
               be prerendered. The fallback renders the same links without the
               highlight, so navigation stays in the static shell. */}
