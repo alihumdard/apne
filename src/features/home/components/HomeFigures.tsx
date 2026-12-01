@@ -46,7 +46,7 @@ export async function HomeFigures() {
   ];
 
   return (
-    <section className="py-6 sm:py-8 lg:py-10">
+    <section className="py-10 sm:py-12 lg:py-14">
       <Container>
         <div className="relative overflow-hidden rounded-2xl bg-primary-subtle/45 lg:min-h-[21rem]">
           {/* The artwork is a full band that already fades to the right, so

@@ -19,7 +19,7 @@ export async function HomeSteps() {
   ];
 
   return (
-    <section className="bg-canvas py-12 sm:py-16 lg:py-20">
+    <section className="bg-canvas py-10 sm:py-12 lg:py-14">
       <Container>
         <div className="flex items-center justify-center gap-3 sm:gap-4">
           <span className="h-px w-8 bg-border sm:w-16" aria-hidden="true" />

@@ -15,7 +15,7 @@ export async function HomePartners() {
   ];
 
   return (
-    <section className="bg-canvas pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20">
+    <section className="bg-canvas py-10 sm:py-12 lg:py-14">
       <Container>
         <div className="text-center">
           <h2 className="text-xl font-extrabold text-primary-dark sm:text-2xl lg:text-3xl">

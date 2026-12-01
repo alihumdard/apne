@@ -33,7 +33,7 @@ export async function HomeNews() {
     .slice(0, 3);
 
   return (
-    <section className="bg-canvas py-12 sm:py-16 lg:py-20">
+    <section className="bg-canvas py-10 sm:py-12 lg:py-14">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>

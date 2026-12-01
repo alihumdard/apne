@@ -24,7 +24,7 @@ export async function HomeLatestOffers() {
     .slice(0, 6);
 
   return (
-    <section className="py-6 sm:py-8 lg:py-10">
+    <section className="py-10 sm:py-12 lg:py-14">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
