@@ -89,12 +89,17 @@ export function AppShell({
         </div>
       ) : null}
 
-      <div className="lg:pl-64">
+      <div className="min-w-0 lg:pl-64">
         <AppTopbar onOpenSidebar={() => setDrawerOpen(true)} />
         <div className="border-b border-border bg-surface px-4 py-2 md:hidden">
           <RoleSwitcher />
         </div>
-        <main id="contenu" className="p-4 sm:p-6">{children}</main>
+        {/* min-w-0 so a wide child cannot stretch the column, and the
+            overflow guard so one that still does scrolls inside itself
+            rather than taking the page with it. */}
+        <main id="contenu" className="min-w-0 overflow-x-hidden p-4 sm:p-6">
+          {children}
+        </main>
       </div>
     </div>
   );

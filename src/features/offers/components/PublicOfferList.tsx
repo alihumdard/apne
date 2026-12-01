@@ -71,7 +71,7 @@ export function PublicOfferList() {
       />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="flex items-center gap-2 text-sm font-semibold text-primary-dark">
+        <div className="flex items-center gap-2 text-sm font-semibold text-primary-dark">
           {isPending ? (
             <Skeleton className="h-4 w-32" />
           ) : (
@@ -83,7 +83,7 @@ export function PublicOfferList() {
               aria-label={t("common.loading")}
             />
           ) : null}
-        </p>
+        </div>
 
         <Select
           value={params.sort ?? "-date_publication"}
