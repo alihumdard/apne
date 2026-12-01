@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Briefcase, Globe, Handshake, Users } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
@@ -5,8 +6,9 @@ import { Container } from "@/components/shared/Container";
 import { formatNumber } from "@/lib/format";
 
 /**
- * "Chiffres clés" band from the artwork: four pastel tiles on a light green
- * ground, with the monument motif on the left.
+ * "Chiffres cles" band from the artwork: four pastel tiles over the monument
+ * photograph, which fades into the band's own background on the right so the
+ * figures stay readable across it.
  *
  * Figures are illustrative placeholders pending real ANPE data.
  */
@@ -43,30 +45,32 @@ export async function HomeFigures() {
   return (
     <section className="py-8 lg:py-10">
       <Container>
-        <div className="grid items-center gap-4 overflow-hidden rounded-2xl bg-primary-subtle/50 p-4 sm:gap-6 sm:p-6 lg:grid-cols-[200px_1fr] lg:p-8">
-          {/* Monument motif, drawn rather than loaded so it recolours with the
-              theme and costs no extra request. */}
-          <div className="hidden justify-center lg:flex">
-            <svg
-              viewBox="0 0 160 190"
-              className="h-44 w-auto text-primary"
-              aria-hidden="true"
-              fill="currentColor"
-            >
-              <path d="M80 8l8 34 14 14-14 8 10 42-18 10-18-10 10-42-14-8 14-14z" opacity="0.85" />
-              <path d="M62 120h36l8 46H54z" opacity="0.7" />
-              <rect x="34" y="166" width="92" height="10" rx="3" opacity="0.5" />
-              <rect x="22" y="176" width="116" height="8" rx="3" opacity="0.35" />
-            </svg>
+        <div className="relative overflow-hidden rounded-2xl bg-primary-subtle/50">
+          {/* The monument sits behind the content on wider screens. On a
+              phone it would compete with the figures, so it is dropped
+              rather than shrunk into illegibility. */}
+          <div className="absolute inset-0 hidden sm:block" aria-hidden="true">
+            <Image
+              src="/anpe-monument.webp"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-left-bottom"
+            />
+            {/* Fades the photograph into the band so the tiles keep their
+                contrast where they overlap it. */}
+            <div className="absolute inset-0 bg-gradient-to-r from-primary-subtle/10 via-primary-subtle/80 to-primary-subtle" />
           </div>
 
-          <div>
-            <h2 className="text-xl font-extrabold text-primary-dark sm:text-2xl lg:text-3xl">
-              {t("figuresTitle")}
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {t("figuresSubtitle")}
-            </p>
+          <div className="relative p-4 sm:p-6 lg:p-8">
+            <div className="text-center">
+              <h2 className="text-xl font-extrabold text-primary-dark sm:text-2xl lg:text-3xl">
+                {t("figuresTitle")}
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {t("figuresSubtitle")}
+              </p>
+            </div>
 
             <dl className="mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:gap-3 md:grid-cols-4">
               {figures.map((figure) => {

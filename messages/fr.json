@@ -357,7 +357,8 @@
     "figureOffers": "Offres d'emploi",
     "figurePlacements": "Placements",
     "figureVisas": "Visas de travail",
-    "partnerProfessional": "Organisations professionnelles"
+    "partnerProfessional": "Organisations professionnelles",
+    "missionMore": "En savoir plus"
   },
   "auth": {
     "loginTitle": "Connexion",

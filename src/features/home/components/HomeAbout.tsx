@@ -1,12 +1,15 @@
 import Image from "next/image";
-import { Layers, Share2, Target } from "lucide-react";
+import { ArrowRight, Layers, Share2, Target } from "lucide-react";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { Container } from "@/components/shared/Container";
+import { Button } from "@/components/ui/button";
 
 /**
- * "Notre mission" block from the artwork: the ANPE building on the left, the
- * mission statement and three pillars on the right.
+ * "A propos de l'ANPE" block from the artwork: the mission statement and
+ * three pillars on the left, the agency building on the right, sitting on an
+ * orange shape offset behind it.
  */
 export async function HomeAbout() {
   const t = await getTranslations("home");
@@ -19,30 +22,8 @@ export async function HomeAbout() {
 
   return (
     <section className="py-6 sm:py-8 lg:py-10">
-      <Container className="grid items-center gap-5 sm:gap-8 lg:grid-cols-2 lg:gap-10">
-        {/* Padded so the offset cream panels stay inside the container and the
-            photo's own edge lines up with the container margin. */}
-        <div className="relative p-2 sm:p-4">
-          <div
-            className="absolute top-0 left-0 h-20 w-28 rounded-2xl bg-accent-subtle sm:h-32 sm:w-40 sm:rounded-3xl"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute right-0 bottom-0 h-20 w-24 rounded-2xl bg-accent-subtle sm:h-28 sm:w-36 sm:rounded-3xl"
-            aria-hidden="true"
-          />
-          <div className="relative aspect-video overflow-hidden rounded-2xl shadow-sm">
-            <Image
-              src="/anpe-mission.png"
-              alt=""
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-
-        <div>
+      <Container className="grid items-center gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-12">
+        <div className="order-2 lg:order-1">
           <h2 className="text-xl font-extrabold text-primary sm:text-2xl lg:text-3xl">
             {t("missionTitle")}
           </h2>
@@ -75,7 +56,30 @@ export async function HomeAbout() {
               );
             })}
           </ul>
+
+          <Button asChild variant="outline" size="sm" className="mt-6 rounded-full">
+            <Link href="/a-propos">
+              {t("missionMore")}
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
         </div>
+
+        {/* The supplied artwork already carries its own orange shape and
+            white border, so the photograph is placed on its own. Wrapping it
+            in a second card and offset shape drew both twice. */}
+        <div className="order-1 lg:order-2">
+          <Image
+            src="/anpe-building-card.webp"
+            alt=""
+            width={1200}
+            height={600}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="h-auto w-full"
+            priority={false}
+          />
+        </div>
+
       </Container>
     </section>
   );
