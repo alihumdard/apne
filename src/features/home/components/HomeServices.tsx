@@ -26,7 +26,7 @@ export async function HomeServices() {
   ];
 
   return (
-    <section className="pt-12 pb-6 sm:pt-16 sm:pb-8 lg:pt-20 lg:pb-10">
+    <section className="bg-canvas pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20">
       <Container>
         {/* The heading sits between two short rules, as in the artwork. */}
         <div className="flex items-center justify-center gap-3 sm:gap-4">
@@ -47,13 +47,13 @@ export async function HomeServices() {
             return (
               <li
                 key={service.label}
-                className="flex flex-col items-center gap-2.5 rounded-2xl border border-border-subtle bg-surface p-3.5 text-center shadow-sm transition-shadow hover:shadow-md sm:gap-3 sm:p-5"
+                className="flex h-full flex-col items-center gap-3 rounded-2xl bg-surface p-4 text-center shadow-[0_1px_3px_rgba(0,0,0,0.06),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-black/5 transition-all hover:-translate-y-0.5 hover:shadow-[0_2px_6px_rgba(0,0,0,0.08),0_12px_28px_-10px_rgba(0,0,0,0.18)] sm:gap-3.5 sm:p-6"
               >
                 <span
-                  className={`flex size-11 items-center justify-center rounded-xl sm:size-14 ${service.tone}`}
+                  className={`flex size-12 items-center justify-center rounded-2xl sm:size-16 ${service.tone}`}
                   aria-hidden="true"
                 >
-                  <Icon className="size-5 sm:size-7" strokeWidth={1.7} />
+                  <Icon className="size-6 sm:size-8" strokeWidth={1.7} />
                 </span>
                 <span className="text-xs font-bold leading-tight text-primary-dark sm:text-sm">
                   {service.label}

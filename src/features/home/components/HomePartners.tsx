@@ -15,7 +15,7 @@ export async function HomePartners() {
   ];
 
   return (
-    <section className="pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
+    <section className="bg-canvas pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20">
       <Container>
         <div className="text-center">
           <h2 className="text-xl font-extrabold text-primary-dark sm:text-2xl lg:text-3xl">
@@ -33,7 +33,7 @@ export async function HomePartners() {
             return (
               <li
                 key={partner.label}
-                className="flex min-h-20 items-center gap-2 rounded-xl border border-border-subtle bg-surface px-3 py-3 sm:min-h-24 sm:gap-4 sm:px-5 sm:py-4"
+                className="flex min-h-20 items-center gap-2 rounded-xl bg-surface px-3 py-3 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-black/5 sm:min-h-24 sm:gap-4 sm:px-5 sm:py-4"
               >
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary-subtle text-primary sm:size-12">
                   <Icon className="size-5 sm:size-6" strokeWidth={1.7} aria-hidden="true" />

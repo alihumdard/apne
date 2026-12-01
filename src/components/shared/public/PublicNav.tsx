@@ -122,7 +122,7 @@ export function PublicNav() {
           id="public-nav-panel"
           className="absolute inset-x-0 top-full mt-5 border-t border-border-subtle bg-surface shadow-lg lg:hidden"
         >
-          <ul className="mx-auto w-full max-w-[90rem] px-4 py-2 sm:px-5">
+          <ul className="mx-auto w-full max-w-7xl px-4 py-2 sm:px-6">
             {publicNav.map((item) => {
               const children = "children" in item ? item.children : undefined;
               return (
