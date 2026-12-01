@@ -21,8 +21,8 @@ export default function Home() {
       <HomeHero />
       <HomeEntryCards />
       <HomeServices />
-      <HomeAbout />
       <HomeFigures />
+      <HomeAbout />
       <HomeStats />
       <HomePartners />
     </>

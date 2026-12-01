@@ -21,8 +21,8 @@ export async function PublicHeader() {
   return (
     <header className="sticky top-0 z-50 shadow-sm">
       {/* Brand strip. */}
-      <div className="bg-surface">
-        <Container className="flex flex-nowrap items-center justify-between gap-2 py-2.5 sm:gap-4">
+      <div className="border-b border-border-subtle bg-surface">
+        <Container className="flex flex-nowrap items-center justify-between gap-2 py-3 sm:gap-4 sm:py-3.5">
           <Link
             href="/"
             className="flex items-center gap-2 rounded-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
@@ -33,14 +33,14 @@ export async function PublicHeader() {
               alt=""
               width={80}
               height={80}
-              className="size-10 shrink-0 object-contain sm:size-11"
+              className="size-11 shrink-0 object-contain sm:size-12"
               priority
             />
             <span className="leading-tight">
-              <span className="block text-lg font-extrabold leading-none tracking-tight text-primary sm:text-xl">
+              <span className="block text-xl font-extrabold leading-none tracking-tight text-primary sm:text-[1.4rem]">
                 {siteSettings.agencyShortName}
               </span>
-              <span className="mt-0.5 hidden max-w-60 text-[10px] font-semibold leading-tight text-muted-foreground sm:block lg:max-w-none">
+              <span className="mt-0.5 hidden max-w-60 text-[11px] font-semibold leading-tight text-muted-foreground sm:block lg:max-w-none">
                 {siteSettings.agencyName}
               </span>
             </span>

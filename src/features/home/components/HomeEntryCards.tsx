@@ -48,7 +48,7 @@ export async function HomeEntryCards() {
   ];
 
   return (
-    <section aria-label={t("entryJobSeekerTitle")} className="pt-4 sm:pt-5">
+    <section aria-label={t("entryJobSeekerTitle")} className="py-5 sm:py-7">
       <Container>
         <ul className="grid gap-3 sm:grid-cols-3 sm:gap-4">
           {entries.map((entry) => {
@@ -57,7 +57,7 @@ export async function HomeEntryCards() {
               <li key={entry.href}>
                 <Link
                   href={entry.href}
-                  className={`group flex h-full items-center gap-3 rounded-2xl ${entry.card} p-3.5 shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none sm:p-4`}
+                  className={`group flex h-full items-center gap-3 rounded-2xl ${entry.card} p-4 shadow-[0_1px_3px_rgba(0,0,0,0.05),0_10px_28px_-14px_rgba(0,0,0,0.15)] ring-1 ring-black/5 transition-all hover:-translate-y-0.5 hover:shadow-[0_2px_6px_rgba(0,0,0,0.08),0_14px_32px_-12px_rgba(0,0,0,0.2)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none sm:p-4`}
                 >
                   <Icon
                     className={`size-8 shrink-0 sm:size-9 ${entry.icons}`}
