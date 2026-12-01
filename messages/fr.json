@@ -373,7 +373,21 @@
     "step4Text": "Candidatez et suivez vos démarches depuis votre espace.",
     "newsTitle": "Actualités",
     "newsSubtitle": "Les dernières communications de l'agence.",
-    "newsAll": "Toutes les actualités"
+    "newsAll": "Toutes les actualités",
+    "employersTitle": "Vous recrutez ?",
+    "employersText": "Publiez vos offres, consultez les profils des demandeurs d'emploi et suivez vos demandes de visa de travail depuis un espace dédié.",
+    "employersPoint1": "Publication et suivi de vos offres",
+    "employersPoint2": "Accès aux profils correspondant à vos besoins",
+    "employersPoint3": "Dépôt et suivi des demandes de visa",
+    "employersCta": "Espace Employeur",
+    "contactTitle": "Nous contacter",
+    "contactText": "Nos équipes sont à votre disposition dans les huit régions du Niger.",
+    "contactAddressLabel": "Siège",
+    "contactHoursLabel": "Horaires",
+    "contactPhoneLabel": "Téléphone",
+    "contactEmailLabel": "Adresse électronique",
+    "contactHours": "Du lundi au vendredi, 08h00 – 17h00",
+    "contactCta": "Voir la page contact"
   },
   "auth": {
     "loginTitle": "Connexion",

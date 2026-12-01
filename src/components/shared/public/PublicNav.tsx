@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { AnchorLink } from "@/components/shared/public/AnchorLink";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Mail, Menu, Phone, UserCircle, UserPlus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -39,8 +39,54 @@ export function PublicNav() {
     };
   }, [isOpen]);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  // usePathname() never carries a hash, so an anchor item can only be judged
+  // by which section is actually in view. Observed rather than measured on
+  // every scroll event, so it costs nothing while the reader moves.
+  const [visibleSection, setVisibleSection] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const sections = publicNav
+      .map((item) => item.href.split("#")[1])
+      .filter((id): id is string => Boolean(id))
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => element !== null);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const inView = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+
+        if (inView) setVisibleSection(inView.target.id);
+      },
+      // The band just under the sticky header is what counts as "in view".
+      { rootMargin: "-20% 0px -70% 0px" },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  const isActive = (href: string) => {
+    const [path, hash] = href.split("#");
+
+    if (hash) {
+      return pathname === "/" && visibleSection === hash;
+    }
+
+    // "Accueil" is active at the top of the homepage, before any section
+    // has come into view.
+    if (href === "/") {
+      return pathname === "/" && visibleSection === null;
+    }
+
+    return pathname.startsWith(path);
+  };
 
   /** A parent is active when the page itself or one of its children matches. */
   const isBranchActive = (item: (typeof publicNav)[number]) =>
@@ -73,7 +119,7 @@ export function PublicNav() {
           if (!children) {
             return (
               <li key={item.href}>
-                <Link
+                <AnchorLink
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
@@ -85,7 +131,7 @@ export function PublicNav() {
                   )}
                 >
                   {t(item.labelKey)}
-                </Link>
+                </AnchorLink>
               </li>
             );
           }
@@ -121,13 +167,13 @@ export function PublicNav() {
                 <ul className="absolute top-full left-0 z-50 min-w-56 rounded-lg border border-border-subtle bg-surface py-1.5 shadow-lg">
                   {children.map((child) => (
                     <li key={child.href}>
-                      <Link
+                      <AnchorLink
                         href={child.href}
                         onClick={() => setOpenMenu(null)}
                         className="block px-4 py-2.5 text-sm font-medium text-foreground hover:bg-canvas hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                       >
                         {t(child.labelKey)}
-                      </Link>
+                      </AnchorLink>
                     </li>
                   ))}
                 </ul>
@@ -201,7 +247,7 @@ export function PublicNav() {
                         />
                       </button>
                     ) : (
-                      <Link
+                      <AnchorLink
                         href={item.href}
                         onClick={() => setOpen(false)}
                         aria-current={isActive(item.href) ? "page" : undefined}
@@ -213,19 +259,19 @@ export function PublicNav() {
                         )}
                       >
                         {t(item.labelKey)}
-                      </Link>
+                      </AnchorLink>
                     )}
                     {children && isExpanded ? (
                       <ul className="mb-1 ml-4 border-l border-border-subtle pl-3">
                         {children.map((child) => (
                           <li key={child.href}>
-                            <Link
+                            <AnchorLink
                               href={child.href}
                               onClick={() => setOpen(false)}
                               className="flex h-10 items-center text-sm text-muted-foreground hover:text-primary"
                             >
                               {t(child.labelKey)}
-                            </Link>
+                            </AnchorLink>
                           </li>
                         ))}
                       </ul>
@@ -237,22 +283,22 @@ export function PublicNav() {
               {/* Inside the list, so they scroll with it and the last one
                   never presses against the phone's own bar. */}
               <li className="mt-3 space-y-2 border-t border-border-subtle pt-4">
-                <Link
+                <AnchorLink
                   href="/connexion"
                   onClick={() => setOpen(false)}
                   className="flex h-11 items-center justify-center gap-2 rounded-full border border-primary text-sm font-semibold text-primary"
                 >
                   <UserCircle className="size-4" aria-hidden="true" />
                   {t("nav.public.memberSpace")}
-                </Link>
-                <Link
+                </AnchorLink>
+                <AnchorLink
                   href="/inscription"
                   onClick={() => setOpen(false)}
                   className="flex h-11 items-center justify-center gap-2 rounded-full bg-accent text-sm font-semibold text-accent-foreground"
                 >
                   <UserPlus className="size-4" aria-hidden="true" />
                   {t("nav.public.register")}
-                </Link>
+                </AnchorLink>
               </li>
 
               <li className="mt-4 space-y-2 border-t border-border-subtle px-3 pt-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-[0.8rem] text-muted-foreground">

@@ -26,7 +26,9 @@ export async function HomeServices() {
   ];
 
   return (
-    <section className="bg-canvas py-10 sm:py-12 lg:py-14">
+    <section
+      id="services"
+      className="scroll-mt-28 bg-canvas py-10 sm:py-12 lg:py-14">
       <Container>
         {/* The heading sits between two short rules, as in the artwork. */}
         <div className="flex items-center justify-center gap-3 sm:gap-4">

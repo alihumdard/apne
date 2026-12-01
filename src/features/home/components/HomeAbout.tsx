@@ -15,7 +15,9 @@ export async function HomeAbout() {
   const t = await getTranslations("home");
 
   return (
-    <section className="py-10 sm:py-12 lg:py-14">
+    <section
+      id="about"
+      className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
       <Container className="grid items-center gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-12">
         <div className="order-2 lg:order-1">
           <h2 className="text-xl font-extrabold text-primary sm:text-2xl lg:text-3xl">

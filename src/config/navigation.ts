@@ -29,15 +29,16 @@ export type NavItem = {
 /**
  * Public top navigation, following the approved homepage artwork.
  *
- * "Services" is a dropdown holding the service pages the spec lists
- * separately (Carte ANPE, Visas de travail), so both the artwork's structure
- * and the specified destinations are kept.
+ * Most items address a section of the homepage rather than a page of its
+ * own: only the job offers, the member space and registration are separate
+ * destinations. The service pages the specification lists separately stay
+ * reachable through the Services dropdown.
  */
 export const publicNav = [
   { href: "/", labelKey: "nav.public.home" },
-  { href: "/a-propos", labelKey: "nav.public.about" },
+  { href: "/#about", labelKey: "nav.public.about" },
   {
-    href: "/services",
+    href: "/#services",
     labelKey: "nav.public.services",
     children: [
       { href: "/carte-anpe", labelKey: "nav.public.card" },
@@ -46,9 +47,9 @@ export const publicNav = [
     ],
   },
   { href: "/offres", labelKey: "nav.public.offers" },
-  { href: "/employeurs", labelKey: "nav.public.employers" },
-  { href: "/actualites", labelKey: "nav.public.news" },
-  { href: "/contact", labelKey: "nav.public.contact" },
+  { href: "/#employers", labelKey: "nav.public.employers" },
+  { href: "/#news", labelKey: "nav.public.news" },
+  { href: "/#contact", labelKey: "nav.public.contact" },
 ] as const;
 
 export const jobSeekerNav: readonly NavItem[] = [

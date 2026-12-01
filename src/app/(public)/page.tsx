@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { HomeAbout } from "@/features/home/components/HomeAbout";
 import { HomeEntryCards } from "@/features/home/components/HomeEntryCards";
 import { HomeFigures } from "@/features/home/components/HomeFigures";
+import { HomeContact } from "@/features/home/components/HomeContact";
+import { HomeEmployers } from "@/features/home/components/HomeEmployers";
 import { HomeHero } from "@/features/home/components/HomeHero";
 import { HomeLatestOffers } from "@/features/home/components/HomeLatestOffers";
 import { HomeNews } from "@/features/home/components/HomeNews";
@@ -28,9 +30,11 @@ export default function Home() {
       <HomeSteps />
       <HomeFigures />
       <HomeAbout />
+      <HomeEmployers />
       <HomeNews />
       <HomeStats />
       <HomePartners />
+      <HomeContact />
     </>
   );
 }
