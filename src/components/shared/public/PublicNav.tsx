@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, UserCircle, X } from "lucide-react";
+import { ChevronDown, Menu, UserCircle, UserPlus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { publicNav } from "@/config/navigation";
+import { siteSettings } from "@/config/settings";
 import { cn } from "@/lib/utils";
 
 /**
@@ -18,6 +19,25 @@ export function PublicNav() {
   const pathname = usePathname();
   const [isOpen, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+
+  // While the drawer is open the page behind it must not scroll, and Escape
+  // should close it like any other dialog.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen]);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -118,58 +138,96 @@ export function PublicNav() {
       </ul>
 
       {isOpen ? (
-        <div
-          id="public-nav-panel"
-          className="absolute inset-x-0 top-full mt-5 border-t border-border-subtle bg-surface shadow-lg lg:hidden"
-        >
-          <ul className="mx-auto w-full max-w-7xl px-4 py-2 sm:px-6">
-            {publicNav.map((item) => {
-              const children = "children" in item ? item.children : undefined;
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                    className={cn(
-                      "flex h-12 items-center rounded-md px-3 text-sm font-semibold",
-                      isActive(item.href)
-                        ? "bg-accent-subtle text-accent"
-                        : "text-foreground hover:bg-canvas",
-                    )}
-                  >
-                    {t(item.labelKey)}
-                  </Link>
-                  {children ? (
-                    <ul className="mb-1 ml-4 border-l border-border-subtle pl-3">
-                      {children.map((child) => (
-                        <li key={child.href}>
-                          <Link
-                            href={child.href}
-                            onClick={() => setOpen(false)}
-                            className="flex h-10 items-center text-sm text-muted-foreground hover:text-primary"
-                          >
-                            {t(child.labelKey)}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </li>
-              );
-            })}
-            <li className="mt-2 border-t border-border-subtle pt-3 pb-3">
+        <>
+          {/* Dismisses the drawer by tapping away from it. */}
+          <button
+            type="button"
+            aria-label={t("common.closeMenu")}
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-40 cursor-default bg-black/40 lg:hidden"
+          />
+
+          <div
+            id="public-nav-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("nav.sidebarLabel")}
+            className="fixed inset-y-0 right-0 z-50 flex w-[86%] max-w-xs flex-col bg-surface shadow-2xl lg:hidden"
+          >
+            <div className="flex items-center justify-between border-b border-border-subtle px-4 py-3">
+              <span className="text-sm font-extrabold tracking-tight text-primary">
+                {siteSettings.agencyShortName}
+              </span>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label={t("common.closeMenu")}
+                className="inline-flex size-10 cursor-pointer items-center justify-center rounded-lg text-primary-dark hover:bg-canvas focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              >
+                <X className="size-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* The drawer carries its own scroll, so a long menu never
+                moves the page beneath it. */}
+            <ul className="flex-1 overflow-y-auto px-3 py-2">
+              {publicNav.map((item) => {
+                const children = "children" in item ? item.children : undefined;
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      className={cn(
+                        "flex h-12 items-center rounded-lg px-3 text-sm font-semibold",
+                        isActive(item.href)
+                          ? "bg-accent-subtle text-accent"
+                          : "text-foreground hover:bg-canvas",
+                      )}
+                    >
+                      {t(item.labelKey)}
+                    </Link>
+                    {children ? (
+                      <ul className="mb-1 ml-4 border-l border-border-subtle pl-3">
+                        {children.map((child) => (
+                          <li key={child.href}>
+                            <Link
+                              href={child.href}
+                              onClick={() => setOpen(false)}
+                              className="flex h-10 items-center text-sm text-muted-foreground hover:text-primary"
+                            >
+                              {t(child.labelKey)}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="space-y-2 border-t border-border-subtle p-3">
               <Link
                 href="/connexion"
                 onClick={() => setOpen(false)}
-                className="flex h-11 items-center justify-center gap-2 rounded-full bg-accent text-sm font-semibold text-accent-foreground"
+                className="flex h-11 items-center justify-center gap-2 rounded-full border border-primary text-sm font-semibold text-primary"
               >
                 <UserCircle className="size-4" aria-hidden="true" />
                 {t("nav.public.memberSpace")}
               </Link>
-            </li>
-          </ul>
-        </div>
+              <Link
+                href="/inscription"
+                onClick={() => setOpen(false)}
+                className="flex h-11 items-center justify-center gap-2 rounded-full bg-accent text-sm font-semibold text-accent-foreground"
+              >
+                <UserPlus className="size-4" aria-hidden="true" />
+                {t("nav.public.register")}
+              </Link>
+            </div>
+          </div>
+        </>
       ) : null}
     </nav>
   );
