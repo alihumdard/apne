@@ -1,53 +1,63 @@
-import Link from "next/link";
-import { BadgeCheck, Compass, Globe, IdCard, Users } from "lucide-react";
+import {
+  BadgeCheck,
+  Compass,
+  Globe,
+  IdCard,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { Container } from "@/components/shared/Container";
 
-/** The five Version 1 services, as five cards in the artwork. */
+/**
+ * "Nos services" from the artwork: five tiles, each with a tinted icon chip
+ * above its label, under a rule-flanked heading.
+ */
 export async function HomeServices() {
   const t = await getTranslations("home");
 
-  const services = [
-    { href: "/services", icon: Compass, label: t("serviceOrientation") },
-    { href: "/services", icon: Users, label: t("serviceSupport") },
-    { href: "/offres", icon: BadgeCheck, label: t("serviceValidation") },
-    { href: "/carte-anpe", icon: IdCard, label: t("serviceCard") },
-    { href: "/visas-travail", icon: Globe, label: t("serviceVisa") },
+  const services: { icon: LucideIcon; label: string; tone: string }[] = [
+    { icon: Compass, label: t("serviceOrientation"), tone: "bg-status-success-subtle text-status-success" },
+    { icon: Users, label: t("serviceSupport"), tone: "bg-status-info-subtle text-status-info" },
+    { icon: BadgeCheck, label: t("serviceValidation"), tone: "bg-primary-subtle text-primary" },
+    { icon: IdCard, label: t("serviceCard"), tone: "bg-accent-subtle text-accent-hover" },
+    { icon: Globe, label: t("serviceVisa"), tone: "bg-status-info-subtle text-status-info" },
   ];
 
   return (
-    <section className="py-8 lg:py-10">
+    <section className="py-7 sm:py-9 lg:py-11">
       <Container>
-        <div className="text-center">
-          <h2 className="text-xl font-extrabold text-primary-dark sm:text-2xl lg:text-3xl">
+        {/* The heading sits between two short rules, as in the artwork. */}
+        <div className="flex items-center justify-center gap-3 sm:gap-4">
+          <span className="h-px w-8 bg-border sm:w-16" aria-hidden="true" />
+          <h2 className="text-center text-xl font-extrabold text-primary-dark sm:text-2xl lg:text-3xl">
             {t("servicesTitle")}
           </h2>
-          <div
-            className="mx-auto mt-2 h-1 w-20 rounded-full bg-accent"
-            aria-hidden="true"
-          />
-          <p className="mx-auto mt-2 max-w-2xl text-xs leading-5 text-muted-foreground sm:mt-3 sm:text-sm">
-            {t("servicesSubtitle")}
-          </p>
+          <span className="h-px w-8 bg-border sm:w-16" aria-hidden="true" />
         </div>
 
-        <ul className="mt-5 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
+        <p className="mx-auto mt-2 max-w-2xl text-center text-xs text-muted-foreground sm:text-sm">
+          {t("servicesSubtitle")}
+        </p>
+
+        <ul className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-7 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
           {services.map((service) => {
             const Icon = service.icon;
             return (
-              <li key={service.label}>
-                <Link
-                  href={service.href}
-                  className="flex h-full min-h-32 flex-col items-center gap-2 rounded-xl border border-border-subtle bg-surface p-3 text-center transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none sm:min-h-0 sm:gap-4 sm:p-6"
+              <li
+                key={service.label}
+                className="flex flex-col items-center gap-2.5 rounded-2xl border border-border-subtle bg-surface p-3.5 text-center shadow-sm transition-shadow hover:shadow-md sm:gap-3 sm:p-5"
+              >
+                <span
+                  className={`flex size-11 items-center justify-center rounded-xl sm:size-14 ${service.tone}`}
+                  aria-hidden="true"
                 >
-                  <span className="flex size-11 items-center justify-center rounded-2xl bg-primary-subtle text-primary sm:size-16">
-                    <Icon className="size-6 sm:size-8" strokeWidth={1.7} aria-hidden="true" />
-                  </span>
-                  <span className="text-xs font-bold leading-tight text-primary-dark sm:text-sm">
-                    {service.label}
-                  </span>
-                </Link>
+                  <Icon className="size-5 sm:size-7" strokeWidth={1.7} />
+                </span>
+                <span className="text-xs font-bold leading-tight text-primary-dark sm:text-sm">
+                  {service.label}
+                </span>
               </li>
             );
           })}
