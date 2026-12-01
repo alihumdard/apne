@@ -19,8 +19,8 @@ export async function PublicHeader() {
   const t = await getTranslations();
 
   return (
-    <header className="sticky top-0 z-50 min-h-20 bg-surface shadow-sm">
-      <Container className="flex flex-nowrap items-center justify-between gap-2 py-4 sm:gap-4">
+    <header className="sticky top-0 z-50 bg-surface shadow-sm">
+      <Container className="flex flex-nowrap items-center justify-between gap-2 py-2 sm:gap-4">
         <Link
           href="/"
           className="flex items-center gap-1.5 rounded-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
@@ -31,42 +31,42 @@ export async function PublicHeader() {
             alt=""
             width={80}
             height={80}
-            className="size-12 shrink-0 object-contain sm:size-16 lg:size-20"
+            className="size-9 shrink-0 object-contain sm:size-10 lg:size-11"
             priority
           />
           <span className="leading-tight">
-            <span className="block text-xl font-extrabold leading-none tracking-tight text-primary sm:text-2xl lg:text-[1.7rem]">
+            <span className="block text-lg font-extrabold leading-none tracking-tight text-primary sm:text-xl lg:text-2xl">
               {siteSettings.agencyShortName}
             </span>
-            <span className="mt-1 hidden max-w-64 text-[11px] font-bold uppercase leading-snug text-primary-dark sm:block">
+            <span className="mt-0.5 hidden max-w-72 text-[10px] font-bold uppercase leading-tight text-primary-dark sm:block lg:max-w-none lg:whitespace-nowrap">
               {siteSettings.agencyName}
             </span>
           </span>
         </Link>
 
-        <div className="hidden items-center gap-x-7 gap-y-2 text-sm text-foreground md:flex">
+        <div className="hidden items-center gap-x-6 gap-y-2 text-[0.8rem] text-foreground md:flex">
           <span className="hidden items-center gap-1.5 xl:flex">
-            <MapPin className="size-5 shrink-0 text-accent" aria-hidden="true" />
+            <MapPin className="size-4 shrink-0 text-accent" aria-hidden="true" />
             {t("nav.public.headquarters")}
           </span>
           <a
             href={`tel:${siteSettings.contact.phone.replace(/\s/g, "")}`}
             className="hidden items-center gap-1.5 rounded-sm hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none md:flex"
           >
-            <Phone className="size-5 shrink-0 text-accent" aria-hidden="true" />
+            <Phone className="size-4 shrink-0 text-accent" aria-hidden="true" />
             {siteSettings.contact.phone}
           </a>
           <a
             href={`mailto:${siteSettings.contact.email}`}
             className="hidden items-center gap-1.5 rounded-sm hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none lg:flex"
           >
-            <Mail className="size-5 shrink-0 text-accent" aria-hidden="true" />
+            <Mail className="size-4 shrink-0 text-accent" aria-hidden="true" />
             {siteSettings.contact.email}
           </a>
         </div>
       </Container>
 
-      <div className="relative z-[60] -mt-16 border-t-0 bg-transparent lg:mt-0 lg:border-t lg:border-border-subtle lg:bg-surface">
+      <div className="relative z-[60] -mt-[2.6rem] border-t-0 bg-transparent lg:mt-0 lg:border-t lg:border-border-subtle lg:bg-surface">
         <Container className="flex items-center justify-between gap-4 lg:pr-8">
           {/* PublicNav reads usePathname() for the active item, which cannot be
               prerendered. The fallback renders the same links without the
@@ -75,7 +75,7 @@ export async function PublicHeader() {
             <PublicNav />
           </Suspense>
 
-          <Button asChild variant="accent" className="hidden shrink-0 rounded-full lg:inline-flex">
+          <Button asChild variant="accent" size="sm" className="hidden h-9 shrink-0 rounded-full px-4 lg:inline-flex">
             <Link href="/connexion">
               <UserCircle aria-hidden="true" />
               {t("nav.public.memberSpace")}
@@ -105,7 +105,7 @@ async function PublicNavFallback() {
           <li key={item.href}>
             <Link
               href={item.href}
-              className="flex h-14 items-center border-b-[3px] border-transparent px-4 text-[0.95rem] font-semibold text-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+              className="flex h-11 items-center border-b-[3px] border-transparent px-4 text-[0.95rem] font-semibold text-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
             >
               {t(item.labelKey)}
             </Link>
