@@ -20,7 +20,7 @@ export async function HomeStats() {
   ];
 
   return (
-    <section className="pb-10">
+    <section className="py-6 sm:py-8 lg:py-10">
       <Container>
         <dl className="grid grid-cols-2 divide-x divide-y divide-primary-foreground/15 rounded-2xl bg-primary-dark px-2 py-2 sm:px-4 sm:py-5 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {stats.map((stat) => {

@@ -36,7 +36,7 @@ export function PublicNav() {
         aria-expanded={isOpen}
         aria-controls="public-nav-panel"
         aria-label={isOpen ? t("common.closeMenu") : t("common.openMenu")}
-        className="ml-auto inline-flex size-11 cursor-pointer items-center justify-center rounded-lg text-primary-dark hover:bg-canvas focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none lg:hidden"
+        className="ml-auto inline-flex size-11 cursor-pointer items-center justify-center rounded-lg text-primary-foreground hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none lg:hidden"
       >
         {isOpen ? (
           <X className="size-5" aria-hidden="true" />
@@ -45,7 +45,7 @@ export function PublicNav() {
         )}
       </button>
 
-      <ul className="hidden items-center lg:flex">
+      <ul className="hidden items-center gap-1 lg:flex">
         {publicNav.map((item) => {
           const active = isBranchActive(item);
           const children = "children" in item ? item.children : undefined;
@@ -57,11 +57,11 @@ export function PublicNav() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex h-13 cursor-pointer items-center border-b-[3px] px-4 text-[0.95rem] font-semibold transition-colors",
+                    "flex h-12 cursor-pointer items-center rounded-md px-3 text-[0.9rem] font-semibold transition-colors",
                     "focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none",
                     active
-                      ? "border-accent text-accent"
-                      : "border-transparent text-foreground hover:border-accent/40 hover:text-primary",
+                      ? "bg-white/20 text-primary-foreground"
+                      : "text-primary-foreground/85 hover:bg-white/10 hover:text-primary-foreground",
                   )}
                 >
                   {t(item.labelKey)}
@@ -86,11 +86,11 @@ export function PublicNav() {
                 }
                 aria-expanded={openMenu === item.href}
                 className={cn(
-                  "flex h-13 cursor-pointer items-center gap-1.5 border-b-[3px] px-4 text-[0.95rem] font-semibold transition-colors",
+                  "flex h-12 cursor-pointer items-center gap-1.5 rounded-md px-3 text-[0.9rem] font-semibold transition-colors",
                   "focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none",
                   active
-                    ? "border-accent text-accent"
-                    : "border-transparent text-foreground hover:border-accent/40 hover:text-primary",
+                    ? "bg-white/20 text-primary-foreground"
+                    : "text-primary-foreground/85 hover:bg-white/10 hover:text-primary-foreground",
                 )}
               >
                 {t(item.labelKey)}
@@ -122,7 +122,7 @@ export function PublicNav() {
           id="public-nav-panel"
           className="absolute inset-x-0 top-full mt-5 border-t border-border-subtle bg-surface shadow-lg lg:hidden"
         >
-          <ul className="mx-auto max-w-7xl px-4 py-2 sm:px-6">
+          <ul className="mx-auto w-full max-w-[90rem] px-4 py-2 sm:px-5">
             {publicNav.map((item) => {
               const children = "children" in item ? item.children : undefined;
               return (

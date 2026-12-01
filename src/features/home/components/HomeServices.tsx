@@ -26,7 +26,7 @@ export async function HomeServices() {
   ];
 
   return (
-    <section className="py-7 sm:py-9 lg:py-11">
+    <section className="pt-12 pb-6 sm:pt-16 sm:pb-8 lg:pt-20 lg:pb-10">
       <Container>
         {/* The heading sits between two short rules, as in the artwork. */}
         <div className="flex items-center justify-center gap-3 sm:gap-4">

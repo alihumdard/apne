@@ -43,7 +43,7 @@ export async function HomeFigures() {
   ];
 
   return (
-    <section className="py-8 lg:py-10">
+    <section className="py-6 sm:py-8 lg:py-10">
       <Container>
         <div className="relative overflow-hidden rounded-2xl bg-primary-subtle/50">
           {/* The monument sits behind the content on wider screens. On a

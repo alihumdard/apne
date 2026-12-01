@@ -15,7 +15,7 @@ export async function HomePartners() {
   ];
 
   return (
-    <section className="pb-12">
+    <section className="pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20">
       <Container>
         <div className="text-center">
           <h2 className="text-xl font-extrabold text-primary-dark sm:text-2xl lg:text-3xl">
