@@ -39,7 +39,7 @@ export async function HomeHero() {
       </div>
 
       <Container className="relative">
-        <div className="max-w-xl py-10 pb-14 sm:py-14 sm:pb-20 lg:w-[52%] lg:max-w-none lg:py-24 lg:pb-28">
+        <div className="max-w-xl py-10 pb-24 sm:py-14 sm:pb-36 lg:w-[52%] lg:max-w-none lg:py-24 lg:pb-44">
           <h1 className="text-[1.45rem] font-extrabold leading-[1.15] tracking-tight text-primary-foreground sm:text-3xl md:text-4xl lg:text-[2.6rem]">
             {t("heroTitle")}
           </h1>

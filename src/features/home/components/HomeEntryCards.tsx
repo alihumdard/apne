@@ -50,14 +50,14 @@ export async function HomeEntryCards() {
   return (
     <section aria-label={t("entryJobSeekerTitle")} className="relative z-10">
       <Container>
-        <ul className="grid gap-3 pt-5 sm:grid-cols-3 sm:gap-4 sm:pt-6">
+        <ul className="-mt-14 grid gap-3 sm:-mt-24 sm:grid-cols-3 sm:gap-4 lg:-mt-28">
           {entries.map((entry) => {
             const Icon = entry.icon;
             return (
               <li key={entry.href}>
                 <Link
                   href={entry.href}
-                  className={`group flex h-full items-center gap-3 rounded-2xl ${entry.card} p-3.5 shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none sm:p-4`}
+                  className={`group flex h-full items-center gap-3 rounded-2xl ${entry.card} p-3.5 shadow-lg ring-1 ring-black/5 transition-shadow hover:shadow-xl focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none sm:p-4`}
                 >
                   <Icon
                     className={`size-8 shrink-0 sm:size-9 ${entry.icons}`}
