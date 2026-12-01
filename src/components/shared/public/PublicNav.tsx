@@ -233,12 +233,29 @@ export function PublicNav() {
                   </li>
                 );
               })}
-            </ul>
 
-            <div className="space-y-2 border-t border-border-subtle p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-              {/* The header hides these below md, so the drawer is where a
-                  phone user finds them. */}
-              <div className="mb-3 space-y-2 text-[0.8rem] text-muted-foreground">
+              {/* Inside the list, so they scroll with it and the last one
+                  never presses against the phone's own bar. */}
+              <li className="mt-3 space-y-2 border-t border-border-subtle pt-4">
+                <Link
+                  href="/connexion"
+                  onClick={() => setOpen(false)}
+                  className="flex h-11 items-center justify-center gap-2 rounded-full border border-primary text-sm font-semibold text-primary"
+                >
+                  <UserCircle className="size-4" aria-hidden="true" />
+                  {t("nav.public.memberSpace")}
+                </Link>
+                <Link
+                  href="/inscription"
+                  onClick={() => setOpen(false)}
+                  className="flex h-11 items-center justify-center gap-2 rounded-full bg-accent text-sm font-semibold text-accent-foreground"
+                >
+                  <UserPlus className="size-4" aria-hidden="true" />
+                  {t("nav.public.register")}
+                </Link>
+              </li>
+
+              <li className="mt-4 space-y-2 border-t border-border-subtle px-3 pt-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-[0.8rem] text-muted-foreground">
                 <a
                   href={`mailto:${siteSettings.contact.email}`}
                   className="flex items-center gap-2 hover:text-primary"
@@ -253,25 +270,8 @@ export function PublicNav() {
                   <Phone className="size-4 shrink-0 text-accent" aria-hidden="true" />
                   {siteSettings.contact.phone}
                 </a>
-              </div>
-
-              <Link
-                href="/connexion"
-                onClick={() => setOpen(false)}
-                className="flex h-11 items-center justify-center gap-2 rounded-full border border-primary text-sm font-semibold text-primary"
-              >
-                <UserCircle className="size-4" aria-hidden="true" />
-                {t("nav.public.memberSpace")}
-              </Link>
-              <Link
-                href="/inscription"
-                onClick={() => setOpen(false)}
-                className="flex h-11 items-center justify-center gap-2 rounded-full bg-accent text-sm font-semibold text-accent-foreground"
-              >
-                <UserPlus className="size-4" aria-hidden="true" />
-                {t("nav.public.register")}
-              </Link>
-            </div>
+              </li>
+            </ul>
           </div>
         </>
       ) : null}
