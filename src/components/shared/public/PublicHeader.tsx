@@ -67,7 +67,7 @@ export async function PublicHeader() {
 
       {/* Navigation bar. */}
       <div className="bg-primary">
-        <Container className="flex items-center justify-between gap-4">
+        <Container className="flex items-center justify-between gap-4 py-1.5">
           {/* PublicNav reads usePathname() for the active item, which cannot
               be prerendered. The fallback renders the same links without the
               highlight, so navigation stays in the static shell. */}
@@ -113,12 +113,12 @@ async function PublicNavFallback() {
         className="inline-flex size-11 items-center justify-center lg:hidden"
         aria-hidden="true"
       />
-      <ul className="hidden items-center gap-1 lg:flex">
+      <ul className="hidden items-center gap-2 lg:flex">
         {publicNav.map((item) => (
           <li key={item.href}>
             <Link
               href={item.href}
-              className="flex h-12 items-center rounded-md px-3 text-[0.9rem] font-semibold text-primary-foreground/90 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
+              className="flex h-10 items-center rounded-lg px-3.5 text-[0.9rem] font-semibold text-primary-foreground/90 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
             >
               {t(item.labelKey)}
             </Link>

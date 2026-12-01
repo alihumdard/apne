@@ -45,7 +45,7 @@ export function PublicNav() {
         )}
       </button>
 
-      <ul className="hidden items-center gap-1 lg:flex">
+      <ul className="hidden items-center gap-2 lg:flex">
         {publicNav.map((item) => {
           const active = isBranchActive(item);
           const children = "children" in item ? item.children : undefined;
@@ -57,7 +57,7 @@ export function PublicNav() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex h-12 cursor-pointer items-center rounded-md px-3 text-[0.9rem] font-semibold transition-colors",
+                    "flex h-10 cursor-pointer items-center rounded-lg px-3.5 text-[0.9rem] font-semibold transition-colors",
                     "focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none",
                     active
                       ? "bg-white/20 text-primary-foreground"
@@ -86,7 +86,7 @@ export function PublicNav() {
                 }
                 aria-expanded={openMenu === item.href}
                 className={cn(
-                  "flex h-12 cursor-pointer items-center gap-1.5 rounded-md px-3 text-[0.9rem] font-semibold transition-colors",
+                  "flex h-10 cursor-pointer items-center gap-1.5 rounded-lg px-3.5 text-[0.9rem] font-semibold transition-colors",
                   "focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none",
                   active
                     ? "bg-white/20 text-primary-foreground"
