@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, UserCircle, UserPlus, X } from "lucide-react";
+import { ChevronDown, Mail, Menu, Phone, UserCircle, UserPlus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
@@ -173,22 +173,49 @@ export function PublicNav() {
             <ul className="flex-1 overflow-y-auto px-3 py-2">
               {publicNav.map((item) => {
                 const children = "children" in item ? item.children : undefined;
+                const isExpanded = openMenu === item.href;
+
                 return (
                   <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      aria-current={isActive(item.href) ? "page" : undefined}
-                      className={cn(
-                        "flex h-12 items-center rounded-lg px-3 text-sm font-semibold",
-                        isActive(item.href)
-                          ? "bg-accent-subtle text-accent"
-                          : "text-foreground hover:bg-canvas",
-                      )}
-                    >
-                      {t(item.labelKey)}
-                    </Link>
                     {children ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setOpenMenu(isExpanded ? null : item.href)
+                        }
+                        aria-expanded={isExpanded}
+                        className={cn(
+                          "flex h-12 w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 text-left text-sm font-semibold",
+                          isBranchActive(item)
+                            ? "bg-accent-subtle text-accent"
+                            : "text-foreground hover:bg-canvas",
+                        )}
+                      >
+                        {t(item.labelKey)}
+                        <ChevronDown
+                          className={cn(
+                            "size-4 shrink-0 transition-transform",
+                            isExpanded && "rotate-180",
+                          )}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        onClick={() => setOpen(false)}
+                        aria-current={isActive(item.href) ? "page" : undefined}
+                        className={cn(
+                          "flex h-12 items-center rounded-lg px-3 text-sm font-semibold",
+                          isActive(item.href)
+                            ? "bg-accent-subtle text-accent"
+                            : "text-foreground hover:bg-canvas",
+                        )}
+                      >
+                        {t(item.labelKey)}
+                      </Link>
+                    )}
+                    {children && isExpanded ? (
                       <ul className="mb-1 ml-4 border-l border-border-subtle pl-3">
                         {children.map((child) => (
                           <li key={child.href}>
@@ -208,7 +235,26 @@ export function PublicNav() {
               })}
             </ul>
 
-            <div className="space-y-2 border-t border-border-subtle p-3">
+            <div className="space-y-2 border-t border-border-subtle p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              {/* The header hides these below md, so the drawer is where a
+                  phone user finds them. */}
+              <div className="mb-3 space-y-2 text-[0.8rem] text-muted-foreground">
+                <a
+                  href={`mailto:${siteSettings.contact.email}`}
+                  className="flex items-center gap-2 hover:text-primary"
+                >
+                  <Mail className="size-4 shrink-0 text-accent" aria-hidden="true" />
+                  {siteSettings.contact.email}
+                </a>
+                <a
+                  href={`tel:${siteSettings.contact.phone.replace(/\s/g, "")}`}
+                  className="flex items-center gap-2 hover:text-primary"
+                >
+                  <Phone className="size-4 shrink-0 text-accent" aria-hidden="true" />
+                  {siteSettings.contact.phone}
+                </a>
+              </div>
+
               <Link
                 href="/connexion"
                 onClick={() => setOpen(false)}
