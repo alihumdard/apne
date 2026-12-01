@@ -2,6 +2,8 @@ import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { Breadcrumb, type Crumb } from "@/components/shared/Breadcrumb";
+import Image from "next/image";
+
 import { cn } from "@/lib/utils";
 
 /**
@@ -66,21 +68,28 @@ export function PageHeader({
 }
 
 /** Decorative skyline echoing the monument motif in the mockups. */
+/**
+ * The banner's artwork: the Niamey skyline with the independence monument,
+ * which already fades to the left so the title stays legible over it.
+ *
+ * Hidden below sm, where the band is too narrow for it to read as anything
+ * but noise behind the text.
+ */
 function Skyline() {
   return (
-    <svg
+    <div
+      className="pointer-events-none absolute inset-y-0 right-0 hidden w-2/3 sm:block lg:w-1/2"
       aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-72 text-primary-foreground/10 sm:block"
-      viewBox="0 0 288 96"
-      preserveAspectRatio="xMaxYMax slice"
-      fill="currentColor"
     >
-      <path d="M0 96h288V0c-24 14-44 8-62 22s-30 10-46 22-26 6-44 16-34 6-52 14-38 8-56 14z" />
-      <path
-        d="M196 96V46l10-20 10 20v50zM150 96V62l8-14 8 14v34zM238 96V58l9-16 9 16v38z"
-        className="text-primary-foreground/15"
-        fill="currentColor"
+      <Image
+        src="/anpe-banner.webp"
+        alt=""
+        fill
+        sizes="(max-width: 1024px) 66vw, 50vw"
+        className="object-cover object-right"
       />
-    </svg>
+      {/* Carries the photograph into the band's own green on its left edge. */}
+      <div className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/55 to-transparent" />
+    </div>
   );
 }
