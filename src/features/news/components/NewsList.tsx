@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowRight, Newspaper } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -11,6 +12,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { formatDate } from "@/lib/format";
 import { newsFixtures } from "@/mocks/fixtures/news";
 import type { NewsCategory } from "@/types/news";
+
+/** Illustrations, cycled across the list. */
+const IMAGES = [
+  "/anpe-news-1.webp",
+  "/anpe-news-2.webp",
+  "/anpe-news-3.webp",
+] as const;
 
 const CATEGORIES: { value: NewsCategory | "all"; key: string }[] = [
   { value: "all", key: "filterAll" },
@@ -77,10 +85,16 @@ export function NewsList() {
         <div className="space-y-4">
           <article>
             <Card className="overflow-hidden">
-              <div
-                className="h-36 bg-primary-subtle sm:h-44"
-                aria-hidden="true"
-              />
+              <div className="relative h-36 overflow-hidden bg-primary-subtle sm:h-52">
+                <Image
+                  src={IMAGES[0]}
+                  alt=""
+                  fill
+                  sizes="100vw"
+                  className="object-cover"
+                  priority
+                />
+              </div>
               <CardContent className="space-y-2.5">
                 <Meta
                   category={lead.categorie}
@@ -102,7 +116,16 @@ export function NewsList() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((item) => (
               <article key={item.id} className="h-full">
-                <Card className="flex h-full flex-col">
+                <Card className="flex h-full flex-col overflow-hidden">
+                  <div className="relative h-32 shrink-0 overflow-hidden bg-primary-subtle">
+                    <Image
+                      src={IMAGES[(rest.indexOf(item) + 1) % IMAGES.length]}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
+                    />
+                  </div>
                   <CardContent className="flex flex-1 flex-col gap-2.5">
                     <Meta category={item.categorie} date={item.publie_le} />
                     <h3 className="font-semibold text-balance">{item.titre}</h3>

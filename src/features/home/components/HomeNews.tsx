@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -7,6 +8,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/format";
 import { newsFixtures } from "@/mocks/fixtures/news";
+
+/** One illustration per card, in the order the items are shown. */
+const IMAGES = [
+  "/anpe-news-1.webp",
+  "/anpe-news-2.webp",
+  "/anpe-news-3.webp",
+] as const;
 
 const CATEGORY_KEY = {
   agency: "categoryAgency",
@@ -45,13 +53,21 @@ export async function HomeNews() {
         </div>
 
         <ul className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-          {items.map((item) => (
+          {items.map((item, index) => (
             <li key={item.id}>
               <Link
                 href="/actualites"
-                className="flex h-full flex-col gap-2.5 overflow-hidden rounded-2xl bg-surface shadow-[0_1px_3px_rgba(0,0,0,0.06),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-black/5 transition-all hover:-translate-y-0.5 hover:shadow-[0_2px_6px_rgba(0,0,0,0.08),0_14px_30px_-10px_rgba(0,0,0,0.18)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl bg-surface shadow-[0_1px_3px_rgba(0,0,0,0.06),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-black/5 transition-all hover:-translate-y-0.5 hover:shadow-[0_2px_6px_rgba(0,0,0,0.08),0_14px_30px_-10px_rgba(0,0,0,0.18)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               >
-                <span className="h-24 bg-primary-subtle sm:h-28" aria-hidden="true" />
+                <span className="relative block h-32 overflow-hidden bg-primary-subtle sm:h-36">
+                  <Image
+                    src={IMAGES[index % IMAGES.length]}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </span>
                 <span className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
                   <span className="flex flex-wrap items-center gap-2">
                     <Badge tone="info">{tn(CATEGORY_KEY[item.categorie])}</Badge>
