@@ -87,15 +87,19 @@ export default async function AboutPage() {
             accord, so the text rests on that pale half as it was drawn to.
             Hidden below md, where the band is too narrow for the building
             to read as anything but clutter behind the words. */}
-        <div className="relative hidden md:block" aria-hidden="true">
+        <div
+          className="relative hidden aspect-[3.3/1] md:block"
+          aria-hidden="true"
+        >
           <Image
             src="/anpe-about-hero.webp"
             alt=""
-            width={1800}
-            height={600}
+            fill
             priority
             sizes="100vw"
-            className="h-auto w-full"
+            // Just shallower than the artwork's 3:1, so its own white
+            // foot falls outside and the band ends on the picture.
+            className="object-cover object-top"
           />
         </div>
 
