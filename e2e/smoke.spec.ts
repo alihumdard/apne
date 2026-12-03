@@ -54,13 +54,16 @@ for (const route of ALL_ROUTES) {
 }
 
 test.describe("public pages", () => {
-  test("the header and footer are present throughout", async ({ page }) => {
-    for (const route of PUBLIC_ROUTES) {
+  // One test per route rather than one loop over all of them: a loop is
+  // slow enough to exhaust the budget under load, and when it fails it does
+  // not say which route was missing its header.
+  for (const route of PUBLIC_ROUTES) {
+    test(`header and footer on ${route}`, async ({ page }) => {
       await page.goto(route, { waitUntil: "load" });
       await expect(page.locator("header").first()).toBeVisible();
       await expect(page.locator("footer").first()).toBeVisible();
-    }
-  });
+    });
+  }
 
   test("the interface is in French", async ({ page }) => {
     await page.goto("/", { waitUntil: "load" });
