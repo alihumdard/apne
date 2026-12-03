@@ -88,7 +88,7 @@ export default async function AboutPage() {
             Hidden below md, where the band is too narrow for the building
             to read as anything but clutter behind the words. */}
         <div
-          className="relative hidden aspect-[3.3/1] md:block"
+          className="relative hidden aspect-[3.3/1] max-h-[calc(100svh-7.5rem)] md:block"
           aria-hidden="true"
         >
           <Image
@@ -98,7 +98,8 @@ export default async function AboutPage() {
             priority
             sizes="100vw"
             // Just shallower than the artwork's 3:1, so its own white
-            // foot falls outside and the band ends on the picture.
+            // foot falls outside; the cap above only bites on a short
+            // screen, where losing a little sky is the lesser cost.
             className="object-cover object-top"
           />
         </div>
