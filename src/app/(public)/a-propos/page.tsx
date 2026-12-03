@@ -1,82 +1,264 @@
-import { Check, Landmark, MapPin } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  Briefcase,
+  Building2,
+  Check,
+  Eye,
+  Gem,
+  Handshake,
+  Target,
+  Users,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { Container } from "@/components/shared/Container";
-import { PageHeader } from "@/components/shared/PageHeader";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { REGIONS } from "@/config/roles";
-import { siteSettings } from "@/config/settings";
+import { formatNumber } from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: "À propos",
+  title: "À propos de l'ANPE",
 };
 
-export default async function AProposPage() {
+/**
+ * The agency's own page: who it is, what it does and how it came to be.
+ *
+ * Its figures are illustrative placeholders pending real ANPE data, as the
+ * homepage's are.
+ */
+export default async function AboutPage() {
   const t = await getTranslations("publicPages");
+  const tn = await getTranslations("nav");
 
-  const missions = [
-    t("aboutMission1"),
-    t("aboutMission2"),
-    t("aboutMission3"),
-    t("aboutMission4"),
+  const pillars = [
+    {
+      icon: Target,
+      title: t("aboutMissionTitle"),
+      text: t("aboutMissionText"),
+      tint: "bg-status-success-subtle",
+      rule: "bg-status-success",
+      icons: "text-status-success",
+    },
+    {
+      icon: Eye,
+      title: t("aboutVisionTitle"),
+      text: t("aboutVisionText"),
+      tint: "bg-accent-subtle",
+      rule: "bg-accent",
+      icons: "text-accent-hover",
+    },
+  ];
+
+  const values = [
+    t("aboutValue1"),
+    t("aboutValue2"),
+    t("aboutValue3"),
+    t("aboutValue4"),
+    t("aboutValue5"),
+  ];
+
+  const role = [
+    t("aboutRole1"),
+    t("aboutRole2"),
+    t("aboutRole3"),
+    t("aboutRole4"),
+  ];
+
+  const figures = [
+    { icon: Users, value: 100_482, label: t("aboutFigureSeekers") },
+    { icon: Building2, value: 5_318, label: t("aboutFigureEmployers") },
+    { icon: Briefcase, value: 25_740, label: t("aboutFigureOffers") },
+    { icon: Handshake, value: 18_902, label: t("aboutFigurePlacements") },
+  ];
+
+  const history = [
+    { year: "2003", text: t("aboutHistory2003"), accent: false },
+    { year: "2010", text: t("aboutHistory2010"), accent: true },
+    { year: "2018", text: t("aboutHistory2018"), accent: false },
+    { year: t("aboutHistoryToday"), text: t("aboutHistoryTodayText"), accent: true },
   ];
 
   return (
-    <section className="bg-canvas pb-14">
-      <Container className="space-y-6 py-6">
-        <PageHeader
-          title={t("aboutTitle")}
-          subtitle={siteSettings.agencyName}
-          icon={Landmark}
-          breadcrumb={[{ label: t("aboutTitle") }]}
-        />
-
-        <div className="grid gap-5 lg:grid-cols-2">
-          <Card>
-            <CardHeader>
-              <CardTitle>{t("aboutMissionTitle")}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-2.5">
-                {missions.map((mission) => (
-                  <li key={mission} className="flex gap-2 text-sm leading-6">
-                    <Check
-                      className="mt-1 size-4 shrink-0 text-status-success"
-                      aria-hidden="true"
-                    />
-                    {mission}
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>
-                <MapPin className="size-4" aria-hidden="true" />
-                {t("aboutNetworkTitle")}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-sm leading-7 text-muted-foreground">
-                {t("aboutNetworkText")}
-              </p>
-              <ul className="flex flex-wrap gap-2">
-                {REGIONS.map((region) => (
-                  <li
-                    key={region.code}
-                    className="rounded-full bg-primary-subtle px-3 py-1 text-xs font-semibold text-primary"
-                  >
-                    {region.name}
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
+    <>
+      {/* Hero. The artwork already fades to the left, so the lead sits over
+          its pale half rather than over a gradient laid on top. */}
+      <section className="relative isolate overflow-hidden bg-canvas">
+        <div className="absolute inset-y-0 right-0 hidden w-3/5 md:block" aria-hidden="true">
+          <Image
+            src="/anpe-about-hero.webp"
+            alt=""
+            fill
+            priority
+            sizes="60vw"
+            className="object-cover object-left"
+          />
         </div>
-      </Container>
-    </section>
+
+        <Container className="relative py-10 sm:py-14 lg:py-16">
+          <nav aria-label={t("aboutTitle")} className="text-xs text-muted-foreground">
+            <Link href="/" className="hover:text-primary">
+              {tn("public.home")}
+            </Link>
+            <span className="mx-1.5" aria-hidden="true">
+              ›
+            </span>
+            <span className="text-foreground/70">{t("aboutTitle")}</span>
+          </nav>
+          <h1 className="mt-2 text-2xl font-extrabold text-balance text-primary sm:text-3xl lg:text-[2.4rem]">
+            {t("aboutTitle")}
+          </h1>
+          <div className="mt-3 h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
+          <p className="mt-4 max-w-md text-sm leading-6 text-foreground/75 sm:text-base sm:leading-7">
+            {t("aboutLead")}
+          </p>
+        </Container>
+      </section>
+
+      {/* Mission, vision and values. */}
+      <section className="py-10 sm:py-12 lg:py-14">
+        <Container>
+          <div className="grid gap-4 lg:grid-cols-3">
+            {pillars.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <article
+                  key={pillar.title}
+                  className={`relative overflow-hidden rounded-2xl ${pillar.tint} p-5 sm:p-6`}
+                >
+                  <span
+                    className={`absolute bottom-0 left-0 h-1.5 w-20 ${pillar.rule}`}
+                    aria-hidden="true"
+                  />
+                  <h2 className="flex items-center gap-2.5 text-lg font-extrabold text-primary-dark">
+                    <Icon className={`size-6 shrink-0 ${pillar.icons}`} strokeWidth={1.7} aria-hidden="true" />
+                    {pillar.title}
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-6 text-foreground/75">
+                    {pillar.text}
+                  </p>
+                </article>
+              );
+            })}
+
+            <article className="relative overflow-hidden rounded-2xl bg-status-success-subtle p-5 sm:p-6">
+              <span className="absolute bottom-0 left-0 h-1.5 w-20 bg-status-success" aria-hidden="true" />
+              <h2 className="flex items-center gap-2.5 text-lg font-extrabold text-primary-dark">
+                <Gem className="size-6 shrink-0 text-status-success" strokeWidth={1.7} aria-hidden="true" />
+                {t("aboutValuesTitle")}
+              </h2>
+              <ul className="mt-2.5 space-y-1.5">
+                {values.map((value) => (
+                  <li key={value} className="flex items-start gap-2 text-sm text-foreground/80">
+                    <Check className="mt-0.5 size-4 shrink-0 text-status-success" strokeWidth={2.4} aria-hidden="true" />
+                    {value}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
+        </Container>
+      </section>
+
+      {/* The agency's role, beside the independence monument. */}
+      <section className="pb-10 sm:pb-12 lg:pb-14">
+        <Container className="grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
+          <div className="relative overflow-hidden rounded-2xl">
+            <Image
+              src="/anpe-monument-square.webp"
+              alt=""
+              width={1200}
+              height={675}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="h-full w-full object-cover"
+            />
+          </div>
+
+          <div>
+            <h2 className="text-xl font-extrabold text-primary sm:text-2xl lg:text-[1.75rem]">
+              {t("aboutRoleTitle")}
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-foreground/75 sm:text-base sm:leading-7">
+              {t("aboutRoleText")}
+            </p>
+            <ul className="mt-5 space-y-2.5">
+              {role.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-foreground/80 sm:text-[0.95rem]">
+                  <Check className="mt-0.5 size-5 shrink-0 text-status-success" strokeWidth={2.2} aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      {/* Figures. */}
+      <section className="pb-10 sm:pb-12 lg:pb-14">
+        <Container>
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-primary-foreground/15 lg:grid-cols-4">
+            {figures.map((figure) => {
+              const Icon = figure.icon;
+              return (
+                <div
+                  key={figure.label}
+                  className="flex items-center gap-3 bg-primary px-4 py-6 sm:px-6"
+                >
+                  <Icon className="size-7 shrink-0 text-primary-foreground/70 sm:size-8" strokeWidth={1.6} aria-hidden="true" />
+                  <div className="min-w-0">
+                    <dd className="text-xl font-extrabold text-primary-foreground sm:text-2xl">
+                      {formatNumber(figure.value)}
+                    </dd>
+                    <dt className="text-xs text-primary-foreground/75">
+                      {figure.label}
+                    </dt>
+                  </div>
+                </div>
+              );
+            })}
+          </dl>
+        </Container>
+      </section>
+
+      {/* History. */}
+      <section className="pb-10 sm:pb-12 lg:pb-14">
+        <Container>
+          <h2 className="text-xl font-extrabold text-primary sm:text-2xl lg:text-[1.75rem]">
+            {t("aboutHistoryTitle")}
+          </h2>
+          <div className="mt-2 h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
+
+          {/* The connecting line turns four dates into one story; drawn only
+              where they sit in a row. */}
+          <ol className="relative mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            <span
+              className="absolute top-2.5 right-[12.5%] left-[12.5%] hidden h-px bg-border lg:block"
+              aria-hidden="true"
+            />
+            {history.map((entry) => (
+              <li key={entry.year} className="relative">
+                <span
+                  className={`block size-5 rounded-full border-4 border-canvas ${
+                    entry.accent ? "bg-accent" : "bg-status-success"
+                  }`}
+                  aria-hidden="true"
+                />
+                <span
+                  className={`mt-3 inline-block rounded-lg px-3 py-1 text-sm font-extrabold ${
+                    entry.accent
+                      ? "bg-accent-subtle text-accent-hover"
+                      : "bg-status-success-subtle text-status-success"
+                  }`}
+                >
+                  {entry.year}
+                </span>
+                <p className="mt-2.5 text-sm leading-6 text-foreground/75">
+                  {entry.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+    </>
   );
 }
