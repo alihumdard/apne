@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { KeyRound, LogIn, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
 import { CheckboxField } from "@/components/shared/CheckboxField";
@@ -12,25 +12,41 @@ import { FormField } from "@/components/shared/FormField";
 import { PasswordInput } from "@/components/shared/PasswordInput";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { formErrors, useLogin } from "@/features/auth/hooks";
 import { loginSchema, type LoginValues } from "@/features/auth/schemas";
 
 /** S04 — sign in. */
 export function LoginForm() {
   const t = useTranslations("auth");
-  const [submitted, setSubmitted] = useState(false);
+  const login = useLogin();
 
   const {
     register,
     handleSubmit,
     control,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "", remember: false },
   });
 
-  // No backend yet: validate, then surface the prototype notice.
-  const onSubmit = handleSubmit(async () => setSubmitted(true));
+  const onSubmit = handleSubmit((values) => {
+    login.mutate({ email: values.email, password: values.password });
+  });
+
+  // A 422 carries per-field messages; put them on the fields they name.
+  useEffect(() => {
+    if (!login.error) return;
+
+    for (const [name, message] of Object.entries(
+      formErrors(login.error).fields,
+    )) {
+      setError(name as keyof LoginValues, { message });
+    }
+  }, [login.error, setError]);
+
+  const failure = login.error ? formErrors(login.error).message : null;
 
   return (
     <div className="mx-auto w-full max-w-md">
@@ -90,16 +106,16 @@ export function LoginForm() {
           </Link>
         </div>
 
-        {submitted ? (
+        {failure ? (
           <p
-            role="status"
-            className="rounded-lg bg-status-info-subtle px-3 py-2 text-sm text-status-info"
+            role="alert"
+            className="rounded-lg bg-status-danger-subtle px-3 py-2 text-sm text-status-danger"
           >
-            {t("demoNotice")}
+            {failure}
           </p>
         ) : null}
 
-        <Button type="submit" className="w-full" disabled={isSubmitting}>
+        <Button type="submit" className="w-full" disabled={isSubmitting || login.isPending}>
           <LogIn aria-hidden="true" />
           {t("signIn")}
         </Button>

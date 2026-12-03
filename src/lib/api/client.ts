@@ -1,6 +1,7 @@
 import { ApiError } from "@/lib/api/errors";
 import { toQueryString, type ListParams } from "@/lib/api/types";
 import { mockRequest } from "@/mocks/router";
+import { getStoredToken } from "@/lib/api/token";
 
 /**
  * The only module that knows how bytes are obtained.
@@ -24,11 +25,15 @@ async function request<T>(
     return mockRequest<T>(method, path, options.params, options.body);
   }
 
+  const token = getStoredToken();
+
   const response = await fetch(`${BASE_URL}${path}${toQueryString(options.params)}`, {
     method,
     headers: {
       Accept: "application/json",
       ...(options.body ? { "Content-Type": "application/json" } : {}),
+      // The API answers 401 without it; a public call simply has none.
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     body: options.body ? JSON.stringify(options.body) : undefined,
     // Sanctum cookie auth needs credentials on every call.
