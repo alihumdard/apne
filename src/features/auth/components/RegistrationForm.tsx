@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Building2, Info, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { CheckboxField } from "@/components/shared/CheckboxField";
@@ -20,6 +20,7 @@ import {
   type EmployerRegistrationValues,
   type JobSeekerRegistrationValues,
 } from "@/features/auth/schemas";
+import { formErrors, useRegister } from "@/features/auth/hooks";
 import { cn } from "@/lib/utils";
 import { SECTORS } from "@/types/offers";
 
@@ -128,20 +129,46 @@ function SubmittedNotice() {
 
 function JobSeekerFields() {
   const t = useTranslations("auth");
-  const [submitted, setSubmitted] = useState(false);
+  const registration = useRegister();
 
   const {
     register,
     handleSubmit,
     control,
+    setError,
     formState: { errors },
   } = useForm<JobSeekerRegistrationValues>({
     resolver: zodResolver(jobSeekerRegistrationSchema),
   });
 
+  // A 422 names the fields it rejected; put its messages on them.
+  useEffect(() => {
+    if (!registration.error) return;
+
+    for (const [name, message] of Object.entries(
+      formErrors(registration.error).fields,
+    )) {
+      setError(name as keyof JobSeekerRegistrationValues, { message });
+    }
+  }, [registration.error, setError]);
+
+  const failure = registration.error
+    ? formErrors(registration.error).message
+    : null;
+
   return (
     <form
-      onSubmit={handleSubmit(() => setSubmitted(true))}
+      onSubmit={handleSubmit((values) => {
+        registration.mutate({
+          nom: values.nom,
+          prenom: values.prenom,
+          email: values.email,
+          telephone: values.telephone,
+          password: values.password,
+          region_code: values.region_code,
+          role: "demandeur",
+        });
+      })}
       className="space-y-4"
       noValidate
     >
@@ -264,7 +291,15 @@ function JobSeekerFields() {
         error={errors.accept_terms?.message}
       />
 
-      {submitted ? <SubmittedNotice /> : null}
+      {failure ? (
+        <p
+          role="alert"
+          className="rounded-lg bg-status-danger-subtle px-3 py-2 text-sm text-status-danger"
+        >
+          {failure}
+        </p>
+      ) : null}
+      {registration.isSuccess ? <SubmittedNotice /> : null}
 
       <Button type="submit" variant="accent" className="w-full">
         <UserPlus aria-hidden="true" />
@@ -279,20 +314,49 @@ function JobSeekerFields() {
 function EmployerFields() {
   const t = useTranslations("auth");
   const tSectors = useTranslations("sectors");
-  const [submitted, setSubmitted] = useState(false);
+  const registration = useRegister();
 
   const {
     register,
     handleSubmit,
     control,
+    setError,
     formState: { errors },
   } = useForm<EmployerRegistrationValues>({
     resolver: zodResolver(employerRegistrationSchema),
   });
 
+  useEffect(() => {
+    if (!registration.error) return;
+
+    for (const [name, message] of Object.entries(
+      formErrors(registration.error).fields,
+    )) {
+      setError(name as keyof EmployerRegistrationValues, { message });
+    }
+  }, [registration.error, setError]);
+
+  const failure = registration.error
+    ? formErrors(registration.error).message
+    : null;
+
   return (
     <form
-      onSubmit={handleSubmit(() => setSubmitted(true))}
+      onSubmit={handleSubmit((values) => {
+        // The form collects one name for the company's representative; the
+        // endpoint takes a given name and a surname.
+        const [prenom = "", ...rest] = values.representant.trim().split(/\s+/);
+
+        registration.mutate({
+          nom: rest.join(" ") || prenom,
+          prenom,
+          email: values.email,
+          telephone: values.telephone,
+          password: values.password,
+          region_code: values.region_code,
+          role: "employeur",
+        });
+      })}
       className="space-y-4"
       noValidate
     >
@@ -421,7 +485,15 @@ function EmployerFields() {
         error={errors.accept_terms?.message}
       />
 
-      {submitted ? <SubmittedNotice /> : null}
+      {failure ? (
+        <p
+          role="alert"
+          className="rounded-lg bg-status-danger-subtle px-3 py-2 text-sm text-status-danger"
+        >
+          {failure}
+        </p>
+      ) : null}
+      {registration.isSuccess ? <SubmittedNotice /> : null}
 
       <Button type="submit" variant="accent" className="w-full">
         <Building2 aria-hidden="true" />
