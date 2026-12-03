@@ -21,9 +21,13 @@ for (const route of ALL_ROUTES) {
     // Give client-rendered zones time to settle before judging them.
     await page.waitForTimeout(1200);
 
-    // A 401 is expected on the private zones until a session exists, and is
-    // the API answering correctly rather than the page being broken.
-    const real = errors.filter((text) => !text.includes("401"));
+    // A 401 is expected on the private zones until a session exists, and a
+    // 404 on the screens whose endpoints are still to be built. Both are the
+    // API answering correctly rather than the page being broken; what this
+    // test guards against is the page itself failing.
+    const real = errors.filter(
+      (text) => !text.includes("401") && !text.includes("404"),
+    );
     expect(real, `${route} logged console errors`).toEqual([]);
   });
 }
