@@ -953,11 +953,6 @@
     "superviser_agents": "Superviser les agents",
     "voir_statistiques": "Voir les statistiques"
   },
-  "accountStatuses": {
-    "actif": "Actif",
-    "en_attente_activation": "En attente d'activation",
-    "desactive": "Désactivé"
-  },
   "queue": {
     "title": "File de validation",
     "subtitle": "Examinez et traitez les demandes en attente.",

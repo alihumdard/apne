@@ -76,7 +76,7 @@ export function StaffAccounts() {
                 : "muted"
           }
         >
-          {t(`accountStatuses.${account.statut}`)}
+          {t(`status.account.${account.statut}`)}
         </Badge>
       ),
     },
