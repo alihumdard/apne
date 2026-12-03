@@ -9,40 +9,21 @@ import { REGIONS } from "@/config/roles";
 import { CARD_STATUSES } from "@/config/statuses";
 import { formatDate } from "@/lib/format";
 import { useListParams } from "@/lib/use-list-params";
-import { cardFixtures } from "@/mocks/fixtures/cards";
+import { useCards } from "@/features/cards/hooks";
 import type { AnpeCard } from "@/types/cards";
 
 /**
  * Mockup 07 — ANPE card management.
  *
- * Reads the fixtures directly: card listing has no dedicated endpoint yet, so
- * this is the one screen whose data does not pass through the service layer.
- * It moves behind `/cards` when that endpoint exists.
+ * Filtering and pagination are the server's: a listing that grows with the
+ * agency cannot be narrowed in the browser.
  */
 export function CardTable() {
   const t = useTranslations();
   const { params, setParams, resetFilters } = useListParams();
 
-  const filter = params.filter ?? {};
-  const search = (params.search ?? "").toLowerCase();
-
-  const filtered = cardFixtures.filter((card) => {
-    if (filter.statut && card.statut !== filter.statut) return false;
-    if (filter.region_code && card.region_code !== filter.region_code) {
-      return false;
-    }
-    if (
-      search &&
-      !`${card.prenom} ${card.nom} ${card.id}`.toLowerCase().includes(search)
-    ) {
-      return false;
-    }
-    return true;
-  });
-
-  const perPage = params.per_page ?? 10;
-  const page = params.page ?? 1;
-  const rows = filtered.slice((page - 1) * perPage, page * perPage);
+  const { data, isPending } = useCards(params);
+  const rows = data?.data ?? [];
 
   const columns: Column<AnpeCard>[] = [
     {
@@ -126,15 +107,8 @@ export function CardTable() {
         columns={columns}
         rows={rows}
         rowKey={(card) => card.id}
-        meta={{
-          current_page: page,
-          from: filtered.length ? (page - 1) * perPage + 1 : null,
-          last_page: Math.max(1, Math.ceil(filtered.length / perPage)),
-          path: "/cards",
-          per_page: perPage,
-          to: Math.min(page * perPage, filtered.length),
-          total: filtered.length,
-        }}
+        isLoading={isPending}
+        meta={data?.meta}
         params={params}
         onParamsChange={setParams}
       />

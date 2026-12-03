@@ -10,10 +10,20 @@ export const applicationsService = {
 
   get: (id: string) => apiGet<Resource<Application>>(`/applications/${id}`),
 
-  /** Status transitions; `motif` is required on refusal. */
-  changeStatus: (id: string, statut: ApplicationStatus, motif?: string) =>
+  /**
+   * Status transitions. A refusal carries its reason, and a shortlisting
+   * may carry the interview it schedules.
+   */
+  changeStatus: (
+    id: string,
+    statut: ApplicationStatus,
+    options: {
+      commentaire?: string;
+      entretien?: { date: string; lieu: string; type: string };
+    } = {},
+  ) =>
     apiPatch<Resource<Application>>(`/applications/${id}/status`, {
       statut,
-      motif,
+      ...options,
     }),
 };
