@@ -16,7 +16,7 @@ export const validationService = {
   counts: () => apiGet<Resource<ValidationCounts>>("/validation/counts"),
 
   /** Refusal always carries a reason, per the architecture's audit rules. */
-  decide: (id: string, decision: "valider" | "rejeter", motif?: string) =>
+  decide: (id: string, decision: "valide" | "rejete", motif?: string) =>
     apiPatch<Resource<ValidationItem>>(`/validation/${id}`, {
       decision,
       motif,

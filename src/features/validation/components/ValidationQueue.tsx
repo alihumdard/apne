@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { REGIONS } from "@/config/roles";
 import {
+  useDecideValidation,
   useValidationCounts,
   useValidationQueue,
 } from "@/features/validation/hooks";
@@ -39,6 +40,7 @@ export function ValidationQueue() {
 
   const [reason, setReason] = useState("");
   const [feedback, setFeedback] = useState<string | null>(null);
+  const decide = useDecideValidation();
 
   const rows = data?.data ?? [];
   const selectedId = params.filter?.selected as string | undefined;
@@ -239,7 +241,16 @@ export function ValidationQueue() {
                 ) : null}
 
                 <div className="grid gap-2 sm:grid-cols-2">
-                  <Button onClick={() => setFeedback("done")}>
+                  <Button
+                    disabled={decide.isPending}
+                    onClick={() => {
+                      setFeedback(null);
+                      decide.mutate(
+                        { id: selected.reference, decision: "valide" },
+                        { onSuccess: () => setFeedback("done") },
+                      );
+                    }}
+                  >
                     <Check aria-hidden="true" />
                     {selected.type === "offre"
                       ? t("queue.validateOffer")
@@ -247,10 +258,30 @@ export function ValidationQueue() {
                   </Button>
                   <Button
                     variant="danger"
-                    onClick={() =>
-                      // The architecture requires a reason on every refusal.
-                      setFeedback(reason.trim() ? "done" : "reason-required")
-                    }
+                    disabled={decide.isPending}
+                    onClick={() => {
+                      // The architecture requires a reason on every refusal,
+                      // and the server enforces it too.
+                      if (!reason.trim()) {
+                        setFeedback("reason-required");
+                        return;
+                      }
+
+                      setFeedback(null);
+                      decide.mutate(
+                        {
+                          id: selected.reference,
+                          decision: "rejete",
+                          motif: reason.trim(),
+                        },
+                        {
+                          onSuccess: () => {
+                            setReason("");
+                            setFeedback("done");
+                          },
+                        },
+                      );
+                    }}
                   >
                     <X aria-hidden="true" />
                     {t("queue.reject")}
