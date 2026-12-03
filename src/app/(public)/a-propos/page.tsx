@@ -82,19 +82,21 @@ export default async function AboutPage() {
     <>
       {/* Hero. The artwork already fades to the left, so the lead sits over
           its pale half rather than over a gradient laid on top. */}
-      <section className="relative isolate overflow-hidden bg-canvas">
-        <div className="absolute inset-y-0 right-0 hidden w-3/5 md:block" aria-hidden="true">
+      <section className="relative isolate overflow-hidden bg-canvas md:min-h-[clamp(18rem,26vw,24rem)]">
+        <div className="absolute inset-y-0 right-0 hidden w-[58%] md:block" aria-hidden="true">
           <Image
             src="/anpe-about-hero.webp"
             alt=""
             fill
             priority
-            sizes="60vw"
-            className="object-cover object-left"
+            sizes="58vw"
+            // contain, not cover: the artwork is 16:9 and the band is not,
+            // so cover was cutting the building's roof and base away.
+            className="object-contain object-right"
           />
         </div>
 
-        <Container className="relative py-10 sm:py-14 lg:py-16">
+        <Container className="relative py-8 sm:py-10 lg:py-12">
           <nav aria-label={t("aboutTitle")} className="text-xs text-muted-foreground">
             <Link href="/" className="hover:text-primary">
               {tn("public.home")}

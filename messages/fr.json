@@ -1048,7 +1048,36 @@
     "categoryPartnership": "Partenariats"
   },
   "servicesPage": {
-    "title": "Nos services",
-    "subtitle": "Les services numériques de l'ANPE pour les demandeurs d'emploi et les entreprises."
+    "title": "Nos Services",
+    "subtitle": "Les services numériques de l'ANPE pour les demandeurs d'emploi et les entreprises.",
+    "lead": "Découvrez l'ensemble des services que l'ANPE met à la disposition des demandeurs d'emploi, des employeurs et des partenaires pour favoriser l'insertion professionnelle et le développement des compétences.",
+    "audienceSeekers": "Pour les demandeurs d'emploi",
+    "audienceEmployers": "Pour les employeurs",
+    "audiencePartners": "Pour les partenaires",
+    "mainTitle": "Nos principaux services",
+    "service1Title": "Placement et appui à l'emploi",
+    "service1Text": "Mise en relation avec les offres d'emploi et accompagnement vers l'insertion professionnelle.",
+    "service2Title": "Formation et renforcement des compétences",
+    "service2Text": "Identification des besoins, formation professionnelle et développement des compétences.",
+    "service3Title": "Orientation et conseil",
+    "service3Text": "Information, orientation de carrière et accompagnement personnalisé des demandeurs d'emploi.",
+    "service4Title": "Appui à l'entrepreneuriat",
+    "service4Text": "Conseil, formation et accompagnement pour la création et le développement d'activités génératrices d'emploi.",
+    "service5Title": "Insertion des groupes vulnérables",
+    "service5Text": "Programmes spécifiques pour les jeunes, les femmes et les personnes en situation de vulnérabilité.",
+    "service6Title": "Études et information sur l'emploi",
+    "service6Text": "Collecte, analyse et diffusion d'informations sur le marché du travail et les opportunités d'emploi.",
+    "howTitle": "Comment bénéficier de nos services ?",
+    "how1Title": "S'inscrire",
+    "how1Text": "Créez votre compte sur la plateforme ANPE.",
+    "how2Title": "Compléter votre profil",
+    "how2Text": "Renseignez vos informations et vos compétences.",
+    "how3Title": "Choisir un service",
+    "how3Text": "Sélectionnez le service adapté à votre besoin.",
+    "how4Title": "Être accompagné",
+    "how4Text": "Bénéficiez d'un suivi personnalisé par nos équipes.",
+    "helpTitle": "Besoin d'assistance ?",
+    "helpText": "Nos conseillers sont à votre écoute pour vous guider et vous orienter vers le service approprié.",
+    "helpCta": "Nous contacter"
   }
 }
