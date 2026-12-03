@@ -18,8 +18,11 @@ for (const route of ALL_ROUTES) {
     const response = await page.goto(route, { waitUntil: "load" });
     expect(response?.status(), `${route} should answer 200`).toBe(200);
 
-    // Give client-rendered zones time to settle before judging them.
-    await page.waitForTimeout(1200);
+    // Wait for the data a client-rendered zone fetches, rather than for a
+    // fixed interval: under load the dev server compiles on first request,
+    // and a page still in flight logs an aborted request that is not a
+    // fault of the page.
+    await page.waitForLoadState("networkidle").catch(() => {});
 
     // A 401 is expected on the private zones until a session exists, and a
     // 404 on the screens whose endpoints are still to be built. Both are the
@@ -28,7 +31,7 @@ for (const route of ALL_ROUTES) {
     const real = errors.filter(
       (text) => !text.includes("401") && !text.includes("404"),
     );
-    expect(real, `${route} logged console errors`).toEqual([]);
+    expect(real, `${route} logged: ${real.join(" | ")}`).toEqual([]);
   });
 }
 

@@ -1,4 +1,4 @@
-import { apiGet } from "@/lib/api/client";
+import { apiGet, apiPost } from "@/lib/api/client";
 import type { ListParams, Paginated, Resource } from "@/lib/api/types";
 import type { Role } from "@/config/roles";
 import type { MatchingCriterion } from "@/config/workflows";
@@ -27,9 +27,16 @@ export const adminService = {
 
   usersSummary: () => apiGet<Resource<StaffSummary>>("/admin/users/summary"),
 
-  activationCode: () =>
-    apiGet<Resource<{ code: string; expire_le: string }>>(
-      "/admin/users/activation-code",
+  /**
+   * Issues a single-use activation code for one account.
+   *
+   * A POST, not a read: it mints a credential. Only the hash is kept, so
+   * the code is returned once, here, for the administrator to pass on.
+   */
+  activationCode: (matricule: string) =>
+    apiPost<Resource<{ code: string; expire_le: string }>>(
+      `/admin/users/${matricule}/activation-code`,
+      {},
     ),
 
   roles: () => apiGet<Resource<PermissionMatrix>>("/admin/roles"),
