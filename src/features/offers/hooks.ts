@@ -1,7 +1,13 @@
 "use client";
 
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 
+import type { OfferStatus } from "@/config/statuses";
 import type { ListParams } from "@/lib/api/types";
 import { qk } from "@/lib/query-keys";
 import { offersService } from "@/services/offers";
@@ -40,5 +46,44 @@ export function useOfferFacets() {
     queryFn: () => offersService.facets(),
     // Facets shift slowly; no need to refetch them per filter change.
     staleTime: 5 * 60_000,
+  });
+}
+
+/**
+ * Publish an offer.
+ *
+ * The listings are invalidated rather than updated by hand: the offer comes
+ * back from the server with its reference and its status, and guessing at
+ * those here would be a second source of truth.
+ */
+export function useCreateOffer() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (body: Parameters<typeof offersService.create>[0]) =>
+      offersService.create(body),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: qk.offers.all });
+    },
+  });
+}
+
+/** Validate, refuse or archive an offer. A refusal must carry its reason. */
+export function useChangeOfferStatus() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      id,
+      statut,
+      motif,
+    }: {
+      id: string;
+      statut: OfferStatus;
+      motif?: string;
+    }) => offersService.changeStatus(id, statut, motif),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: qk.offers.all });
+    },
   });
 }

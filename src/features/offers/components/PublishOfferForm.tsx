@@ -2,7 +2,10 @@
 
 import { Eye, FileText, Info, Save, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+
+import { formErrors } from "@/features/auth/hooks";
+import { useCreateOffer } from "@/features/offers/hooks";
+import { useEffect } from "react";
 
 import { FormField } from "@/components/shared/FormField";
 import { SelectField } from "@/components/shared/SelectField";
@@ -42,9 +45,9 @@ type OfferDraft = {
  */
 export function PublishOfferForm() {
   const t = useTranslations();
-  const [submitted, setSubmitted] = useState<string | null>(null);
+  const publish = useCreateOffer();
 
-  const { register, control, handleSubmit } = useForm<OfferDraft>({
+  const { register, control, handleSubmit, setError } = useForm<OfferDraft>({
     defaultValues: {
       intitule: "",
       secteur: "numerique",
@@ -69,9 +72,37 @@ export function PublishOfferForm() {
     .map((skill) => skill.trim())
     .filter(Boolean);
 
+  // A 422 names the fields it rejected.
+  useEffect(() => {
+    if (!publish.error) return;
+
+    for (const [name, message] of Object.entries(
+      formErrors(publish.error).fields,
+    )) {
+      setError(name as keyof OfferDraft, { message });
+    }
+  }, [publish.error, setError]);
+
+  const failure = publish.error ? formErrors(publish.error).message : null;
+
   return (
     <form
-      onSubmit={handleSubmit(() => setSubmitted("submitted"))}
+      onSubmit={handleSubmit((values) => {
+        publish.mutate({
+          intitule: values.intitule,
+          secteur: values.secteur,
+          region_code: values.region_code,
+          type_contrat: values.type_contrat,
+          niveau_etudes: values.niveau_etudes,
+          experience: values.experience,
+          nombre_postes: Number(values.nombre_postes) || 1,
+          description: values.description,
+          // Empty means "to be negotiated", which the API stores as null.
+          salaire_min: values.salaire_min ? Number(values.salaire_min) : null,
+          salaire_max: values.salaire_max ? Number(values.salaire_max) : null,
+          date_limite: values.date_limite || null,
+        });
+      })}
       className="grid gap-5 lg:grid-cols-[1fr_380px]"
       noValidate
     >
@@ -314,20 +345,29 @@ export function PublishOfferForm() {
               {t("publishOffer.validationNotice")}
             </p>
 
-            {submitted ? (
+            {failure ? (
+              <p
+                role="alert"
+                className="rounded-lg bg-status-danger-subtle px-3 py-2.5 text-sm text-status-danger"
+              >
+                {failure}
+              </p>
+            ) : null}
+
+            {publish.isSuccess ? (
               <p
                 role="status"
                 className="rounded-lg bg-status-success-subtle px-3 py-2.5 text-sm text-status-success"
               >
-                {t("auth.demoNotice")}
+                {t("publishOffer.validationNotice")}
               </p>
             ) : null}
 
             <div className="grid gap-2 sm:grid-cols-2">
               <Button
-                type="button"
+                type="submit"
                 variant="outline"
-                onClick={() => setSubmitted("draft")}
+                disabled={publish.isPending}
               >
                 <Save aria-hidden="true" />
                 {t("publishOffer.saveDraft")}

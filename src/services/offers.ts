@@ -10,6 +10,31 @@ import type { JobOffer, OfferFacets } from "@/types/offers";
  * this file doubles as the contract for the backend team. Nothing in it knows
  * about fixtures.
  */
+/**
+ * What a publication form sends.
+ *
+ * The codes are plain strings: a form's controls produce strings, and the
+ * server validates them against its reference tables. Narrowing them here
+ * would only duplicate that check, and less reliably.
+ */
+export type CreateOfferBody = {
+  intitule: string;
+  secteur: string;
+  region_code: string;
+  type_contrat: string;
+  niveau_etudes: string;
+  experience?: string;
+  lieu?: string;
+  nombre_postes: number;
+  description?: string;
+  missions?: string[];
+  profil_recherche?: string[];
+  /** null means "to be negotiated". */
+  salaire_min?: number | null;
+  salaire_max?: number | null;
+  date_limite?: string | null;
+};
+
 export const offersService = {
   /** Staff listing — every status. */
   list: (params: ListParams = {}) =>
@@ -27,7 +52,7 @@ export const offersService = {
   /** Facet counts for the public filter sidebar. */
   facets: () => apiGet<OfferFacets>("/offers/facets"),
 
-  create: (body: Partial<JobOffer>) =>
+  create: (body: CreateOfferBody) =>
     apiPost<Resource<JobOffer>>("/offers", body),
 
   update: (id: string, body: Partial<JobOffer>) =>
