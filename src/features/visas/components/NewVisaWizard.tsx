@@ -2,7 +2,8 @@
 
 import { ArrowLeft, ArrowRight, Check, Info, Send, Upload } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
 
 import { FileUpload } from "@/components/shared/FileUpload";
 import { FormField } from "@/components/shared/FormField";
@@ -11,6 +12,8 @@ import { Stepper } from "@/components/shared/Stepper";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { formErrors } from "@/features/auth/hooks";
+import { useCreateVisa } from "@/features/visas/hooks";
 import { VISA_REQUIRED_DOCUMENTS } from "@/config/workflows";
 
 /**
@@ -20,6 +23,18 @@ import { VISA_REQUIRED_DOCUMENTS } from "@/config/workflows";
  * documents at 80 %, and the submit action stays disabled until all five are
  * supplied, matching the stated rule.
  */
+/** What the wizard collects before it is sent. */
+type VisaDraft = {
+  nom: string;
+  prenom: string;
+  nationalite: string;
+  date_naissance: string;
+  passeport: string;
+  poste: string;
+  type_contrat: string;
+  duree_mois: number;
+};
+
 export function NewVisaWizard() {
   const t = useTranslations();
   const [step, setStep] = useState(0);
@@ -29,7 +44,49 @@ export function NewVisaWizard() {
     "contrat_travail",
     "casier_judiciaire",
   ]);
-  const [submitted, setSubmitted] = useState(false);
+  const lodge = useCreateVisa();
+
+  // The inputs were uncontrolled, each carrying a defaultValue, so nothing
+  // they collected could be read back. The same values are the form's
+  // defaults now, and the wizard sends what the user actually typed.
+  const { register, handleSubmit, setError } = useForm<VisaDraft>({
+    defaultValues: {
+      nom: "Kumar",
+      prenom: "Rajesh",
+      nationalite: "Indienne",
+      date_naissance: "1990-03-14",
+      passeport: "N6547823",
+      poste: "Ingenieur minier",
+      type_contrat: "cdd",
+      duree_mois: 24,
+    },
+  });
+
+  useEffect(() => {
+    if (!lodge.error) return;
+
+    for (const [name, message] of Object.entries(formErrors(lodge.error).fields)) {
+      // The endpoint names nested fields as "travailleur.nom".
+      setError(name.split(".").pop() as keyof VisaDraft, { message });
+    }
+  }, [lodge.error, setError]);
+
+  const failure = lodge.error ? formErrors(lodge.error).message : null;
+
+  const onSubmit = handleSubmit((values) => {
+    lodge.mutate({
+      travailleur: {
+        nom: values.nom,
+        prenom: values.prenom,
+        nationalite: values.nationalite,
+        date_naissance: values.date_naissance,
+        passeport: values.passeport,
+      },
+      poste: values.poste,
+      type_contrat: values.type_contrat,
+      duree_mois: Number(values.duree_mois) || 1,
+    });
+  });
 
   const steps = [
     { key: "worker", label: t("visaFile.step1") },
@@ -59,21 +116,21 @@ export function NewVisaWizard() {
             {step === 0 ? (
               <div className="grid gap-4 sm:grid-cols-2">
                 <FormField label={t("common.name")} required>
-                  {(field) => <Input {...field} defaultValue="Kumar" />}
+                  {(field) => <Input {...field} {...register("nom")} />}
                 </FormField>
                 <FormField label={t("auth.firstName")} required>
-                  {(field) => <Input {...field} defaultValue="Rajesh" />}
+                  {(field) => <Input {...field} {...register("prenom")} />}
                 </FormField>
                 <FormField label={t("visaFile.nationality")} required>
-                  {(field) => <Input {...field} defaultValue="Indienne" />}
+                  {(field) => <Input {...field} {...register("nationalite")} />}
                 </FormField>
                 <FormField label={t("visaFile.birthDate")} required>
                   {(field) => (
-                    <Input {...field} type="date" defaultValue="1990-03-14" />
+                    <Input {...field} type="date" {...register("date_naissance")} />
                   )}
                 </FormField>
                 <FormField label={t("visaFile.passportNumber")} required>
-                  {(field) => <Input {...field} defaultValue="N6547823" />}
+                  {(field) => <Input {...field} {...register("passeport")} />}
                 </FormField>
               </div>
             ) : null}
@@ -82,15 +139,15 @@ export function NewVisaWizard() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <FormField label={t("visaFile.position")} required>
                   {(field) => (
-                    <Input {...field} defaultValue="Ingénieur minier" />
+                    <Input {...field} {...register("poste")} />
                   )}
                 </FormField>
                 <FormField label={t("offers.contractType")} required>
-                  {(field) => <Input {...field} defaultValue="CDD" />}
+                  {(field) => <Input {...field} {...register("type_contrat")} />}
                 </FormField>
                 <FormField label={t("visaFile.contractDuration")} required>
                   {(field) => (
-                    <Input {...field} type="number" defaultValue={24} />
+                    <Input {...field} type="number" {...register("duree_mois")} />
                   )}
                 </FormField>
               </div>
@@ -167,20 +224,29 @@ export function NewVisaWizard() {
                   />
                 </dl>
 
-                {submitted ? (
+                {lodge.isSuccess ? (
                   <p
                     role="status"
                     className="rounded-lg bg-status-success-subtle px-3 py-2.5 text-sm text-status-success"
                   >
-                    {t("auth.demoNotice")}
+                    {t("visaFile.submitted")}
+                  </p>
+                ) : null}
+
+                {failure ? (
+                  <p
+                    role="alert"
+                    className="rounded-lg bg-status-danger-subtle px-3 py-2.5 text-sm text-status-danger"
+                  >
+                    {failure}
                   </p>
                 ) : null}
 
                 <Button
                   variant="accent"
                   className="w-full"
-                  disabled={!isComplete}
-                  onClick={() => setSubmitted(true)}
+                  disabled={!isComplete || lodge.isPending}
+                  onClick={onSubmit}
                 >
                   <Send aria-hidden="true" />
                   {t("visaFile.submit")}
