@@ -1078,7 +1078,7 @@
   },
   "news": {
     "title": "Actualités",
-    "subtitle": "Les dernières informations de l'ANPE.",
+    "subtitle": "Retrouvez toute l'actualité de l'ANPE : annonces, événements, programmes, opportunités et actions en faveur de l'emploi.",
     "empty": "Aucune actualité pour le moment",
     "emptyHint": "Les communications de l'ANPE seront publiées sur cette page.",
     "filterAll": "Toutes",
@@ -1088,7 +1088,18 @@
     "categoryAgency": "Vie de l'agence",
     "categoryEmployment": "Emploi",
     "categoryTraining": "Formation",
-    "categoryPartnership": "Partenariats"
+    "categoryPartnership": "Partenariats",
+    "allTitle": "Toutes les actualités",
+    "searchTitle": "Rechercher une actualité",
+    "searchPlaceholder": "Mots-clés, sujet, événement…",
+    "categoriesTitle": "Catégories",
+    "latestTitle": "Dernières actualités",
+    "newsletterTitle": "Restez informé !",
+    "newsletterText": "Abonnez-vous à notre newsletter pour recevoir les dernières actualités de l'ANPE.",
+    "newsletterPlaceholder": "Votre adresse e-mail",
+    "newsletterCta": "S'abonner",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante"
   },
   "servicesPage": {
     "title": "Nos Services",

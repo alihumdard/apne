@@ -260,19 +260,24 @@ export default async function AboutPage() {
           </h2>
           <div className="mt-2 h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
 
-          <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-10">
-            <div>
-              <div className="relative overflow-hidden rounded-2xl">
+          <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1.5fr)]">
+            {/* Photo, text and dates are three columns of the same row, as
+                the mission/vision band above is. */}
+            {/* Photo and paragraph share their own row so the picture
+                sizes to the text beside it: the two start and end level,
+                as the design has them. */}
+            <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl sm:aspect-auto sm:min-h-44">
                 <Image
                   src="/anpe-monument-square.webp"
                   alt=""
-                  width={1200}
-                  height={675}
-                  sizes="(max-width: 1024px) 100vw, 35vw"
-                  className="h-full w-full object-cover"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 25vw"
+                  className="object-cover"
                 />
               </div>
-              <p className="mt-4 text-sm leading-6 text-foreground/75">
+
+              <p className="self-center text-sm leading-6 text-foreground/75">
                 {t("aboutHistoryText")}
               </p>
             </div>
@@ -280,7 +285,7 @@ export default async function AboutPage() {
             {/* Each date is a row of its own, the four sharing the column's
                 height equally so they line up against the photo beside
                 them rather than bunching at one end. */}
-            <ol className="relative grid gap-3 pl-7 lg:grid-rows-4 lg:gap-4">
+            <ol className="relative space-y-2.5 pl-7 lg:pr-6">
               <span
                 className="absolute inset-y-4 left-[0.4rem] w-px bg-accent/30"
                 aria-hidden="true"
@@ -288,7 +293,7 @@ export default async function AboutPage() {
               {history.map((entry) => (
                 <li
                   key={entry.year}
-                  className={`relative flex items-center gap-4 rounded-xl px-3 py-2.5 ${
+                  className={`relative flex items-center gap-4 rounded-xl px-3 py-2 ${
                     entry.current ? "bg-accent-subtle" : "bg-canvas"
                   }`}
                 >
