@@ -1,23 +1,35 @@
-import { Check, IdCard, QrCode, ScanLine } from "lucide-react";
-import Link from "next/link";
+import Image from "next/image";
+import {
+  BadgeCheck,
+  Check,
+  CircleCheck,
+  IdCard,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import { Container } from "@/components/shared/Container";
-import { PageHeader } from "@/components/shared/PageHeader";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardVerifier } from "@/features/cards/components/CardVerifier";
 
 export const metadata: Metadata = {
   title: "Carte ANPE",
 };
 
 /**
- * Public explainer for the ANPE card.
+ * Public explainer for the ANPE card, with its verification panel.
+ *
  * Version 1 is QR only — no NFC, which is a later option.
  */
 export default async function CarteAnpePage() {
   const t = await getTranslations("publicPages");
+
+  const trust: { icon: LucideIcon; title: string; text: string }[] = [
+    { icon: ShieldCheck, title: t("cardTrust1Title"), text: t("cardTrust1Text") },
+    { icon: CircleCheck, title: t("cardTrust2Title"), text: t("cardTrust2Text") },
+    { icon: BadgeCheck, title: t("cardTrust3Title"), text: t("cardTrust3Text") },
+  ];
 
   const features = [
     t("cardFeature1"),
@@ -27,62 +39,102 @@ export default async function CarteAnpePage() {
   ];
 
   return (
-    <section className="bg-canvas pb-14">
-      <Container className="space-y-6 py-6">
-        <PageHeader
-          title={t("cardTitle")}
-          subtitle={t("cardSubtitle")}
-          icon={IdCard}
-          breadcrumb={[{ label: t("cardTitle") }]}
-        />
-
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-          <Card>
-            <CardHeader>
-              <CardTitle>{t("cardWhatTitle")}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-sm leading-7 text-muted-foreground">
-                {t("cardWhatText")}
-              </p>
-              <ul className="space-y-2">
-                {features.map((feature) => (
-                  <li key={feature} className="flex items-center gap-2 text-sm">
-                    <Check
-                      className="size-4 shrink-0 text-status-success"
-                      aria-hidden="true"
-                    />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-
-          <Card className="h-fit">
-            <CardHeader>
-              <CardTitle>
-                <ScanLine className="size-4" aria-hidden="true" />
-                {t("cardVerifyTitle")}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 text-center">
-              <span
-                className="mx-auto flex size-24 items-center justify-center rounded-xl bg-primary-subtle text-primary"
-                aria-hidden="true"
-              >
-                <QrCode className="size-12" />
-              </span>
-              <p className="text-sm text-muted-foreground">
-                {t("cardVerifyText")}
-              </p>
-              <Button asChild className="w-full">
-                <Link href="/verification">{t("cardVerifyCta")}</Link>
-              </Button>
-            </CardContent>
-          </Card>
+    <>
+      {/* Hero. The panel below overlaps it, so the artwork is taller than
+          the other pages' and the lead sits in its upper half. */}
+      <section className="relative isolate overflow-hidden bg-primary-dark">
+        <div
+          className="relative hidden aspect-[2.6/1] w-full md:block"
+          aria-hidden="true"
+        >
+          <Image
+            src="/anpe-card-hero.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-top"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/85 via-22% to-transparent to-45%"
+            aria-hidden="true"
+          />
         </div>
-      </Container>
-    </section>
+
+        <Container className="relative py-8 sm:py-10 md:absolute md:inset-x-0 md:top-0 md:flex md:flex-col md:justify-center md:pt-12 md:pb-0 lg:pt-16">
+          <h1 className="text-2xl font-extrabold text-balance text-primary-foreground sm:text-3xl lg:text-[2.4rem] lg:leading-tight">
+            {t("cardTitle")}
+          </h1>
+          <div className="mt-3 h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
+          <p className="mt-4 max-w-sm text-sm leading-6 text-primary-foreground/85 sm:text-[0.95rem] sm:leading-7 md:max-w-[21rem] lg:max-w-[24rem]">
+            {t("cardSubtitle")}
+          </p>
+        </Container>
+      </section>
+
+      {/* The verifier, lifted over the hero as the design has it. */}
+      <section className="relative z-10 md:-mt-28 lg:-mt-32">
+        <Container>
+          <CardVerifier />
+        </Container>
+      </section>
+
+      {/* Why the check can be trusted. */}
+      <section className="pt-6 pb-6 sm:pt-8">
+        <Container>
+          <ul className="grid gap-5 rounded-2xl bg-status-success-subtle p-5 sm:p-6 lg:grid-cols-3 lg:divide-x lg:divide-primary/10">
+            {trust.map((item) => {
+              const Icon = item.icon;
+              return (
+                <li key={item.title} className="flex gap-3.5 lg:px-5 lg:first:pl-0 lg:last:pr-0">
+                  <Icon
+                    className="size-8 shrink-0 text-status-success"
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <h2 className="font-extrabold text-primary">{item.title}</h2>
+                    <p className="mt-1 text-sm leading-6 text-foreground/75">
+                      {item.text}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </Container>
+      </section>
+
+      {/* What the card is — kept from the earlier page, which the new
+          design drops but which is the only place this is explained. */}
+      <section className="pb-10 sm:pb-12 lg:pb-14">
+        <Container>
+          <div className="rounded-2xl bg-canvas p-5 sm:p-6">
+            <h2 className="flex items-center gap-2.5 text-xl font-extrabold text-primary sm:text-2xl">
+              <IdCard className="size-6 shrink-0" strokeWidth={1.7} aria-hidden="true" />
+              {t("cardWhatTitle")}
+            </h2>
+            <div className="mt-2 h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
+
+            <p className="mt-4 text-sm leading-7 text-foreground/75">
+              {t("cardWhatText")}
+            </p>
+
+            <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+              {features.map((feature) => (
+                <li key={feature} className="flex items-start gap-2.5 text-sm text-foreground/80">
+                  <Check
+                    className="mt-0.5 size-4 shrink-0 text-status-success"
+                    strokeWidth={2.6}
+                    aria-hidden="true"
+                  />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }

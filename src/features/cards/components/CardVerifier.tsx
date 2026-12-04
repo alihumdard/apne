@@ -2,6 +2,9 @@
 
 import {
   AlertCircle,
+  CreditCard,
+  QrCode,
+  Search,
   CheckCircle2,
   Loader2,
   PauseCircle,
@@ -13,7 +16,7 @@ import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { formatDate } from "@/lib/format";
@@ -30,6 +33,7 @@ const SAMPLE_NUMBER = "ANPE-NE-2026-000123";
  */
 export function CardVerifier({ initialToken }: { initialToken?: string }) {
   const t = useTranslations("verification");
+  const tc = useTranslations("publicPages");
   const [value, setValue] = useState(initialToken ?? "");
   const [result, setResult] = useState<CardVerification | null>(null);
   const [isPending, setPending] = useState(false);
@@ -64,58 +68,103 @@ export function CardVerifier({ initialToken }: { initialToken?: string }) {
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,360px)_1fr]">
-      <Card className="h-fit">
-        <CardHeader>
-          <CardTitle>
-            <ScanLine className="size-4" aria-hidden="true" />
-            {t("formTitle")}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={onSubmit} className="space-y-3">
-            <div className="space-y-1.5">
-              <Label htmlFor="card-number">{t("numberLabel")}</Label>
+    <div className="space-y-5">
+      <div className="rounded-2xl bg-surface p-5 shadow-[0_2px_6px_rgba(0,0,0,0.06),0_18px_40px_-20px_rgba(0,0,0,0.25)] sm:p-7">
+        {/* Both routes to a verification, as the design presents them. The
+            QR side is a legend rather than a control: a printed code opens
+            this page already verified, so there is nothing to press. */}
+        <div className="grid gap-3 sm:grid-cols-2">
+          <p className="flex items-center justify-center gap-2.5 rounded-xl bg-primary px-4 py-3.5 text-sm font-bold text-primary-foreground">
+            <QrCode className="size-5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+            {tc("cardTabQr")}
+          </p>
+          <p className="flex items-center justify-center gap-2.5 rounded-xl bg-status-success-subtle px-4 py-3.5 text-sm font-bold text-primary-dark">
+            <CreditCard className="size-5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+            {tc("cardTabNumber")}
+          </p>
+        </div>
+
+        <div className="mt-6 grid gap-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-7">
+          <span
+            className="mx-auto flex size-32 items-center justify-center rounded-2xl bg-status-success-subtle text-status-success sm:mx-0"
+            aria-hidden="true"
+          >
+            <QrCode className="size-16" strokeWidth={1.4} />
+          </span>
+
+          <div className="min-w-0 sm:border-l sm:border-border sm:pl-7">
+            <h3 className="text-lg font-extrabold text-balance text-primary">
+              {tc("cardScanTitle")}
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-foreground/75">
+              {tc("cardScanText")}
+            </p>
+            <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-muted-foreground">
+              <ScanLine className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              {tc("cardScanHint")}
+            </p>
+          </div>
+        </div>
+
+        <div className="my-6 flex items-center gap-4" aria-hidden="true">
+          <span className="h-px flex-1 bg-border" />
+          <span className="text-sm font-bold text-muted-foreground">
+            {tc("cardOr")}
+          </span>
+          <span className="h-px flex-1 bg-border" />
+        </div>
+
+        <form onSubmit={onSubmit}>
+          <Label htmlFor="card-number">{t("numberLabel")}</Label>
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+            <div className="relative min-w-0 flex-1">
+              <CreditCard
+                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+                aria-hidden="true"
+              />
               <Input
                 id="card-number"
                 value={value}
                 onChange={(event) => setValue(event.target.value)}
                 placeholder={t("numberPlaceholder")}
-                className="font-mono"
+                className="pl-9 font-mono"
                 autoComplete="off"
               />
             </div>
 
-            <Button type="submit" className="w-full" disabled={isPending}>
+            <Button
+              type="submit"
+              variant="accent"
+              className="shrink-0 px-7"
+              disabled={isPending}
+            >
               {isPending ? (
                 <Loader2 className="animate-spin" aria-hidden="true" />
               ) : (
-                <ScanLine aria-hidden="true" />
+                <Search aria-hidden="true" />
               )}
               {t("submit")}
             </Button>
+          </div>
 
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              className="w-full"
-              onClick={() => setValue(SAMPLE_NUMBER)}
-            >
-              {t("tryExample")}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
-
-      <div className="space-y-4">
-        {result ? <VerificationResult result={result} /> : null}
-
-        <p className="flex items-start gap-2 rounded-lg bg-status-info-subtle px-4 py-3 text-sm text-status-info">
-          <ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          {t("privacyNotice")}
-        </p>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="mt-2"
+            onClick={() => setValue(SAMPLE_NUMBER)}
+          >
+            {t("tryExample")}
+          </Button>
+        </form>
       </div>
+
+      {result ? <VerificationResult result={result} /> : null}
+
+      <p className="flex items-start gap-2 rounded-lg bg-status-info-subtle px-4 py-3 text-sm text-status-info">
+        <ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+        {t("privacyNotice")}
+      </p>
     </div>
   );
 }
