@@ -1,9 +1,9 @@
-import { Briefcase } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 
-import { PageHeader } from "@/components/shared/PageHeader";
 import { Container } from "@/components/shared/Container";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PublicOfferList } from "@/features/offers/components/PublicOfferList";
@@ -15,38 +15,78 @@ export const metadata: Metadata = {
 /**
  * S01 — public job search.
  *
- * The banner is static and prerendered; the list reads `useSearchParams` and
+ * The hero is static and prerendered; the list reads `useSearchParams` and
  * therefore sits behind a Suspense boundary, which Cache Components requires.
  */
 export default async function OffresPage() {
   const t = await getTranslations();
+  const tn = await getTranslations("nav");
 
   return (
-    <section className="bg-canvas pb-12">
-      <Container className="space-y-5 py-6">
-        <PageHeader
-          title={t("offers.publicTitle")}
-          subtitle={t("offers.publicSubtitle")}
-          icon={Briefcase}
-          breadcrumb={[{ label: t("offers.publicTitle") }]}
-        />
+    <>
+      <section className="relative isolate overflow-hidden bg-primary-dark">
+        <div className="relative hidden aspect-[3.8/1] w-full md:block" aria-hidden="true">
+          <Image
+            src="/anpe-offers-hero.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-top"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/80 via-30% to-transparent to-55%"
+            aria-hidden="true"
+          />
+        </div>
 
-        <Suspense fallback={<OfferListSkeleton />}>
-          <PublicOfferList />
-        </Suspense>
-      </Container>
-    </section>
+        <Container className="relative py-8 sm:py-10 md:absolute md:inset-0 md:flex md:flex-col md:justify-center md:py-0">
+          <nav
+            aria-label={t("offers.publicTitle")}
+            className="text-xs text-primary-foreground/70"
+          >
+            <Link href="/" className="hover:text-primary-foreground">
+              {tn("public.home")}
+            </Link>
+            <span className="mx-1.5" aria-hidden="true">
+              ›
+            </span>
+            <span className="text-primary-foreground/90">
+              {t("offers.publicTitle")}
+            </span>
+          </nav>
+          <h1 className="mt-2 text-2xl font-extrabold text-balance text-primary-foreground sm:text-3xl lg:text-[2.4rem]">
+            {t("offers.publicTitle")}
+          </h1>
+          <div className="mt-3 h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
+          <p className="mt-4 max-w-sm text-sm leading-6 text-primary-foreground/85 sm:text-[0.95rem] sm:leading-7 md:max-w-[24rem]">
+            {t("offers.publicSubtitle")}
+          </p>
+        </Container>
+      </section>
+
+      <section className="py-8 sm:py-10 lg:py-12">
+        <Container>
+          <Suspense fallback={<OfferListSkeleton />}>
+            <PublicOfferList />
+          </Suspense>
+        </Container>
+      </section>
+    </>
   );
 }
 
 function OfferListSkeleton() {
   return (
-    <div className="space-y-4">
-      <Skeleton className="h-[68px] rounded-xl" />
-      <div className="grid gap-3 md:grid-cols-2">
-        {Array.from({ length: 6 }).map((_, index) => (
-          <Skeleton key={index} className="h-40 rounded-xl" />
-        ))}
+    <div className="space-y-5">
+      <Skeleton className="h-[108px] rounded-2xl" />
+      <div className="grid gap-5 lg:grid-cols-[16rem_minmax(0,1fr)]">
+        <Skeleton className="h-96 rounded-2xl" />
+        <div className="space-y-3">
+          {Array.from({ length: 5 }).map((_, index) => (
+            <Skeleton key={index} className="h-28 rounded-xl" />
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -250,7 +250,7 @@
   },
   "offers": {
     "publicTitle": "Offres d'emploi",
-    "publicSubtitle": "Trouvez les opportunités d'emploi disponibles au Niger et postulez en ligne.",
+    "publicSubtitle": "Découvrez les offres d'emploi disponibles au Niger et postulez en ligne en toute simplicité.",
     "staffTitle": "Offres d'emploi",
     "staffSubtitle": "Gestion, validation et suivi des offres publiées par les employeurs.",
     "detailTitle": "Détail de l'offre d'emploi",
@@ -289,7 +289,19 @@
     "notFoundHint": "Cette offre n'existe pas ou n'est plus publiée.",
     "backToList": "Retour aux offres",
     "noneTitle": "Aucune offre ne correspond",
-    "noneHint": "Modifiez vos critères de recherche ou réinitialisez les filtres."
+    "noneHint": "Modifiez vos critères de recherche ou réinitialisez les filtres.",
+    "searchTitle": "Rechercher une offre",
+    "searchCta": "Rechercher",
+    "filtersTitle": "Filtres",
+    "filterSector": "Secteur d'activité",
+    "filterContract": "Type de contrat",
+    "filterLocation": "Localisation",
+    "filterAllSectors": "Tous les secteurs",
+    "filterAllPlaces": "Toutes les localités",
+    "filterAllTypes": "Tous les types",
+    "showMore": "Voir plus",
+    "showLess": "Voir moins",
+    "isNew": "Nouveau"
   },
   "footer": {
     "about": "À propos",
