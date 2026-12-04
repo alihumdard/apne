@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -75,9 +76,26 @@ export default async function VisasTravailPage() {
 
   return (
     <>
-      {/* Hero. */}
+      {/* Hero, as the other public pages carry. */}
       <section className="relative isolate overflow-hidden bg-primary-dark">
-        <Container className="relative py-10 sm:py-12 lg:py-14">
+        <div className="relative hidden aspect-[4.6/1] w-full md:block" aria-hidden="true">
+          <div className="absolute inset-y-0 right-0 w-[62%] overflow-hidden">
+          <Image
+            src="/anpe-visa-hero.webp"
+            alt=""
+            fill
+            priority
+            sizes="62vw"
+            className="object-contain object-right-top"
+          />
+          </div>
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/85 via-22% to-transparent to-48%"
+            aria-hidden="true"
+          />
+        </div>
+
+        <Container className="relative py-8 sm:py-10 md:absolute md:inset-0 md:flex md:flex-col md:justify-center md:py-0">
           <nav aria-label={tp("visasTitle")} className="text-xs text-primary-foreground/70">
             <Link href="/" className="hover:text-primary-foreground">
               {tn("public.home")}
@@ -91,7 +109,7 @@ export default async function VisasTravailPage() {
             {tp("visasTitle")}
           </h1>
           <div className="mt-3 h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
-          <p className="mt-4 max-w-xl text-sm leading-6 text-primary-foreground/85 sm:text-[0.95rem] sm:leading-7">
+          <p className="mt-4 max-w-sm text-sm leading-6 text-primary-foreground/85 sm:text-[0.95rem] sm:leading-7 md:max-w-[22rem] lg:max-w-[25rem]">
             {tp("visasSubtitle")}
           </p>
         </Container>
@@ -130,7 +148,18 @@ export default async function VisasTravailPage() {
       <section className="pb-6 sm:pb-8">
         <Container>
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-            <div className="rounded-2xl bg-canvas p-5 sm:p-6">
+            <div className="grid gap-4 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+              <div className="relative aspect-[1.51/1] overflow-hidden rounded-2xl">
+                <Image
+                  src="/anpe-visa-doc.webp"
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 100vw, 25vw"
+                  className="object-contain"
+                />
+              </div>
+
+              <div className="rounded-2xl bg-canvas p-5 sm:p-6">
               <h2 className="text-xl font-extrabold text-balance text-primary sm:text-2xl">
                 {tp("visasWhatTitle")}
               </h2>
@@ -142,6 +171,7 @@ export default async function VisasTravailPage() {
                 <CheckCircle2 className="size-4 shrink-0 text-status-success" aria-hidden="true" />
                 {tp("visasSlaTitle")} — {tp("visasSlaText", { days: VISA_TOTAL_SLA_DAYS })}
               </p>
+              </div>
             </div>
 
             <div className="rounded-2xl bg-status-success-subtle p-5 sm:p-6">
