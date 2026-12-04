@@ -278,12 +278,11 @@ export default async function AboutPage() {
             </div>
 
             {/* The line runs behind the markers, so the dates read as one
-                sequence rather than four separate rows. */}
-            {/* Spread to the photo column's height so both sides start and
-                end level, rather than the dates clustering mid-column. */}
-            <ol className="relative flex h-full flex-col justify-center gap-4 pl-6">
+                sequence rather than four separate rows. They sit tight at
+                the top, level with the photo, as the design has them. */}
+            <ol className="relative space-y-4 pl-6">
               <span
-                className="absolute inset-y-2 left-[0.3rem] w-px bg-accent/30"
+                className="absolute inset-y-3 left-[0.3rem] w-px bg-accent/30"
                 aria-hidden="true"
               />
               {history.map((entry) => (
