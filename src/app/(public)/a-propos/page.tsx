@@ -124,8 +124,9 @@ export default async function AboutPage() {
         </Container>
       </section>
 
-      {/* Mission, vision and values. */}
-      <section className="py-10 sm:py-12 lg:py-14">
+      {/* Mission, vision and values. The hero above is its own lead-in,
+          so this band only needs room beneath it. */}
+      <section className="pt-6 pb-10 sm:pt-8 sm:pb-12 lg:pb-14">
         <Container>
           <div className="grid gap-4 lg:grid-cols-3">
             {pillars.map((pillar) => {
