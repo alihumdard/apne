@@ -24,7 +24,9 @@ export const siteSettings = {
 
   /** Generic placeholder until the official brand asset is confirmed. */
   logo: {
-    src: "/anpe-logo.png",
+    // The emblem the footer already carries: the older mark reads as a
+    // dark smudge at the sizes the header and the auth panel use it.
+    src: "/anpe-logo-footer.png",
     alt: "ANPE",
   },
 

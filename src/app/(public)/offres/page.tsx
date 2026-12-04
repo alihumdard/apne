@@ -25,9 +25,9 @@ export default async function OffresPage() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-primary-dark">
-        <div className="relative hidden aspect-[3.8/1] w-full md:block" aria-hidden="true">
+        <div className="relative hidden aspect-[3/1] w-full md:block" aria-hidden="true">
           <Image
-            src="/anpe-offers-hero.webp"
+            src="/anpe-offers-hero-2.webp"
             alt=""
             fill
             priority

@@ -58,7 +58,7 @@ const NEW_WITHIN_DAYS = 7;
  */
 export function PublicOfferList() {
   const t = useTranslations();
-  const { params, setParams, resetFilters } = useListParams({ per_page: 8 });
+  const { params, setParams, resetFilters } = useListParams({ per_page: 5 });
   const { data, isPending, isError, refetch, isPlaceholderData } =
     usePublicOffers(params);
 
