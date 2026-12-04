@@ -78,19 +78,17 @@ export default async function VisasTravailPage() {
     <>
       {/* Hero, as the other public pages carry. */}
       <section className="relative isolate overflow-hidden bg-primary-dark">
-        <div className="relative hidden aspect-[4.6/1] w-full md:block" aria-hidden="true">
-          <div className="absolute inset-y-0 right-0 w-[62%] overflow-hidden">
+        <div className="relative hidden aspect-[3/1] w-full md:block" aria-hidden="true">
           <Image
-            src="/anpe-visa-hero.webp"
+            src="/anpe-visa-hero-2.webp"
             alt=""
             fill
             priority
-            sizes="62vw"
-            className="object-contain object-right-top"
+            sizes="100vw"
+            className="object-cover object-top"
           />
-          </div>
           <div
-            className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/85 via-22% to-transparent to-48%"
+            className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/80 via-30% to-transparent to-55%"
             aria-hidden="true"
           />
         </div>
@@ -109,7 +107,7 @@ export default async function VisasTravailPage() {
             {tp("visasTitle")}
           </h1>
           <div className="mt-3 h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
-          <p className="mt-4 max-w-sm text-sm leading-6 text-primary-foreground/85 sm:text-[0.95rem] sm:leading-7 md:max-w-[22rem] lg:max-w-[25rem]">
+          <p className="mt-4 max-w-sm text-sm leading-6 text-primary-foreground/85 sm:text-[0.95rem] sm:leading-7 md:max-w-[26rem] lg:max-w-[30rem]">
             {tp("visasSubtitle")}
           </p>
         </Container>
@@ -148,14 +146,14 @@ export default async function VisasTravailPage() {
       <section className="pb-6 sm:pb-8">
         <Container>
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-            <div className="grid gap-4 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-              <div className="relative aspect-[1.51/1] overflow-hidden rounded-2xl">
+            <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+              <div className="relative aspect-[1.51/1] overflow-hidden rounded-2xl sm:aspect-auto sm:h-full">
                 <Image
                   src="/anpe-visa-doc.webp"
                   alt=""
                   fill
                   sizes="(max-width: 640px) 100vw, 25vw"
-                  className="object-contain"
+                  className="object-cover object-left"
                 />
               </div>
 
