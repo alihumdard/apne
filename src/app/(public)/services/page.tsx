@@ -114,7 +114,7 @@ export default async function ServicesPage() {
           aria-hidden="true"
         >
           <Image
-            src="/anpe-services-hero.webp"
+            src="/anpe-services-hero-2.webp"
             alt=""
             fill
             priority
