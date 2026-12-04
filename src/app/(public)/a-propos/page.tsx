@@ -28,11 +28,17 @@ export default async function AboutPage() {
   const t = await getTranslations("publicPages");
   const tn = await getTranslations("nav");
 
-  const values: { icon: LucideIcon; title: string; text: string }[] = [
-    { icon: Users, title: t("aboutValue1"), text: t("aboutValue1Text") },
-    { icon: Handshake, title: t("aboutValue2"), text: t("aboutValue2Text") },
-    { icon: Scale, title: t("aboutValue3"), text: t("aboutValue3Text") },
-    { icon: Award, title: t("aboutValue4"), text: t("aboutValue4Text") },
+  /** `swoosh` tints the card's corner mark, alternating as the design does. */
+  const values: {
+    icon: LucideIcon;
+    title: string;
+    text: string;
+    swoosh: string;
+  }[] = [
+    { icon: Users, title: t("aboutValue1"), text: t("aboutValue1Text"), swoosh: "text-status-success" },
+    { icon: Handshake, title: t("aboutValue2"), text: t("aboutValue2Text"), swoosh: "text-accent" },
+    { icon: Scale, title: t("aboutValue3"), text: t("aboutValue3Text"), swoosh: "text-status-success" },
+    { icon: Award, title: t("aboutValue4"), text: t("aboutValue4Text"), swoosh: "text-accent" },
   ];
 
   const role = [
@@ -161,13 +167,21 @@ export default async function AboutPage() {
                   return (
                     <li
                       key={value.title}
-                      className="rounded-2xl bg-status-success-subtle p-4 text-center"
+                      className="relative overflow-hidden rounded-2xl bg-canvas p-4 text-center"
                     >
-                      <Icon
-                        className="mx-auto size-8 text-primary"
-                        strokeWidth={1.6}
+                      {/* The same corner mark the service cards carry. */}
+                      <svg
+                        viewBox="0 0 64 64"
+                        className={`pointer-events-none absolute bottom-0 left-0 size-12 ${value.swoosh}`}
+                        fill="none"
                         aria-hidden="true"
-                      />
+                      >
+                        <path d="M0 64 L0 24 A40 40 0 0 0 40 64 Z" fill="currentColor" />
+                      </svg>
+
+                      <span className="mx-auto flex size-11 items-center justify-center rounded-xl bg-status-success-subtle text-status-success">
+                        <Icon className="size-6" strokeWidth={1.7} aria-hidden="true" />
+                      </span>
                       <h3 className="mt-2.5 font-extrabold text-primary">
                         {value.title}
                       </h3>
@@ -186,7 +200,7 @@ export default async function AboutPage() {
               </h2>
               <div className="mt-2 h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
 
-              <ul className="mt-5 space-y-2.5 rounded-2xl bg-status-success-subtle p-5">
+              <ul className="mt-5 space-y-2.5 rounded-2xl bg-canvas p-5">
                 {role.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm text-foreground/80">
                     <Check
@@ -206,7 +220,7 @@ export default async function AboutPage() {
       {/* Figures. */}
       <section className="py-6 sm:py-8">
         <Container>
-          <div className="rounded-2xl bg-status-success-subtle px-5 py-6 sm:px-6">
+          <div className="rounded-2xl bg-canvas px-5 py-6 sm:px-6">
             <h2 className="text-lg font-extrabold text-primary sm:text-xl">
               {t("aboutFiguresTitle")}
             </h2>
@@ -246,7 +260,7 @@ export default async function AboutPage() {
           </h2>
           <div className="mt-2 h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
 
-          <div className="mt-5 grid items-center gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] lg:gap-8">
+          <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] lg:gap-8">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               <div className="relative overflow-hidden rounded-2xl">
                 <Image
@@ -265,7 +279,9 @@ export default async function AboutPage() {
 
             {/* The line runs behind the markers, so the dates read as one
                 sequence rather than four separate rows. */}
-            <ol className="relative space-y-3 pl-6">
+            {/* Spread to the photo column's height so both sides start and
+                end level, rather than the dates clustering mid-column. */}
+            <ol className="relative flex h-full flex-col justify-center gap-4 pl-6">
               <span
                 className="absolute inset-y-2 left-[0.3rem] w-px bg-accent/30"
                 aria-hidden="true"
