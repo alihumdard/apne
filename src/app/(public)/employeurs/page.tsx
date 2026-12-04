@@ -277,29 +277,33 @@ export default async function EmployeursPage() {
           </h2>
           <div className="mt-2 h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
 
-          <ol className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+          {/* Each step is its own card so the four read as equal columns;
+              loose on the background their uneven wrapping made the row
+              look misaligned. The connector sits between the cards. */}
+          <ol className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => {
               const Icon = step.icon;
               return (
-                <li key={step.title} className="flex items-start gap-3 lg:pr-3">
-                  <span
-                    className={`flex size-12 shrink-0 items-center justify-center rounded-full ${step.tint} ${step.tone}`}
-                    aria-hidden="true"
-                  >
-                    <Icon className="size-6" strokeWidth={1.8} />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-bold text-primary-dark">
+                <li key={step.title} className="relative flex">
+                  <div className="flex h-full w-full flex-col rounded-2xl bg-canvas p-5 text-center">
+                    <span
+                      className={`mx-auto flex size-12 items-center justify-center rounded-full ${step.tint} ${step.tone}`}
+                      aria-hidden="true"
+                    >
+                      <Icon className="size-6" strokeWidth={1.8} />
+                    </span>
+                    <h3 className="mt-3 font-bold text-balance text-primary-dark">
                       {index + 1}. {step.title}
                     </h3>
-                    <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                    <p className="mt-1.5 flex-1 text-sm leading-6 text-muted-foreground">
                       {step.text}
                     </p>
                   </div>
+
                   {index < steps.length - 1 ? (
                     <ArrowRight
-                      className="mt-3 hidden size-5 shrink-0 text-status-success lg:block"
-                      strokeWidth={2.2}
+                      className="absolute top-1/2 -right-3 z-10 hidden size-5 -translate-y-1/2 text-status-success lg:block"
+                      strokeWidth={2.4}
                       aria-hidden="true"
                     />
                   ) : null}

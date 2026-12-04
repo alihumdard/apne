@@ -260,35 +260,40 @@ export default async function AboutPage() {
           </h2>
           <div className="mt-2 h-1 w-20 rounded-full bg-accent" aria-hidden="true" />
 
-          <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] lg:gap-8">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+          <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-10">
+            <div>
               <div className="relative overflow-hidden rounded-2xl">
                 <Image
                   src="/anpe-monument-square.webp"
                   alt=""
                   width={1200}
                   height={675}
-                  sizes="(max-width: 1024px) 100vw, 30vw"
+                  sizes="(max-width: 1024px) 100vw, 35vw"
                   className="h-full w-full object-cover"
                 />
               </div>
-              <p className="text-sm leading-6 text-foreground/75">
+              <p className="mt-4 text-sm leading-6 text-foreground/75">
                 {t("aboutHistoryText")}
               </p>
             </div>
 
-            {/* The line runs behind the markers, so the dates read as one
-                sequence rather than four separate rows. They sit tight at
-                the top, level with the photo, as the design has them. */}
-            <ol className="relative space-y-4 pl-6">
+            {/* Each date is a row of its own, the four sharing the column's
+                height equally so they line up against the photo beside
+                them rather than bunching at one end. */}
+            <ol className="relative grid gap-3 pl-7 lg:grid-rows-4 lg:gap-4">
               <span
-                className="absolute inset-y-3 left-[0.3rem] w-px bg-accent/30"
+                className="absolute inset-y-4 left-[0.4rem] w-px bg-accent/30"
                 aria-hidden="true"
               />
               {history.map((entry) => (
-                <li key={entry.year} className="relative flex flex-wrap items-center gap-3">
+                <li
+                  key={entry.year}
+                  className={`relative flex items-center gap-4 rounded-xl px-3 py-2.5 ${
+                    entry.current ? "bg-accent-subtle" : "bg-canvas"
+                  }`}
+                >
                   <span
-                    className={`absolute top-1/2 -left-6 size-3 -translate-y-1/2 rounded-full border-2 ${
+                    className={`absolute top-1/2 -left-7 size-3.5 -translate-y-1/2 rounded-full border-2 ${
                       entry.current
                         ? "border-accent bg-accent"
                         : "border-accent bg-surface"
@@ -296,7 +301,7 @@ export default async function AboutPage() {
                     aria-hidden="true"
                   />
                   <span
-                    className={`inline-block w-20 shrink-0 rounded-lg px-3 py-1 text-center text-sm font-extrabold ${
+                    className={`inline-block w-[4.5rem] shrink-0 rounded-lg px-2 py-1 text-center text-sm font-extrabold ${
                       entry.current
                         ? "bg-accent text-accent-foreground"
                         : "bg-status-success-subtle text-primary"
@@ -305,9 +310,9 @@ export default async function AboutPage() {
                     {entry.year}
                   </span>
                   <span
-                    className={`min-w-0 flex-1 rounded-lg px-3 py-2 text-sm leading-6 ${
+                    className={`min-w-0 flex-1 text-sm leading-6 ${
                       entry.current
-                        ? "bg-accent-subtle font-semibold text-primary-dark"
+                        ? "font-semibold text-primary-dark"
                         : "text-foreground/75"
                     }`}
                   >
