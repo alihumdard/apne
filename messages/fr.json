@@ -44,7 +44,10 @@
     "upload": "Téléverser",
     "skipToContent": "Aller au contenu principal",
     "language": "Langue",
-    "comingSoon": "Bientôt"
+    "comingSoon": "Bientôt",
+    "indicator": "Indicateur",
+    "value": "Valeur",
+    "allRegions": "toutes-regions"
   },
   "table": {
     "noResults": "Aucun résultat",
@@ -975,7 +978,11 @@
     "expiresOn": "Validité",
     "holder": "Titulaire",
     "generateCards": "Générer des cartes",
-    "statisticsSubtitle": "Indicateurs, répartitions et exports."
+    "statisticsSubtitle": "Indicateurs, répartitions et exports.",
+    "kpiSeekersValidated": "Demandeurs validés",
+    "kpiOffersPublished": "Offres publiées",
+    "kpiOffersPending": "Offres en attente",
+    "kpiApplications": "Candidatures reçues"
   },
   "supervision": {
     "title": "Supervision des agents",

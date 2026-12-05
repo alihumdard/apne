@@ -73,6 +73,54 @@ export function StaffDashboard() {
   const stats = data?.data;
   const region = params.filter?.region_code as string | undefined;
 
+  /**
+   * The dashboard's own figures, as rows.
+   *
+   * Excel opens CSV directly, so there is no spreadsheet library to ship
+   * for what is a dozen numbers; the PDF goes through the browser's own
+   * print dialogue for the same reason.
+   */
+  const exportRows = () => {
+    if (!stats) return [];
+    return [
+      [t("staff.kpiSeekers"), stats.demandeurs],
+      [t("staff.kpiSeekersValidated"), stats.demandeurs_valides],
+      [t("staff.kpiEmployers"), stats.employeurs],
+      [t("staff.kpiOffers"), stats.offres],
+      [t("staff.kpiOffersPublished"), stats.offres_publiees],
+      [t("staff.kpiOffersPending"), stats.offres_en_attente],
+      [t("staff.kpiApplications"), stats.candidatures],
+      [t("staff.kpiPlacements"), stats.placements],
+      [t("staff.kpiCards"), stats.cartes],
+      [t("staff.kpiVisas"), stats.visas],
+    ] as const;
+  };
+
+  const downloadCsv = () => {
+    // Excel reads the accents as UTF-8 only when the file opens with a BOM.
+    const BOM = String.fromCharCode(0xfeff);
+    const rows = exportRows();
+    if (rows.length === 0) return;
+
+    const scope = region ?? t("common.allRegions");
+    const body = [
+      [t("common.indicator"), t("common.value")],
+      ...rows,
+    ]
+      .map(([label, value]) => `"${String(label).replace(/"/g, '""')}";${value}`)
+      .join(String.fromCharCode(13, 10));
+
+    const blob = new Blob([BOM + body], {
+      type: "text/csv;charset=utf-8;",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `anpe-statistiques-${scope}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   const quickActions = [
     { href: "/espace/demandeurs", icon: Plus, label: t("staff.actionNewRegistration") },
     { href: "/employeur/offres/nouvelle", icon: BriefcaseBusiness, label: t("staff.actionPublishOffer") },
@@ -136,11 +184,21 @@ export function StaffDashboard() {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={downloadCsv}
+            disabled={!stats}
+          >
             <FileSpreadsheet aria-hidden="true" />
             {t("common.exportExcel")}
           </Button>
-          <Button variant="outline" size="sm">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => window.print()}
+            disabled={!stats}
+          >
             <FileText aria-hidden="true" />
             {t("common.exportPdf")}
           </Button>
