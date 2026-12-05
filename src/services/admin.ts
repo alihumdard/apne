@@ -52,12 +52,16 @@ export const adminService = {
   visaWorkflow: () =>
     apiGet<
       Resource<{
+        // The API's own names, snake_case and French, as every other
+        // endpoint uses. The earlier shape claimed order/key/actor, which
+        // the endpoint has never returned.
         etapes: {
-          order: number;
-          key: string;
-          actor: string;
-          slaDays: number | null;
-          automatic: boolean;
+          ordre: number;
+          code: string;
+          libelle: string;
+          acteur: string;
+          delai_jours: number | null;
+          automatique: boolean;
         }[];
       }>
     >("/admin/visa-workflow"),

@@ -3,6 +3,8 @@
 import { Check, Clock, FileText, Plus, Save, Settings2, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { useVisaWorkflow } from "@/features/admin/hooks";
+
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,13 +23,26 @@ import {
 export function VisaCircuit() {
   const t = useTranslations();
 
+  // The circuit the agency actually runs comes from the API; the config
+  // constant is the shape to show while it loads, so the screen cannot
+  // disagree with the workflow the server enforces.
+  const { data } = useVisaWorkflow();
+  const steps =
+    data?.data?.etapes?.map((etape) => ({
+      key: etape.code,
+      order: etape.ordre,
+      actor: etape.acteur,
+      slaDays: etape.delai_jours,
+      automatic: etape.automatique,
+    })) ?? VISA_STEPS;
+
   return (
     <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
       <Card>
         <CardHeader>
           <CardTitle>
             <Settings2 className="size-4" aria-hidden="true" />
-            {t("admin.circuitSteps", { count: VISA_STEPS.length })}
+            {t("admin.circuitSteps", { count: steps.length })}
           </CardTitle>
           <Button variant="outline" size="sm">
             <Plus aria-hidden="true" />
@@ -36,7 +51,7 @@ export function VisaCircuit() {
         </CardHeader>
         <CardContent className="space-y-3">
           <ol className="space-y-3">
-            {VISA_STEPS.map((step) => (
+            {steps.map((step) => (
               <li
                 key={step.key}
                 className="flex flex-wrap items-center gap-3 rounded-lg border border-border-subtle p-4"

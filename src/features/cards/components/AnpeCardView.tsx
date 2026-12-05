@@ -1,11 +1,21 @@
 "use client";
 
 import { QRCodeSVG } from "qrcode.react";
-import { CalendarDays, Download, Info, MapPin, Printer, QrCode } from "lucide-react";
+import {
+  CalendarDays,
+  Download,
+  Info,
+  Loader2,
+  MapPin,
+  Printer,
+  QrCode,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Button } from "@/components/ui/button";
+import { apiDownload } from "@/lib/api/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { REGIONS } from "@/config/roles";
 import { siteSettings } from "@/config/settings";
@@ -21,6 +31,21 @@ import type { AnpeCard } from "@/types/cards";
 export function AnpeCardView({ card }: { card: AnpeCard }) {
   const t = useTranslations("seeker");
   const region = REGIONS.find((item) => item.code === card.region_code);
+  const [isDownloading, setDownloading] = useState(false);
+
+  // The API answers 401 without the bearer token, which a plain link
+  // cannot carry, so the file is fetched and saved from memory.
+  const download = async () => {
+    setDownloading(true);
+    try {
+      await apiDownload(
+        `/cards/${encodeURIComponent(card.id)}/pdf`,
+        `${card.id}.pdf`,
+      );
+    } finally {
+      setDownloading(false);
+    }
+  };
   const verifyUrl = `https://anpe.exemple.ne/verification?n=${card.id}`;
 
   return (
@@ -37,11 +62,15 @@ export function AnpeCardView({ card }: { card: AnpeCard }) {
             {t("cardValidMessage")}
           </p>
           <div className="flex flex-wrap gap-2">
-            <Button variant="accent">
-              <Download aria-hidden="true" />
+            <Button variant="accent" onClick={download} disabled={isDownloading}>
+              {isDownloading ? (
+                <Loader2 className="animate-spin" aria-hidden="true" />
+              ) : (
+                <Download aria-hidden="true" />
+              )}
               {t("downloadCard")}
             </Button>
-            <Button variant="outline">
+            <Button variant="outline" onClick={() => window.print()}>
               <Printer aria-hidden="true" />
               {t("printCard")}
             </Button>

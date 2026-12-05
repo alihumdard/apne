@@ -55,3 +55,39 @@ export const apiPatch = <T>(path: string, body?: unknown) =>
   request<T>("PATCH", path, { body });
 
 export const apiDelete = <T>(path: string) => request<T>("DELETE", path);
+
+/**
+ * Fetches a file and hands it to the browser to save.
+ *
+ * A plain link cannot carry the bearer token, and the API answers 401
+ * without it, so the bytes are fetched and saved from memory instead.
+ */
+export async function apiDownload(
+  path: string,
+  filename: string,
+): Promise<void> {
+  if (USE_MOCKS) {
+    throw new ApiError(501, {
+      message: "Téléchargement indisponible hors ligne.",
+    });
+  }
+
+  const token = getStoredToken();
+  const response = await fetch(`${BASE_URL}${path}`, {
+    headers: {
+      Accept: "application/pdf",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    credentials: "include",
+  });
+
+  if (!response.ok) throw await ApiError.from(response);
+
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}

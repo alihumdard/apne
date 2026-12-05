@@ -12,6 +12,8 @@ import {
   Wrench,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+
+import { useMatchingSettings } from "@/features/admin/hooks";
 import { useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
@@ -49,8 +51,19 @@ const SAMPLE_RATIOS: Record<MatchingCriterion, number> = {
 
 export function MatchingSettings() {
   const t = useTranslations();
-  const [weights, setWeights] =
-    useState<Record<MatchingCriterion, number>>(MATCHING_WEIGHTS);
+  // The weights the agency actually scores against live in the database.
+  // Edits are held locally until saved; until one is made, what the API
+  // returns is what the screen shows, so it cannot drift from the server.
+  const { data } = useMatchingSettings();
+  const stored = (data?.data?.ponderations ??
+    MATCHING_WEIGHTS) as Record<MatchingCriterion, number>;
+
+  const [edited, setEdited] =
+    useState<Record<MatchingCriterion, number> | null>(null);
+  const weights = edited ?? stored;
+  type Weights = Record<MatchingCriterion, number>;
+  const setWeights = (next: Weights | ((current: Weights) => Weights)) =>
+    setEdited(typeof next === "function" ? next(weights) : next);
 
   const total = Object.values(weights).reduce((sum, value) => sum + value, 0);
   const isValid = total === 100;
@@ -140,7 +153,7 @@ export function MatchingSettings() {
           <div className="flex flex-wrap justify-end gap-2">
             <Button
               variant="outline"
-              onClick={() => setWeights(MATCHING_WEIGHTS)}
+              onClick={() => setEdited(null)}
             >
               <RotateCcw aria-hidden="true" />
               {t("admin.reset")}
