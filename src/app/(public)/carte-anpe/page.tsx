@@ -44,7 +44,7 @@ export default async function CarteAnpePage() {
           the other pages' and the lead sits in its upper half. */}
       <section className="relative isolate overflow-hidden bg-primary-dark">
         <div
-          className="relative hidden aspect-[2.6/1] w-full md:block"
+          className="relative aspect-[2.6/1] w-full"
           aria-hidden="true"
         >
           <Image

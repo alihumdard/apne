@@ -110,7 +110,7 @@ export default async function ServicesPage() {
           on the dark side, since that boundary is a diagonal. */}
       <section className="relative isolate overflow-hidden bg-primary-dark">
         <div
-          className="relative hidden aspect-[3/1] max-h-[calc(100svh-7.5rem)] md:block"
+          className="relative aspect-[3/1] sm:max-h-[calc(100svh-7.5rem)]"
           aria-hidden="true"
         >
           <Image

@@ -69,17 +69,20 @@ export async function PublicFooter() {
     <footer className="mt-auto bg-primary-dark text-primary-foreground">
       {/* Wave separating the page from the footer, as in the artwork. */}
       <div className="-mt-px bg-surface" aria-hidden="true">
+        {/* Both paths run past the bottom of the viewBox. Ending them on
+            it left a hairline of the page showing through under the wave,
+            because the scaled height rounds to a fraction of a pixel. */}
         <svg
           viewBox="0 0 1440 70"
           preserveAspectRatio="none"
-          className="block h-10 w-full sm:h-14"
+          className="-mb-px block h-10 w-full sm:h-14"
         >
           <path
-            d="M0 70V34c240-40 480 24 720 18s480-62 720-30v48z"
+            d="M0 72V34c240-40 480 24 720 18s480-62 720-30v50z"
             className="fill-accent"
           />
           <path
-            d="M0 70V46c240-38 480 22 720 16s480-58 720-28v36z"
+            d="M0 72V46c240-38 480 22 720 16s480-58 720-28v38z"
             className="fill-primary-dark"
           />
         </svg>

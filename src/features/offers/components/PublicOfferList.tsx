@@ -303,7 +303,7 @@ export function PublicOfferList() {
               {offers.map((offer) => (
                 <li
                   key={offer.id}
-                  className="relative flex flex-wrap items-start gap-4 rounded-xl bg-canvas p-4 transition-shadow hover:shadow-[0_2px_6px_rgba(0,0,0,0.06),0_14px_30px_-16px_rgba(0,0,0,0.2)] sm:p-5"
+                  className="relative flex flex-col gap-3 rounded-xl bg-canvas p-4 transition-shadow sm:flex-row sm:items-start sm:gap-4 hover:shadow-[0_2px_6px_rgba(0,0,0,0.06),0_14px_30px_-16px_rgba(0,0,0,0.2)] sm:p-5"
                 >
                   {isNew(offer.date_publication) ? (
                     <span className="absolute -top-2 left-4 rounded-md bg-status-success px-2 py-0.5 text-xs font-bold text-primary-foreground">
@@ -311,11 +311,12 @@ export function PublicOfferList() {
                     </span>
                   ) : null}
 
+                  <div className="flex min-w-0 flex-1 gap-3 sm:gap-4">
                   <span
-                    className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-status-success-subtle text-status-success"
+                    className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-status-success-subtle text-status-success sm:size-14"
                     aria-hidden="true"
                   >
-                    <Briefcase className="size-7" strokeWidth={1.6} />
+                    <Briefcase className="size-6 sm:size-7" strokeWidth={1.6} />
                   </span>
 
                   <div className="min-w-0 flex-1">
@@ -344,8 +345,9 @@ export function PublicOfferList() {
                       </p>
                     ) : null}
                   </div>
+                  </div>
 
-                  <div className="flex shrink-0 flex-col items-end gap-2">
+                  <div className="flex shrink-0 flex-row-reverse items-center justify-between gap-2 sm:flex-col sm:items-end">
                     {offer.date_publication ? (
                       <span className="rounded-md bg-status-success-subtle px-2.5 py-1 text-xs font-semibold text-primary">
                         {t("offers.publishedOn", {

@@ -78,7 +78,7 @@ export default async function VisasTravailPage() {
     <>
       {/* Hero, as the other public pages carry. */}
       <section className="relative isolate overflow-hidden bg-primary-dark">
-        <div className="relative hidden aspect-[3/1] w-full md:block" aria-hidden="true">
+        <div className="relative aspect-[3/1] w-full" aria-hidden="true">
           <Image
             src="/anpe-visa-hero-2.webp"
             alt=""
