@@ -111,7 +111,8 @@
     },
     "sidebarLabel": "Navigation principale",
     "breadcrumbLabel": "Fil d'Ariane",
-    "logout": "Déconnexion"
+    "logout": "Déconnexion",
+    "backToPublicSite": "Retour au site public"
   },
   "roles": {
     "administrateur": "Administrateur",

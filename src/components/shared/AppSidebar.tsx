@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-import { LogOut } from "lucide-react";
+import { ExternalLink, Globe, LogOut } from "lucide-react";
 
 import { useLogout } from "@/features/auth/hooks";
 import { useSession } from "@/features/auth/session-provider";
@@ -41,6 +41,9 @@ export function AppSidebar({
   const pathname = usePathname();
   const { session } = useSession();
   const logout = useLogout();
+
+  const initials =
+    `${session.prenom.charAt(0)}${session.nom.charAt(0)}`.toUpperCase();
 
   const allowed = visibleNav(NAV_SETS[navKey](), session.role);
   const activeHref = activeNavHref(allowed, pathname);
@@ -106,39 +109,45 @@ export function AppSidebar({
         </ul>
       </nav>
 
-      {/* Signing out was reachable from no screen at all. It sits above
-          the monument so it is the last thing in the list, not lost among
-          the sections. */}
-      <div className="border-t border-sidebar-foreground/10 px-3 py-3">
-        <button
-          type="button"
-          onClick={() => logout.mutate()}
-          disabled={logout.isPending}
-          className="flex h-11 w-full items-center gap-3 rounded-lg px-3 text-sm text-sidebar-foreground/90 transition-colors hover:bg-sidebar-foreground/10 focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none disabled:opacity-60"
+      {/* The foot of the sidebar: a way back to the public site, then who
+          is signed in with sign-out beside them. The monument sat here and
+          took a third of the column for decoration alone. */}
+      <div className="mt-auto shrink-0">
+        <Link
+          href="/"
+          className="flex h-11 items-center gap-3 border-t border-sidebar-foreground/10 px-4 text-sm text-sidebar-foreground/90 transition-colors hover:bg-sidebar-foreground/10 focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none"
         >
-          <LogOut className="size-5 shrink-0" aria-hidden="true" />
-          <span className="truncate">{t("nav.logout")}</span>
-        </button>
+          <Globe className="size-5 shrink-0" aria-hidden="true" />
+          <span className="min-w-0 flex-1 truncate">
+            {t("nav.backToPublicSite")}
+          </span>
+          <ExternalLink className="size-4 shrink-0 opacity-60" aria-hidden="true" />
+        </Link>
+
+        <div className="flex items-center gap-3 border-t border-sidebar-foreground/10 px-4 py-3">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sidebar-foreground/15 text-xs font-bold">
+            {initials}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-bold">
+              {session.prenom} {session.nom}
+            </span>
+            <span className="block truncate text-xs text-sidebar-foreground/70">
+              {t(`roles.${session.role}`)}
+            </span>
+          </span>
+          <button
+            type="button"
+            onClick={() => logout.mutate()}
+            disabled={logout.isPending}
+            aria-label={t("nav.logout")}
+            title={t("nav.logout")}
+            className="flex size-9 shrink-0 items-center justify-center rounded-lg text-sidebar-foreground/80 transition-colors hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none disabled:opacity-60"
+          >
+            <LogOut className="size-5" aria-hidden="true" />
+          </button>
+        </div>
       </div>
-
-      <Monument />
     </div>
-  );
-}
-
-/** Decorative monument illustration anchored at the foot of the sidebar. */
-function Monument() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="h-28 w-full shrink-0 text-sidebar-foreground/10"
-      viewBox="0 0 160 112"
-      preserveAspectRatio="xMidYMax meet"
-      fill="currentColor"
-    >
-      <path d="M80 8l6 26 10 10-10 6 8 30-14 8-14-8 8-30-10-6 10-10z" />
-      <path d="M66 88h28l6 24H60z" />
-      <rect x="40" y="104" width="80" height="8" rx="2" />
-    </svg>
   );
 }
