@@ -1,4 +1,4 @@
-import { apiGet, apiPatch } from "@/lib/api/client";
+import { apiGet, apiPatch, apiPost } from "@/lib/api/client";
 import type { ListParams, Paginated, Resource } from "@/lib/api/types";
 import type { ApplicationStatus } from "@/config/statuses";
 import type { Application } from "@/types/applications";
@@ -9,6 +9,10 @@ export const applicationsService = {
     apiGet<Paginated<Application>>("/applications", params),
 
   get: (id: string) => apiGet<Resource<Application>>(`/applications/${id}`),
+
+  /** A job seeker applies to a published offer. */
+  apply: (offerId: string) =>
+    apiPost<Resource<Application>>("/applications", { offre_id: offerId }),
 
   /**
    * Status transitions. A refusal carries its reason, and a shortlisting

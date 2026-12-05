@@ -58,3 +58,19 @@ export function useChangeApplicationStatus() {
     },
   });
 }
+
+/** Apply to an offer. */
+export function useApplyToOffer() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (offerId: string) => applicationsService.apply(offerId),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["applications"] });
+      // The offer's candidate count follows from its applications, and the
+      // seeker's dashboard counts them too.
+      void queryClient.invalidateQueries({ queryKey: ["offers"] });
+      void queryClient.invalidateQueries({ queryKey: ["jobSeekers"] });
+    },
+  });
+}

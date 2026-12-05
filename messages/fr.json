@@ -305,7 +305,9 @@
     "filterAllTypes": "Tous les types",
     "showMore": "Voir plus",
     "showLess": "Voir moins",
-    "isNew": "Nouveau"
+    "isNew": "Nouveau",
+    "applyAction": "Postuler",
+    "applyDone": "Candidature envoyée"
   },
   "footer": {
     "about": "À propos",

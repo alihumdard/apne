@@ -47,7 +47,7 @@ export function PublishOfferForm() {
   const t = useTranslations();
   const publish = useCreateOffer();
 
-  const { register, control, handleSubmit, setError } = useForm<OfferDraft>({
+  const { register, control, handleSubmit, setError, reset } = useForm<OfferDraft>({
     defaultValues: {
       intitule: "",
       secteur: "numerique",
@@ -101,6 +101,10 @@ export function PublishOfferForm() {
           salaire_min: values.salaire_min ? Number(values.salaire_min) : null,
           salaire_max: values.salaire_max ? Number(values.salaire_max) : null,
           date_limite: values.date_limite || null,
+        }, {
+          // Clear the form on success, so the next offer starts empty
+          // rather than carrying the one just submitted.
+          onSuccess: () => reset(),
         });
       })}
       className="grid gap-5 lg:grid-cols-[1fr_380px]"

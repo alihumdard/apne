@@ -15,10 +15,13 @@ import type { JobOffer } from "@/types/offers";
 export function OfferCard({
   offer,
   badge,
+  action,
   className,
 }: {
   offer: JobOffer;
   badge?: React.ReactNode;
+  /** Rendered at the foot of the card, where a seeker can apply. */
+  action?: React.ReactNode;
   className?: string;
 }) {
   const t = useTranslations();
@@ -83,10 +86,16 @@ export function OfferCard({
               t("offers.negotiable"),
             )}
           </Badge>
-          <span className="flex items-center gap-1 text-xs font-bold text-primary transition-colors group-hover:text-primary-dark">
-            {t("offers.viewOffer")}
-            <ArrowRight className="size-3.5" aria-hidden="true" />
-          </span>
+          {action ? (
+            // Above the stretched link, so the action is clickable rather
+            // than swallowed by the card-wide anchor behind it.
+            <span className="relative z-10">{action}</span>
+          ) : (
+            <span className="flex items-center gap-1 text-xs font-bold text-primary transition-colors group-hover:text-primary-dark">
+              {t("offers.viewOffer")}
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </span>
+          )}
         </div>
       </div>
     </article>

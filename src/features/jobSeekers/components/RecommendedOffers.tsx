@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { ScoreBadge } from "@/components/shared/ScoreBadge";
 import { Button } from "@/components/ui/button";
+import { useApplyToOffer } from "@/features/applications/hooks";
 import { Skeleton } from "@/components/ui/skeleton";
 import { OfferCard } from "@/features/offers/components/OfferCard";
 import {
@@ -59,6 +60,7 @@ export function RecommendedOffers() {
             key={offer.id}
             offer={offer}
             badge={<ScoreBadge score={offer.score} />}
+            action={<ApplyButton offerId={offer.id} />}
           />
         ))}
       </div>
@@ -87,5 +89,35 @@ export function RecommendedOffers() {
         </nav>
       ) : null}
     </div>
+  );
+}
+
+/**
+ * Applying from the recommendation list.
+ *
+ * There was no way to apply from any screen: the act the whole platform
+ * turns on had neither a button nor an endpoint behind it.
+ */
+function ApplyButton({ offerId }: { offerId: string }) {
+  const t = useTranslations();
+  const apply = useApplyToOffer();
+
+  if (apply.isSuccess) {
+    return (
+      <span className="text-xs font-bold text-status-success">
+        {t("offers.applyDone")}
+      </span>
+    );
+  }
+
+  return (
+    <Button
+      size="sm"
+      variant="accent"
+      disabled={apply.isPending}
+      onClick={() => apply.mutate(offerId)}
+    >
+      {t("offers.applyAction")}
+    </Button>
   );
 }
