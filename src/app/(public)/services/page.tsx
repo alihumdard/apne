@@ -109,10 +109,7 @@ export default async function ServicesPage() {
           curve, so the lead reads white over it; the fade keeps every line
           on the dark side, since that boundary is a diagonal. */}
       <section className="relative isolate overflow-hidden bg-primary-dark">
-        <div
-          className="relative aspect-[3/1] sm:max-h-[calc(100svh-7.5rem)]"
-          aria-hidden="true"
-        >
+        <div className="absolute inset-0" aria-hidden="true">
           <Image
             src="/anpe-services-hero-3.webp"
             alt=""
@@ -122,12 +119,12 @@ export default async function ServicesPage() {
             className="object-cover object-top"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/80 via-30% to-transparent to-55%"
+            className="absolute inset-0 bg-primary-dark/55 sm:bg-gradient-to-r sm:from-primary-dark sm:via-primary-dark/80 sm:via-30% sm:to-transparent sm:to-55%"
             aria-hidden="true"
           />
         </div>
 
-        <Container className="relative py-8 sm:py-10 md:absolute md:inset-0 md:flex md:flex-col md:justify-center md:py-0">
+        <Container className="relative flex min-h-[18rem] flex-col justify-center py-10 sm:min-h-[20rem] sm:py-12 lg:min-h-[22rem]">
           <nav aria-label={t("title")} className="text-xs text-primary-foreground/70">
             <Link href="/" className="hover:text-primary-foreground">
               {tn("public.home")}
@@ -275,7 +272,7 @@ export default async function ServicesPage() {
       </section>
 
       {/* Help. */}
-      <section className="pb-10 sm:pb-12 lg:pb-14">
+      <section className="pb-16 sm:pb-20 lg:pb-24">
         <Container>
           <div className="flex flex-col gap-5 rounded-2xl bg-primary-dark px-5 py-6 sm:flex-row sm:flex-wrap sm:items-center sm:px-8 sm:py-7">
             <Headphones

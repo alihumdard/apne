@@ -68,10 +68,7 @@ export default async function AboutPage() {
       {/* Hero. The artwork's left half is dark green, so the text reads
           white over it and needs no scrim of its own. */}
       <section className="relative isolate overflow-hidden bg-primary-dark">
-        <div
-          className="relative aspect-[3.3/1] sm:max-h-[calc(100svh-7.5rem)]"
-          aria-hidden="true"
-        >
+        <div className="absolute inset-0" aria-hidden="true">
           <Image
             src="/anpe-about-hero.webp"
             alt=""
@@ -86,12 +83,12 @@ export default async function AboutPage() {
               the bottom. This fades the left side dark instead, which holds
               at every width. */}
           <div
-            className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/80 via-30% to-transparent to-55%"
+            className="absolute inset-0 bg-primary-dark/55 sm:bg-gradient-to-r sm:from-primary-dark sm:via-primary-dark/80 sm:via-30% sm:to-transparent sm:to-55%"
             aria-hidden="true"
           />
         </div>
 
-        <Container className="relative py-8 sm:py-10 md:absolute md:inset-0 md:flex md:flex-col md:justify-center md:py-0">
+        <Container className="relative flex min-h-[18rem] flex-col justify-center py-10 sm:min-h-[20rem] sm:py-12 lg:min-h-[22rem]">
           <nav aria-label={t("aboutTitle")} className="text-xs text-primary-foreground/70">
             <Link href="/" className="hover:text-primary-foreground">
               {tn("public.home")}
@@ -253,7 +250,7 @@ export default async function AboutPage() {
       </section>
 
       {/* History. */}
-      <section className="py-6 pb-12 sm:py-8 sm:pb-14">
+      <section className="pt-6 pb-16 sm:pt-8 sm:pb-20">
         <Container>
           <h2 className="text-xl font-extrabold text-primary sm:text-2xl">
             {t("aboutHistoryTitle")}

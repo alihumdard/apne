@@ -41,7 +41,7 @@ export async function HomeContact() {
   ];
 
   return (
-    <section id="contact" className="scroll-mt-28 bg-canvas py-10 sm:py-12 lg:py-14">
+    <section id="contact" className="scroll-mt-28 bg-canvas pt-10 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24">
       <Container>
         <div className="flex items-center justify-center gap-3 sm:gap-4">
           <span className="h-px w-8 bg-border sm:w-16" aria-hidden="true" />

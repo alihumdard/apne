@@ -43,10 +43,7 @@ export default async function CarteAnpePage() {
       {/* Hero. The panel below overlaps it, so the artwork is taller than
           the other pages' and the lead sits in its upper half. */}
       <section className="relative isolate overflow-hidden bg-primary-dark">
-        <div
-          className="relative aspect-[2.6/1] w-full"
-          aria-hidden="true"
-        >
+        <div className="absolute inset-0" aria-hidden="true">
           <Image
             src="/anpe-card-hero.webp"
             alt=""
@@ -56,7 +53,7 @@ export default async function CarteAnpePage() {
             className="object-cover object-top"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/85 via-22% to-transparent to-45%"
+            className="absolute inset-0 bg-primary-dark/55 sm:bg-gradient-to-r sm:from-primary-dark sm:via-primary-dark/80 sm:via-30% sm:to-transparent sm:to-55%"
             aria-hidden="true"
           />
         </div>
@@ -107,7 +104,7 @@ export default async function CarteAnpePage() {
 
       {/* What the card is — kept from the earlier page, which the new
           design drops but which is the only place this is explained. */}
-      <section className="pb-10 sm:pb-12 lg:pb-14">
+      <section className="pb-16 sm:pb-20 lg:pb-24">
         <Container>
           <div className="rounded-2xl bg-canvas p-5 sm:p-6">
             <h2 className="flex items-center gap-2.5 text-xl font-extrabold text-primary sm:text-2xl">
