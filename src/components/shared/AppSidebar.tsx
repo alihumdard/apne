@@ -5,6 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import { LogOut } from "lucide-react";
+
+import { useLogout } from "@/features/auth/hooks";
 import { useSession } from "@/features/auth/session-provider";
 import {
   activeNavHref,
@@ -37,6 +40,7 @@ export function AppSidebar({
   const t = useTranslations();
   const pathname = usePathname();
   const { session } = useSession();
+  const logout = useLogout();
 
   const allowed = visibleNav(NAV_SETS[navKey](), session.role);
   const activeHref = activeNavHref(allowed, pathname);
@@ -52,13 +56,13 @@ export function AppSidebar({
         href="/"
         className="flex items-center gap-3 border-b border-sidebar-foreground/10 px-4 py-4 focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none"
       >
-        <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface">
+        <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface p-1">
           <Image
             src={siteSettings.logo.src}
             alt=""
-            width={44}
-            height={44}
-            className="size-11 object-contain"
+            width={48}
+            height={48}
+            className="size-full object-contain"
           />
         </span>
         <span className="min-w-0">
@@ -73,7 +77,7 @@ export function AppSidebar({
 
       <nav
         aria-label={t("nav.sidebarLabel")}
-        className="flex-1 overflow-y-auto px-3 py-4"
+        className="flex-1 overflow-y-auto px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <ul className="space-y-1">
           {allowed.map((item) => {
@@ -101,6 +105,21 @@ export function AppSidebar({
           })}
         </ul>
       </nav>
+
+      {/* Signing out was reachable from no screen at all. It sits above
+          the monument so it is the last thing in the list, not lost among
+          the sections. */}
+      <div className="border-t border-sidebar-foreground/10 px-3 py-3">
+        <button
+          type="button"
+          onClick={() => logout.mutate()}
+          disabled={logout.isPending}
+          className="flex h-11 w-full items-center gap-3 rounded-lg px-3 text-sm text-sidebar-foreground/90 transition-colors hover:bg-sidebar-foreground/10 focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none disabled:opacity-60"
+        >
+          <LogOut className="size-5 shrink-0" aria-hidden="true" />
+          <span className="truncate">{t("nav.logout")}</span>
+        </button>
+      </div>
 
       <Monument />
     </div>
