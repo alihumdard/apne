@@ -472,7 +472,7 @@
     "activationSuccess": "Votre compte a été activé avec succès.",
     "activationSuccessHint": "Vous pouvez maintenant vous connecter à votre espace ANPE.",
     "verifyCode": "Vérifier le code",
-    "demoNotice": "Prototype : aucune donnée n'est envoyée et aucun compte n'est créé.",
+    "demoNotice": "Environnement de test : les comptes créés ici sont réels et validés par un conseiller ANPE.",
     "activationCodeValidity": "Code à usage unique, valable {days} jours.",
     "rccmPlaceholder": "NI-NIA-2026-B-1234"
   },
