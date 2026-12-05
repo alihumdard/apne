@@ -307,7 +307,8 @@
     "showLess": "Voir moins",
     "isNew": "Nouveau",
     "applyAction": "Postuler",
-    "applyDone": "Candidature envoyée"
+    "applyDone": "Candidature envoyée",
+    "applyAlready": "Déjà postulé"
   },
   "footer": {
     "about": "À propos",

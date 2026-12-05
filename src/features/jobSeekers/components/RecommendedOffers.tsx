@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/shared/EmptyState";
 import { ScoreBadge } from "@/components/shared/ScoreBadge";
 import { Button } from "@/components/ui/button";
 import { useApplyToOffer } from "@/features/applications/hooks";
+import { formErrors } from "@/features/auth/hooks";
 import { Skeleton } from "@/components/ui/skeleton";
 import { OfferCard } from "@/features/offers/components/OfferCard";
 import {
@@ -106,6 +107,21 @@ function ApplyButton({ offerId }: { offerId: string }) {
     return (
       <span className="text-xs font-bold text-status-success">
         {t("offers.applyDone")}
+      </span>
+    );
+  }
+
+  // The API refuses a second application to the same offer. Without this
+  // the button simply did nothing and said nothing, which reads as a
+  // broken button rather than as an answer.
+  if (apply.isError) {
+    return (
+      <span
+        role="status"
+        className="text-xs font-bold text-muted-foreground"
+        title={formErrors(apply.error).message ?? undefined}
+      >
+        {t("offers.applyAlready")}
       </span>
     );
   }
