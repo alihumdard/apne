@@ -822,7 +822,8 @@
     "settingsNotifyCard": "État de ma carte ANPE",
     "settingsNotifyNewsletter": "Lettre d'information de l'ANPE",
     "settingsVisibility": "Visibilité de mon profil",
-    "settingsVisibilityHint": "Autoriser les employeurs validés à consulter mon profil."
+    "settingsVisibilityHint": "Autoriser les employeurs validés à consulter mon profil.",
+    "dashboardTitle": "Tableau de bord"
   },
   "employer": {
     "dashboardTitle": "Tableau de bord",
