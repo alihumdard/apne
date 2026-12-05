@@ -823,7 +823,11 @@
     "settingsNotifyNewsletter": "Lettre d'information de l'ANPE",
     "settingsVisibility": "Visibilité de mon profil",
     "settingsVisibilityHint": "Autoriser les employeurs validés à consulter mon profil.",
-    "dashboardTitle": "Tableau de bord"
+    "dashboardTitle": "Tableau de bord",
+    "cardNoneTitle": "Aucune carte pour le moment",
+    "cardNoneText": "Votre compte est validé : vous pouvez demander votre carte ANPE.",
+    "cardRequest": "Demander ma carte",
+    "cardPendingAccount": "Votre carte sera disponible une fois votre compte validé par un conseiller ANPE."
   },
   "employer": {
     "dashboardTitle": "Tableau de bord",

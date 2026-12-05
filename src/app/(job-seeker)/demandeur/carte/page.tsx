@@ -2,13 +2,11 @@ import { IdCard } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { PageHeader } from "@/components/shared/PageHeader";
-import { AnpeCardView } from "@/features/cards/components/AnpeCardView";
-import { cardFixtures } from "@/mocks/fixtures/cards";
+import { MyAnpeCard } from "@/features/cards/components/MyAnpeCard";
 
 /** S11 — my ANPE card. */
 export default async function SeekerCardPage() {
   const t = await getTranslations("seeker");
-  const card = cardFixtures[0];
 
   return (
     <section className="space-y-5">
@@ -18,7 +16,7 @@ export default async function SeekerCardPage() {
         icon={IdCard}
         breadcrumb={[{ label: t("cardTitle") }]}
       />
-      <AnpeCardView card={card} />
+      <MyAnpeCard />
     </section>
   );
 }
