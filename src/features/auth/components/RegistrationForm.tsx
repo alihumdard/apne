@@ -1,11 +1,16 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Building2, Info, UserPlus } from "lucide-react";
+import { Building2, Check, Info, UserPlus, X } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import {
+  useForm,
+  useWatch,
+  type Control,
+  type Path,
+} from "react-hook-form";
 
 import { CheckboxField } from "@/components/shared/CheckboxField";
 import { FormField } from "@/components/shared/FormField";
@@ -15,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { REGIONS } from "@/config/roles";
 import {
+  checkPasswordRules,
   employerRegistrationSchema,
   jobSeekerRegistrationSchema,
   type EmployerRegistrationValues,
@@ -262,11 +268,14 @@ function JobSeekerFields() {
           required
         >
           {(field) => (
-            <PasswordInput
-              {...field}
-              {...register("password")}
-              autoComplete="new-password"
-            />
+            <>
+              <PasswordInput
+                {...field}
+                {...register("password")}
+                autoComplete="new-password"
+              />
+              <PasswordRules control={control} />
+            </>
           )}
         </FormField>
         <FormField
@@ -456,11 +465,14 @@ function EmployerFields() {
           required
         >
           {(field) => (
-            <PasswordInput
-              {...field}
-              {...register("password")}
-              autoComplete="new-password"
-            />
+            <>
+              <PasswordInput
+                {...field}
+                {...register("password")}
+                autoComplete="new-password"
+              />
+              <PasswordRules control={control} />
+            </>
           )}
         </FormField>
         <FormField
@@ -502,5 +514,54 @@ function EmployerFields() {
 
       <ValidationNotice />
     </form>
+  );
+}
+
+/**
+ * The password rules, ticking as they are met.
+ *
+ * They were enforced and never shown, so the only way to learn them was
+ * to submit and read "le mot de passe ne respecte pas les règles", which
+ * does not say which rule was broken.
+ */
+function PasswordRules<T extends { password: string }>({
+  control,
+}: {
+  control: Control<T>;
+}) {
+  const t = useTranslations("auth");
+  const value = useWatch({
+    control,
+    // Both forms name the field the same; the generic keeps each one's
+    // own values typed rather than widening either to any.
+    name: "password" as Path<T>,
+  }) as string | undefined;
+  const met = checkPasswordRules(value ?? "");
+
+  const rules = [
+    { ok: met.length, label: t("ruleLength") },
+    { ok: met.upper, label: t("ruleUpper") },
+    { ok: met.lower, label: t("ruleLower") },
+    { ok: met.digit, label: t("ruleDigit") },
+  ];
+
+  return (
+    <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+      {rules.map((rule) => (
+        <li
+          key={rule.label}
+          className={`flex items-center gap-1.5 text-xs ${
+            rule.ok ? "text-status-success" : "text-muted-foreground"
+          }`}
+        >
+          {rule.ok ? (
+            <Check className="size-3.5 shrink-0" strokeWidth={2.6} aria-hidden="true" />
+          ) : (
+            <X className="size-3.5 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+          )}
+          {rule.label}
+        </li>
+      ))}
+    </ul>
   );
 }
