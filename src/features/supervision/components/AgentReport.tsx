@@ -132,7 +132,7 @@ export function AgentReport({ agentId }: { agentId: string }) {
         />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
         <Card>
           <CardHeader>
             <CardTitle>{t("supervision.chronological")}</CardTitle>

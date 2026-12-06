@@ -34,7 +34,7 @@ export function PermissionMatrix() {
   const { roles, features } = data.data;
 
   return (
-    <div className="grid gap-5 xl:grid-cols-[280px_1fr]">
+    <div className="grid gap-5 xl:grid-cols-[280px_minmax(0,1fr)]">
       <Card className="h-fit">
         <CardHeader>
           <CardTitle>{t("admin.rolesCount", { count: roles.length })}</CardTitle>
@@ -56,7 +56,7 @@ export function PermissionMatrix() {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className="min-w-0">
         <CardHeader>
           <CardTitle>{t("admin.permissionMatrix")}</CardTitle>
           <div className="flex items-center gap-3 text-xs">

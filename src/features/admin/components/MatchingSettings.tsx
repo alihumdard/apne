@@ -80,7 +80,7 @@ export function MatchingSettings() {
   const tone = scoreTone(score);
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
       <Card>
         <CardHeader>
           <CardTitle>{t("admin.weighting")}</CardTitle>

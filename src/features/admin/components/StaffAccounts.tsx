@@ -139,7 +139,7 @@ export function StaffAccounts() {
         />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[1fr_320px]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-4">
           <FilterBar
             params={params}

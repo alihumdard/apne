@@ -128,7 +128,7 @@ export function AuditLog() {
         />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[1fr_340px]">
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-4">
           <FilterBar
             params={params}

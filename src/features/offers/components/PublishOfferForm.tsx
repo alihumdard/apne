@@ -107,7 +107,7 @@ export function PublishOfferForm() {
           onSuccess: () => reset(),
         });
       })}
-      className="grid gap-5 lg:grid-cols-[1fr_380px]"
+      className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]"
       noValidate
     >
       <div className="space-y-5">
