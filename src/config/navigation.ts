@@ -191,7 +191,7 @@ export const staffNav: readonly NavItem[] = [
     href: "/espace/validation",
     labelKey: "nav.staff.validation",
     icon: ClipboardCheck,
-    roles: ["administrateur", "conseiller"],
+    roles: ["administrateur", "directeur", "conseiller"],
   },
   {
     href: "/espace/supervision",
@@ -203,7 +203,9 @@ export const staffNav: readonly NavItem[] = [
     href: "/espace/statistiques",
     labelKey: "nav.staff.statistics",
     icon: Sparkles,
-    roles: ["administrateur", "directeur", "conseiller"],
+    // The visa agent holds `voir_statistiques` in the permission matrix,
+    // so the entry was hidden from a role the server grants it to.
+    roles: ["administrateur", "directeur", "conseiller", "agent_visas"],
   },
   {
     href: "/espace/administration/utilisateurs",
