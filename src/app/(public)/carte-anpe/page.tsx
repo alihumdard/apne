@@ -50,10 +50,10 @@ export default async function CarteAnpePage() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-top"
+            className="object-cover object-[88%_top] sm:object-top"
           />
           <div
-            className="absolute inset-0 bg-primary-dark/45 sm:bg-gradient-to-r sm:from-primary-dark sm:via-primary-dark/80 sm:via-30% sm:to-transparent sm:to-55%"
+            className="absolute inset-0 bg-primary-dark/50 sm:bg-gradient-to-r sm:from-primary-dark sm:via-primary-dark/80 sm:via-30% sm:to-transparent sm:to-55%"
             aria-hidden="true"
           />
         </div>
