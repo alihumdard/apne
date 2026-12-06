@@ -839,7 +839,12 @@
     "cardNoneTitle": "Aucune carte pour le moment",
     "cardNoneText": "Votre compte est validé : vous pouvez demander votre carte ANPE.",
     "cardRequest": "Demander ma carte",
-    "cardPendingAccount": "Votre carte sera disponible une fois votre compte validé par un conseiller ANPE."
+    "cardPendingAccount": "Votre carte sera disponible une fois votre compte validé par un conseiller ANPE.",
+    "issuedTitle": "Documents délivrés par l'ANPE",
+    "issuedSubtitle": "Téléchargez les documents officiels émis par l'agence.",
+    "issuedNone": "Aucun document émis pour le moment.",
+    "issuedReference": "Référence",
+    "issuedDownload": "Télécharger"
   },
   "employer": {
     "dashboardTitle": "Tableau de bord",

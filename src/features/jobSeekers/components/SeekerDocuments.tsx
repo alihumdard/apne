@@ -16,6 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { IssuedDocuments } from "@/features/documents/components/IssuedDocuments";
 import { useCurrentJobSeeker } from "@/features/jobSeekers/hooks";
 import { formatDate } from "@/lib/format";
 import { REQUIRED_DOCUMENTS } from "@/types/jobSeekers";
@@ -110,6 +111,8 @@ export function SeekerDocuments() {
             </Table>
           </CardContent>
         </Card>
+
+        <IssuedDocuments />
       </div>
 
       <Card className="h-fit">
