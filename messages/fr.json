@@ -991,7 +991,8 @@
     "kpiSeekersValidated": "Demandeurs validés",
     "kpiOffersPublished": "Offres publiées",
     "kpiOffersPending": "Offres en attente",
-    "kpiApplications": "Candidatures reçues"
+    "kpiApplications": "Candidatures reçues",
+    "statsForbidden": "Votre profil ne donne pas accès aux statistiques de la plateforme."
   },
   "supervision": {
     "title": "Supervision des agents",

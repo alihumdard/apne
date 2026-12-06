@@ -10,11 +10,14 @@ import {
   Handshake,
   IdCard,
   Plus,
+  ShieldAlert,
   Sparkles,
   Users,
 } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+
+import { EmptyState } from "@/components/shared/EmptyState";
 import {
   Bar,
   BarChart,
@@ -68,7 +71,7 @@ const CHART_COLORS = [
 export function StaffDashboard() {
   const t = useTranslations();
   const { params, setParams } = useListParams();
-  const { data, isPending } = useDashboardStats(params);
+  const { data, isPending, isError } = useDashboardStats(params);
 
   const stats = data?.data;
   const region = params.filter?.region_code as string | undefined;
@@ -129,6 +132,15 @@ export function StaffDashboard() {
     { href: "/espace/supervision", icon: Gauge, label: t("staff.actionSupervision") },
     { href: "/espace/statistiques", icon: Sparkles, label: t("staff.actionStatistics") },
   ];
+
+  if (isError) {
+    return (
+      <EmptyState
+        icon={ShieldAlert}
+        title={t("staff.statsForbidden")}
+      />
+    );
+  }
 
   return (
     <div className="space-y-5">
