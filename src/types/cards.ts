@@ -28,6 +28,7 @@ export type AnpeCard = {
 export type CardVerification =
   | {
       found: true;
+      kind?: "card";
       numero: string;
       /** First name plus the initial of the surname, e.g. "Amina I." */
       titulaire: string;
@@ -35,5 +36,14 @@ export type CardVerification =
       date_expiration: string;
       region: string;
       motif: string | null;
+    }
+  // The other three templates verify as documents: what the paper is,
+  // never who it concerns.
+  | {
+      found: true;
+      kind: "document";
+      type: string;
+      reference: string;
+      date: string;
     }
   | { found: false; numero: string };

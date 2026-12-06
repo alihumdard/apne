@@ -184,6 +184,28 @@ function VerificationResult({ result }: { result: CardVerification }) {
     );
   }
 
+  // A document, not a card: the response carries what the paper is, and
+  // no card status to key the presentation on.
+  if (result.kind === "document") {
+    const label = t.has(`docType_${result.type}`)
+      ? t(`docType_${result.type}`)
+      : result.type;
+
+    return (
+      <ResultPanel
+        tone="success"
+        icon={CheckCircle2}
+        title={t("documentTitle")}
+        text={t("documentText")}
+        rows={[
+          { label: t("documentType"), value: label },
+          { label: t("documentReference"), value: result.reference },
+          { label: t("documentDate"), value: formatDate(result.date) },
+        ]}
+      />
+    );
+  }
+
   const presentation = {
     active: {
       tone: "success" as const,

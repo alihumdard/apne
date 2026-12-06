@@ -682,7 +682,16 @@
     "reason": "Motif",
     "enteredNumber": "Numéro saisi",
     "privacyNotice": "Pour protéger les données personnelles, seules les informations nécessaires à la vérification sont affichées.",
-    "tryExample": "Essayer avec un exemple"
+    "tryExample": "Essayer avec un exemple",
+    "documentTitle": "Document authentique",
+    "documentText": "Ce document a bien été émis par l'ANPE.",
+    "documentType": "Type de document",
+    "documentReference": "Référence",
+    "documentDate": "Date d'émission",
+    "docType_accuse_reception": "Accusé de réception",
+    "docType_autorisation_visa": "Autorisation de travail",
+    "docType_notification_rejet": "Notification de rejet",
+    "docType_carte_anpe": "Carte de demandeur d'emploi"
   },
   "upload": {
     "dropHere": "Déposez vos fichiers ici",
