@@ -844,7 +844,8 @@
     "issuedSubtitle": "Téléchargez les documents officiels émis par l'agence.",
     "issuedNone": "Aucun document émis pour le moment.",
     "issuedReference": "Référence",
-    "issuedDownload": "Télécharger"
+    "issuedDownload": "Télécharger",
+    "cardError": "Impossible d'afficher votre carte pour le moment."
   },
   "employer": {
     "dashboardTitle": "Tableau de bord",

@@ -30,7 +30,9 @@ export function MyAnpeCard() {
   }
 
   if (isError) {
-    return <EmptyState tone="danger" icon={IdCard} title={t("cardTitle")} />;
+    return (
+      <EmptyState tone="danger" icon={IdCard} title={t("cardError")} />
+    );
   }
 
   if (!card) {

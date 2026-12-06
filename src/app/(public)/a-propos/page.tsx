@@ -68,14 +68,14 @@ export default async function AboutPage() {
       {/* Hero. The artwork's left half is dark green, so the text reads
           white over it and needs no scrim of its own. */}
       <section className="relative isolate overflow-hidden bg-primary-dark">
-        <div className="relative aspect-[3/1] sm:absolute sm:inset-0 sm:aspect-auto" aria-hidden="true">
+        <div className="absolute inset-0" aria-hidden="true">
           <Image
             src="/anpe-about-hero.webp"
             alt=""
             fill
             priority
             sizes="100vw"
-            className="object-cover object-top"
+            className="object-contain object-right-top sm:object-cover sm:object-top"
           />
 
           {/* The artwork's green/white edge is a diagonal curve, so a text
@@ -83,12 +83,12 @@ export default async function AboutPage() {
               the bottom. This fades the left side dark instead, which holds
               at every width. */}
           <div
-            className="absolute inset-0 sm:bg-gradient-to-r sm:from-primary-dark sm:via-primary-dark/80 sm:via-30% sm:to-transparent sm:to-55%"
+            className="absolute inset-0 bg-gradient-to-t from-primary-dark from-45% via-primary-dark/70 via-60% to-transparent to-75% sm:bg-gradient-to-r sm:from-primary-dark sm:via-primary-dark/80 sm:via-30% sm:to-transparent sm:to-55%"
             aria-hidden="true"
           />
         </div>
 
-        <Container className="relative flex flex-col justify-center py-8 sm:min-h-[20rem] sm:py-12 lg:min-h-[22rem]">
+        <Container className="relative flex flex-col justify-end pt-36 pb-8 sm:min-h-[20rem] sm:justify-center sm:pt-12 sm:pb-12 lg:min-h-[22rem]">
           <nav aria-label={t("aboutTitle")} className="text-xs text-primary-foreground/70">
             <Link href="/" className="hover:text-primary-foreground">
               {tn("public.home")}
