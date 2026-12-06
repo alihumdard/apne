@@ -80,15 +80,15 @@ export default async function ContactPage() {
             fill
             priority
             sizes="100vw"
-            className="object-contain object-right-top sm:object-cover sm:object-top"
+            className="object-cover object-top"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-t from-primary-dark from-45% via-primary-dark/70 via-60% to-transparent to-75% sm:bg-gradient-to-r sm:from-primary-dark sm:via-primary-dark/80 sm:via-30% sm:to-transparent sm:to-55%"
+            className="absolute inset-0 bg-primary-dark/45 sm:bg-gradient-to-r sm:from-primary-dark sm:via-primary-dark/80 sm:via-30% sm:to-transparent sm:to-55%"
             aria-hidden="true"
           />
         </div>
 
-        <Container className="relative flex flex-col justify-end pt-36 pb-8 sm:min-h-[20rem] sm:justify-center sm:pt-12 sm:pb-12 lg:min-h-[22rem]">
+        <Container className="relative flex min-h-[15rem] flex-col justify-center py-10 sm:min-h-[20rem] sm:py-12 lg:min-h-[22rem]">
           <nav aria-label={t("contactTitle")} className="text-xs text-primary-foreground/70">
             <Link href="/" className="hover:text-primary-foreground">
               {tn("public.home")}
