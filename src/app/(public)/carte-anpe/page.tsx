@@ -43,7 +43,7 @@ export default async function CarteAnpePage() {
       {/* Hero. The panel below overlaps it, so the artwork is taller than
           the other pages' and the lead sits in its upper half. */}
       <section className="relative isolate overflow-hidden bg-primary-dark">
-        <div className="absolute inset-0" aria-hidden="true">
+        <div className="relative aspect-[3/1] sm:absolute sm:inset-0 sm:aspect-auto" aria-hidden="true">
           <Image
             src="/anpe-card-hero.webp"
             alt=""
@@ -53,7 +53,7 @@ export default async function CarteAnpePage() {
             className="object-cover object-top"
           />
           <div
-            className="absolute inset-0 bg-primary-dark/55 sm:bg-gradient-to-r sm:from-primary-dark sm:via-primary-dark/80 sm:via-30% sm:to-transparent sm:to-55%"
+            className="absolute inset-0 sm:bg-gradient-to-r sm:from-primary-dark sm:via-primary-dark/80 sm:via-30% sm:to-transparent sm:to-55%"
             aria-hidden="true"
           />
         </div>
