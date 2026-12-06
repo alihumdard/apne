@@ -99,6 +99,8 @@ export type MatchedOffer = JobOffer & {
     diplome: number;
     disponibilite: number;
   };
+  /** True when this seeker has already applied, so the list can say so. */
+  deja_postule?: boolean;
 };
 
 /** Facet counts shown beside each filter option on S01. */

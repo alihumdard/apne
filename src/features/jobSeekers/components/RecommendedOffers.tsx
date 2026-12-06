@@ -4,6 +4,8 @@ import { useTranslations } from "next-intl";
 
 import { EmptyState } from "@/components/shared/EmptyState";
 import { ScoreBadge } from "@/components/shared/ScoreBadge";
+import { Check } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { useApplyToOffer } from "@/features/applications/hooks";
 import { formErrors } from "@/features/auth/hooks";
@@ -61,7 +63,12 @@ export function RecommendedOffers() {
             key={offer.id}
             offer={offer}
             badge={<ScoreBadge score={offer.score} />}
-            action={<ApplyButton offerId={offer.id} />}
+            action={
+              <ApplyButton
+                offerId={offer.id}
+                alreadyApplied={offer.deja_postule ?? false}
+              />
+            }
           />
         ))}
       </div>
@@ -99,14 +106,23 @@ export function RecommendedOffers() {
  * There was no way to apply from any screen: the act the whole platform
  * turns on had neither a button nor an endpoint behind it.
  */
-function ApplyButton({ offerId }: { offerId: string }) {
+function ApplyButton({
+  offerId,
+  alreadyApplied,
+}: {
+  offerId: string;
+  alreadyApplied: boolean;
+}) {
   const t = useTranslations();
   const apply = useApplyToOffer();
 
-  if (apply.isSuccess) {
+  // Known on arrival, so the list says so before anything is pressed
+  // rather than only after the server refuses.
+  if (alreadyApplied || apply.isSuccess) {
     return (
-      <span className="text-xs font-bold text-status-success">
-        {t("offers.applyDone")}
+      <span className="inline-flex items-center gap-1.5 rounded-lg bg-status-success-subtle px-2.5 py-1.5 text-xs font-bold text-status-success">
+        <Check className="size-3.5 shrink-0" strokeWidth={2.6} aria-hidden="true" />
+        {apply.isSuccess ? t("offers.applyDone") : t("offers.applyAlready")}
       </span>
     );
   }
