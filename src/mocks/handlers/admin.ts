@@ -3,22 +3,15 @@ import type { ListParams, Paginated } from "@/lib/api/types";
 import { MATCHING_WEIGHTS, VISA_STEPS } from "@/config/workflows";
 import { agentFixtures } from "@/mocks/fixtures/supervision";
 import { matchesSearch, paginate } from "@/mocks/paginate";
+import {
+  PERMISSION_FEATURES,
+  type PermissionFeature,
+  type StaffAccount,
+} from "@/services/admin";
 import { createRng, daysAfter, int } from "@/mocks/seed";
 import { formatActivationCode } from "@/lib/ids";
 
 /** Administration screens S20–S23. */
-
-export type StaffAccount = {
-  id: string;
-  nom: string;
-  prenom: string;
-  role: Role;
-  region_code: string;
-  bureau: string;
-  email: string;
-  statut: "actif" | "en_attente_activation" | "desactive";
-  code_expire_le: string | null;
-};
 
 const rng = createRng(40_2026);
 
@@ -98,19 +91,6 @@ export function generateActivationCode() {
   };
 }
 
-/** Permission matrix (S21). */
-export const PERMISSION_FEATURES = [
-  "gerer_comptes_agents",
-  "valider_comptes",
-  "valider_offres",
-  "rechercher_candidats",
-  "emettre_carte",
-  "traiter_visas",
-  "superviser_agents",
-  "voir_statistiques",
-] as const;
-export type PermissionFeature = (typeof PERMISSION_FEATURES)[number];
-
 /** Mirrors the architecture doc's §5.3 matrix. */
 const MATRIX: Record<PermissionFeature, readonly Role[]> = {
   gerer_comptes_agents: ["administrateur"],
@@ -136,6 +116,7 @@ const MATRIX: Record<PermissionFeature, readonly Role[]> = {
     "conseiller",
     "agent_visas",
   ],
+  parametres_circuits: ["administrateur"],
 };
 
 export function getPermissionMatrix() {

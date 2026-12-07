@@ -1177,7 +1177,8 @@
     "emettre_carte": "Émettre la carte ANPE",
     "traiter_visas": "Traiter les visas",
     "superviser_agents": "Superviser les agents",
-    "voir_statistiques": "Voir les statistiques"
+    "voir_statistiques": "Voir les statistiques",
+    "parametres_circuits": "Paramètres et circuits"
   },
   "queue": {
     "title": "File de validation",

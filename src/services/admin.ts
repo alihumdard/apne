@@ -2,7 +2,38 @@ import { apiDelete, apiGet, apiPatch, apiPost } from "@/lib/api/client";
 import type { ListParams, Paginated, Resource } from "@/lib/api/types";
 import type { Role } from "@/config/roles";
 import type { MatchingCriterion } from "@/config/workflows";
-import type { PermissionFeature, StaffAccount } from "@/mocks/handlers/admin";
+/** A staff account, as `/admin/users` returns it. */
+export type StaffAccount = {
+  id: string;
+  nom: string;
+  prenom: string;
+  role: Role;
+  region_code: string;
+  bureau: string;
+  email: string;
+  statut: "actif" | "en_attente_activation" | "desactive";
+  code_expire_le: string | null;
+};
+
+/**
+ * The features of §5.3's matrix, in the document's order.
+ *
+ * "Parametres et circuits" is the table's last row; it was missing here
+ * and in the API, which left the settings screens with nothing to guard
+ * them.
+ */
+export const PERMISSION_FEATURES = [
+  "gerer_comptes_agents",
+  "valider_comptes",
+  "valider_offres",
+  "rechercher_candidats",
+  "emettre_carte",
+  "traiter_visas",
+  "superviser_agents",
+  "voir_statistiques",
+  "parametres_circuits",
+] as const;
+export type PermissionFeature = (typeof PERMISSION_FEATURES)[number];
 
 export type StaffSummary = {
   total: number;

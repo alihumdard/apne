@@ -15,7 +15,7 @@ import { ACTIVATION_CODE_VALIDITY_DAYS } from "@/config/workflows";
 import { useStaffAccounts, useStaffSummary } from "@/features/admin/hooks";
 import { formatDate } from "@/lib/format";
 import { useListParams } from "@/lib/use-list-params";
-import type { StaffAccount } from "@/mocks/handlers/admin";
+import type { StaffAccount } from "@/services/admin";
 
 /** S20 — staff accounts and activation codes. */
 export function StaffAccounts() {
