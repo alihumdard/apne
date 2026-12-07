@@ -47,7 +47,8 @@
     "comingSoon": "Bientôt",
     "indicator": "Indicateur",
     "value": "Valeur",
-    "allRegions": "toutes-regions"
+    "allRegions": "toutes-regions",
+    "description": "Description"
   },
   "table": {
     "noResults": "Aucun résultat",
@@ -850,7 +851,21 @@
     "issuedNone": "Aucun document émis pour le moment.",
     "issuedReference": "Référence",
     "issuedDownload": "Télécharger",
-    "cardError": "Impossible d'afficher votre carte pour le moment."
+    "cardError": "Impossible d'afficher votre carte pour le moment.",
+    "position": "Poste",
+    "startDate": "Date de début",
+    "endDate": "Date de fin",
+    "degree": "Diplôme",
+    "school": "Établissement",
+    "startYear": "Année de début",
+    "endYear": "Année de fin",
+    "language": "Langue",
+    "skill": "Compétence",
+    "addEducation": "Ajouter une formation",
+    "addLanguage": "Ajouter une langue",
+    "addSkill": "Ajouter une compétence",
+    "cvEmpty": "Aucun élément pour le moment.",
+    "cvSaveFailed": "L'enregistrement a échoué. Vérifiez les champs et réessayez."
   },
   "employer": {
     "dashboardTitle": "Tableau de bord",

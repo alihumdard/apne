@@ -1,7 +1,21 @@
-import { apiDelete, apiDownload, apiGet, apiPatch, apiUpload } from "@/lib/api/client";
+import {
+  apiDelete,
+  apiDownload,
+  apiGet,
+  apiPatch,
+  apiPost,
+  apiUpload,
+} from "@/lib/api/client";
 import type { ListParams, Paginated, Resource } from "@/lib/api/types";
 import type { Application } from "@/types/applications";
-import type { JobSeeker, SeekerDocument } from "@/types/jobSeekers";
+import type {
+  CvEducation,
+  CvExperience,
+  CvLanguage,
+  CvSkill,
+  JobSeeker,
+  SeekerDocument,
+} from "@/types/jobSeekers";
 import type { MatchedOffer } from "@/types/offers";
 
 export type JobSeekerDashboard = {
@@ -25,6 +39,26 @@ export type SeekerProfileUpdate = Partial<{
   secteur: string | null;
   niveau_etudes: string | null;
 }>;
+
+/** The four CV sections, named as the API path segments them. */
+export const CV_SECTIONS = [
+  "experiences",
+  "formations",
+  "competences",
+  "langues",
+] as const;
+export type CvSection = (typeof CV_SECTIONS)[number];
+
+/** What each section holds, so a call site cannot mix one up with another. */
+export type CvEntry = {
+  experiences: CvExperience;
+  formations: CvEducation;
+  competences: CvSkill;
+  langues: CvLanguage;
+};
+
+/** A new entry: the agency assigns the id, so the draft carries none. */
+export type CvDraft<S extends CvSection> = Omit<CvEntry[S], "id">;
 
 export const jobSeekersService = {
   me: () => apiGet<Resource<JobSeeker>>("/me/job-seeker"),
@@ -65,4 +99,24 @@ export const jobSeekersService = {
 
   downloadDocument: (id: string, documentId: string, filename: string) =>
     apiDownload(`/job-seekers/${id}/documents/${documentId}/fichier`, filename),
+
+  cv: <S extends CvSection>(id: string, section: S) =>
+    apiGet<Resource<CvEntry[S][]>>(`/job-seekers/${id}/cv/${section}`),
+
+  addCvEntry: <S extends CvSection>(id: string, section: S, body: CvDraft<S>) =>
+    apiPost<Resource<CvEntry[S]>>(`/job-seekers/${id}/cv/${section}`, body),
+
+  updateCvEntry: <S extends CvSection>(
+    id: string,
+    section: S,
+    entryId: string,
+    body: Partial<CvDraft<S>>,
+  ) =>
+    apiPatch<Resource<CvEntry[S]>>(
+      `/job-seekers/${id}/cv/${section}/${entryId}`,
+      body,
+    ),
+
+  deleteCvEntry: (id: string, section: CvSection, entryId: string) =>
+    apiDelete<void>(`/job-seekers/${id}/cv/${section}/${entryId}`),
 };

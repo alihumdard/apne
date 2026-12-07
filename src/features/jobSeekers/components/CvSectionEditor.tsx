@@ -1,0 +1,247 @@
+"use client";
+
+import { Pencil, Plus, Trash2, X } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useState, type ReactNode } from "react";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useCvSection } from "@/features/jobSeekers/hooks";
+import type { CvDraft, CvSection } from "@/services/jobSeekers";
+
+/** One editable field of a CV entry. */
+export type CvField = {
+  name: string;
+  label: string;
+  type?: "text" | "date" | "number" | "textarea";
+  required?: boolean;
+  /** Present for a field chosen from a fixed scale, such as a skill level. */
+  options?: readonly { value: string; label: string }[];
+};
+
+type Entry = { id: string } & Record<string, unknown>;
+
+/**
+ * S08 — add, correct and withdraw the entries of one CV section.
+ *
+ * The form opens in place rather than in a dialog: these are short forms
+ * on a page the seeker is already reading, and an inline form keeps the
+ * surrounding CV visible while they type.
+ */
+export function CvSectionEditor<S extends CvSection>({
+  seekerId,
+  section,
+  fields,
+  entries,
+  addLabel,
+  renderEntry,
+}: {
+  seekerId: string;
+  section: S;
+  fields: readonly CvField[];
+  entries: readonly Entry[];
+  addLabel: string;
+  renderEntry: (entry: Entry) => ReactNode;
+}) {
+  const t = useTranslations();
+  const { add, update, remove } = useCvSection(seekerId, section);
+
+  // null = closed; "new" = adding; otherwise the id being corrected.
+  const [open, setOpen] = useState<string | null>(null);
+  const [values, setValues] = useState<Record<string, string>>({});
+  const [failed, setFailed] = useState(false);
+
+  const start = (entry?: Entry) => {
+    setFailed(false);
+    setOpen(entry ? entry.id : "new");
+    setValues(
+      Object.fromEntries(
+        fields.map((field) => [
+          field.name,
+          entry?.[field.name] == null ? "" : String(entry[field.name]),
+        ]),
+      ),
+    );
+  };
+
+  const close = () => {
+    setOpen(null);
+    setValues({});
+    setFailed(false);
+  };
+
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    setFailed(false);
+
+    // An empty optional field is sent as null, not "", so the API stores an
+    // absent value rather than a blank one.
+    const body = Object.fromEntries(
+      fields.map((field) => {
+        const raw = values[field.name] ?? "";
+        if (raw === "") return [field.name, null];
+        return [field.name, field.type === "number" ? Number(raw) : raw];
+      }),
+    ) as CvDraft<S>;
+
+    const onError = () => setFailed(true);
+
+    if (open === "new") {
+      add.mutate(body, { onSuccess: close, onError });
+      return;
+    }
+    if (open) {
+      update.mutate({ entryId: open, body }, { onSuccess: close, onError });
+    }
+  };
+
+  const busy = add.isPending || update.isPending;
+
+  const form = (
+    <form
+      onSubmit={submit}
+      className="space-y-3 rounded-lg border border-border-subtle bg-canvas p-4"
+    >
+      <div className="grid gap-3 sm:grid-cols-2">
+        {fields.map((field) => {
+          const id = `${section}-${field.name}`;
+          return (
+            <div
+              key={field.name}
+              className={field.type === "textarea" ? "sm:col-span-2" : undefined}
+            >
+              <Label htmlFor={id} required={field.required}>
+                {field.label}
+              </Label>
+              {field.options ? (
+                <Select
+                  value={values[field.name] || field.options[0].value}
+                  onValueChange={(value) =>
+                    setValues((current) => ({ ...current, [field.name]: value }))
+                  }
+                >
+                  <SelectTrigger id={id}>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {field.options.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              ) : field.type === "textarea" ? (
+                <textarea
+                  id={id}
+                  rows={3}
+                  value={values[field.name] ?? ""}
+                  required={field.required}
+                  onChange={(event) =>
+                    setValues((current) => ({
+                      ...current,
+                      [field.name]: event.target.value,
+                    }))
+                  }
+                  className="w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                />
+              ) : (
+                <Input
+                  id={id}
+                  type={field.type ?? "text"}
+                  value={values[field.name] ?? ""}
+                  required={field.required}
+                  onChange={(event) =>
+                    setValues((current) => ({
+                      ...current,
+                      [field.name]: event.target.value,
+                    }))
+                  }
+                />
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {failed ? (
+        <p
+          role="alert"
+          className="rounded-lg bg-status-danger-subtle px-3 py-2 text-sm text-status-danger"
+        >
+          {t("seeker.cvSaveFailed")}
+        </p>
+      ) : null}
+
+      <div className="flex justify-end gap-2">
+        <Button type="button" variant="ghost" size="sm" onClick={close}>
+          <X aria-hidden="true" />
+          {t("common.cancel")}
+        </Button>
+        <Button type="submit" variant="accent" size="sm" disabled={busy}>
+          {busy ? t("common.loading") : t("common.save")}
+        </Button>
+      </div>
+    </form>
+  );
+
+  return (
+    <div className="space-y-3">
+      {open === "new" ? (
+        form
+      ) : (
+        <Button variant="accent" size="sm" onClick={() => start()}>
+          <Plus aria-hidden="true" />
+          {addLabel}
+        </Button>
+      )}
+
+      {entries.map((entry) =>
+        open === entry.id ? (
+          <div key={entry.id}>{form}</div>
+        ) : (
+          <article
+            key={entry.id}
+            className="rounded-lg border border-border-subtle p-4"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="min-w-0">{renderEntry(entry)}</div>
+              <div className="flex gap-1">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t("common.edit")}
+                  onClick={() => start(entry)}
+                >
+                  <Pencil className="size-4" aria-hidden="true" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t("common.delete")}
+                  className="text-status-danger"
+                  disabled={remove.isPending}
+                  onClick={() => remove.mutate(entry.id)}
+                >
+                  <Trash2 className="size-4" aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
+          </article>
+        ),
+      )}
+
+      {entries.length === 0 && open !== "new" ? (
+        <p className="text-sm text-muted-foreground">{t("seeker.cvEmpty")}</p>
+      ) : null}
+    </div>
+  );
+}

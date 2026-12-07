@@ -9,8 +9,6 @@ import {
   MapPin,
   Pencil,
   Phone,
-  Plus,
-  Trash2,
   User,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -19,8 +17,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { CvSectionEditor } from "@/features/jobSeekers/components/CvSectionEditor";
 import { useCurrentJobSeeker } from "@/features/jobSeekers/hooks";
 import { formatDate } from "@/lib/format";
+import { LANGUAGE_LEVELS, SKILL_LEVELS } from "@/types/jobSeekers";
 
 /** S08 — profile and CV, with a live preview of the generated CV. */
 export function SeekerProfile() {
@@ -76,46 +76,67 @@ export function SeekerProfile() {
               <Briefcase className="size-4" aria-hidden="true" />
               {t("seeker.experiences")}
             </CardTitle>
-            <Button variant="accent" size="sm">
-              <Plus aria-hidden="true" />
-              {t("seeker.addExperience")}
-            </Button>
           </CardHeader>
-          <CardContent className="space-y-3">
-            {seeker.experiences.map((experience) => (
-              <article
-                key={experience.id}
-                className="rounded-lg border border-border-subtle p-4"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="font-bold text-primary-dark">
-                      {experience.poste}
+          <CardContent>
+            <CvSectionEditor
+              seekerId={seeker.id}
+              section="experiences"
+              addLabel={t("seeker.addExperience")}
+              entries={seeker.experiences}
+              fields={[
+                { name: "poste", label: t("seeker.position"), required: true },
+                { name: "entreprise", label: t("seeker.company"), required: true },
+                { name: "date_debut", label: t("seeker.startDate"), type: "date", required: true },
+                { name: "date_fin", label: t("seeker.endDate"), type: "date" },
+                { name: "description", label: t("common.description"), type: "textarea" },
+              ]}
+              renderEntry={(entry) => (
+                <>
+                  <p className="font-bold text-primary-dark">{String(entry.poste)}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {String(entry.entreprise)} · {year(entry.date_debut as string)} –{" "}
+                    {year((entry.date_fin as string | null) ?? null)}
+                  </p>
+                  {entry.description ? (
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                      {String(entry.description)}
                     </p>
-                    <p className="text-sm text-muted-foreground">
-                      {experience.entreprise} · {year(experience.date_debut)} –{" "}
-                      {year(experience.date_fin)}
-                    </p>
-                  </div>
-                  <div className="flex gap-1">
-                    <Button variant="ghost" size="icon" aria-label={t("common.edit")}>
-                      <Pencil className="size-4" aria-hidden="true" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label={t("common.delete")}
-                      className="text-status-danger"
-                    >
-                      <Trash2 className="size-4" aria-hidden="true" />
-                    </Button>
-                  </div>
-                </div>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  {experience.description}
-                </p>
-              </article>
-            ))}
+                  ) : null}
+                </>
+              )}
+            />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              <GraduationCap className="size-4" aria-hidden="true" />
+              {t("seeker.educations")}
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <CvSectionEditor
+              seekerId={seeker.id}
+              section="formations"
+              addLabel={t("seeker.addEducation")}
+              entries={seeker.formations}
+              fields={[
+                { name: "diplome", label: t("seeker.degree"), required: true },
+                { name: "etablissement", label: t("seeker.school"), required: true },
+                { name: "annee_debut", label: t("seeker.startYear"), type: "number", required: true },
+                { name: "annee_fin", label: t("seeker.endYear"), type: "number" },
+              ]}
+              renderEntry={(entry) => (
+                <>
+                  <p className="font-semibold text-primary-dark">{String(entry.diplome)}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {String(entry.etablissement)} · {String(entry.annee_debut)} –{" "}
+                    {entry.annee_fin ? String(entry.annee_fin) : t("seeker.present")}
+                  </p>
+                </>
+              )}
+            />
           </CardContent>
         </Card>
 
@@ -123,60 +144,74 @@ export function SeekerProfile() {
           <Card>
             <CardHeader>
               <CardTitle>
-                <GraduationCap className="size-4" aria-hidden="true" />
-                {t("seeker.educations")}
+                <Languages className="size-4" aria-hidden="true" />
+                {t("seeker.languages")}
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3">
-              {seeker.formations.map((formation) => (
-                <div key={formation.id}>
-                  <p className="font-semibold text-primary-dark">
-                    {formation.diplome}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    {formation.etablissement} · {formation.annee_debut} –{" "}
-                    {formation.annee_fin}
-                  </p>
-                </div>
-              ))}
+            <CardContent>
+              <CvSectionEditor
+                seekerId={seeker.id}
+                section="langues"
+                addLabel={t("seeker.addLanguage")}
+                entries={seeker.langues}
+                fields={[
+                  { name: "nom", label: t("seeker.language"), required: true },
+                  {
+                    name: "niveau",
+                    label: t("seeker.level"),
+                    required: true,
+                    options: LANGUAGE_LEVELS.map((level) => ({
+                      value: level,
+                      label: t(`languageLevels.${level}`),
+                    })),
+                  },
+                ]}
+                renderEntry={(entry) => (
+                  <span className="flex items-center gap-2">
+                    <span className="text-sm font-semibold">{String(entry.nom)}</span>
+                    <Badge tone="muted">
+                      {t(`languageLevels.${String(entry.niveau)}`)}
+                    </Badge>
+                  </span>
+                )}
+              />
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle>
-                <Languages className="size-4" aria-hidden="true" />
-                {t("seeker.languages")}
-              </CardTitle>
+              <CardTitle>{t("seeker.skills")}</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              {seeker.langues.map((langue) => (
-                <div
-                  key={langue.id}
-                  className="flex items-center justify-between gap-2"
-                >
-                  <span className="text-sm font-semibold">{langue.nom}</span>
-                  <Badge tone="muted">
-                    {t(`languageLevels.${langue.niveau}`)}
-                  </Badge>
-                </div>
-              ))}
+            <CardContent>
+              <CvSectionEditor
+                seekerId={seeker.id}
+                section="competences"
+                addLabel={t("seeker.addSkill")}
+                entries={seeker.competences}
+                fields={[
+                  { name: "nom", label: t("seeker.skill"), required: true },
+                  {
+                    name: "niveau",
+                    label: t("seeker.level"),
+                    required: true,
+                    options: SKILL_LEVELS.map((level) => ({
+                      value: level,
+                      label: t(`skillLevels.${level}`),
+                    })),
+                  },
+                ]}
+                renderEntry={(entry) => (
+                  <span className="flex items-center gap-2">
+                    <span className="text-sm font-semibold">{String(entry.nom)}</span>
+                    <Badge tone="primary">
+                      {t(`skillLevels.${String(entry.niveau)}`)}
+                    </Badge>
+                  </span>
+                )}
+              />
             </CardContent>
           </Card>
         </div>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("seeker.skills")}</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-2">
-            {seeker.competences.map((competence) => (
-              <Badge key={competence.id} tone="primary">
-                {competence.nom} · {t(`skillLevels.${competence.niveau}`)}
-              </Badge>
-            ))}
-          </CardContent>
-        </Card>
       </div>
 
       {/* Live CV preview — the same content the PDF (template T1) will carry. */}

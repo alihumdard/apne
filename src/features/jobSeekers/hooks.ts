@@ -11,6 +11,8 @@ import type { ListParams } from "@/lib/api/types";
 import { qk } from "@/lib/query-keys";
 import {
   jobSeekersService,
+  type CvDraft,
+  type CvSection,
   type SeekerProfileUpdate,
 } from "@/services/jobSeekers";
 
@@ -106,4 +108,41 @@ export function useUpdateJobSeeker(id: string) {
       void queryClient.invalidateQueries({ queryKey: ["me", "job-seeker"] });
     },
   });
+}
+
+/**
+ * S08 — writing one section of the CV.
+ *
+ * The profile carries its own copy of every section, so a change
+ * refreshes it too and the screen cannot show a CV it has just edited.
+ */
+export function useCvSection<S extends CvSection>(id: string, section: S) {
+  const queryClient = useQueryClient();
+
+  const settle = () => {
+    void queryClient.invalidateQueries({ queryKey: ["me", "job-seeker"] });
+    void queryClient.invalidateQueries({
+      queryKey: ["job-seekers", "cv", id, section],
+    });
+  };
+
+  const add = useMutation({
+    mutationFn: (body: CvDraft<S>) =>
+      jobSeekersService.addCvEntry(id, section, body),
+    onSuccess: settle,
+  });
+
+  const update = useMutation({
+    mutationFn: ({ entryId, body }: { entryId: string; body: Partial<CvDraft<S>> }) =>
+      jobSeekersService.updateCvEntry(id, section, entryId, body),
+    onSuccess: settle,
+  });
+
+  const remove = useMutation({
+    mutationFn: (entryId: string) =>
+      jobSeekersService.deleteCvEntry(id, section, entryId),
+    onSuccess: settle,
+  });
+
+  return { add, update, remove };
 }
