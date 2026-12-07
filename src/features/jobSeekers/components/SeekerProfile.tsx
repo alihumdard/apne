@@ -12,6 +12,7 @@ import {
   User,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CvSectionEditor } from "@/features/jobSeekers/components/CvSectionEditor";
 import { useCurrentJobSeeker } from "@/features/jobSeekers/hooks";
+import { jobSeekersService } from "@/services/jobSeekers";
 import { formatDate } from "@/lib/format";
 import { LANGUAGE_LEVELS, SKILL_LEVELS } from "@/types/jobSeekers";
 
@@ -26,6 +28,8 @@ import { LANGUAGE_LEVELS, SKILL_LEVELS } from "@/types/jobSeekers";
 export function SeekerProfile() {
   const t = useTranslations();
   const { data: me, isPending } = useCurrentJobSeeker();
+  const [downloading, setDownloading] = useState(false);
+  const [downloadFailed, setDownloadFailed] = useState(false);
   const seeker = me?.data;
 
   if (isPending || !seeker) {
@@ -287,10 +291,33 @@ export function SeekerProfile() {
               {t("seeker.profileSummary")} · {formatDate(seeker.date_inscription)}
             </p>
 
-            <Button variant="accent" className="w-full">
+            <Button
+              variant="accent"
+              className="w-full"
+              disabled={downloading}
+              onClick={async () => {
+                setDownloading(true);
+                try {
+                  await jobSeekersService.downloadCv(seeker.id);
+                } catch {
+                  setDownloadFailed(true);
+                } finally {
+                  setDownloading(false);
+                }
+              }}
+            >
               <Download aria-hidden="true" />
-              {t("seeker.downloadCv")}
+              {downloading ? t("common.loading") : t("seeker.downloadCv")}
             </Button>
+
+            {downloadFailed ? (
+              <p
+                role="alert"
+                className="text-xs text-status-danger"
+              >
+                {t("seeker.downloadCvFailed")}
+              </p>
+            ) : null}
           </CardContent>
         </Card>
       </aside>

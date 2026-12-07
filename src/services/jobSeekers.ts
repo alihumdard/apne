@@ -117,6 +117,10 @@ export const jobSeekersService = {
       body,
     ),
 
+  /** §8.2 — the CV as a PDF, rendered by the API on each request. */
+  downloadCv: (id: string) =>
+    apiDownload(`/job-seekers/${id}/cv/pdf`, `CV-${id}.pdf`),
+
   deleteCvEntry: (id: string, section: CvSection, entryId: string) =>
     apiDelete<void>(`/job-seekers/${id}/cv/${section}/${entryId}`),
 };
