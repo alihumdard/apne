@@ -1143,7 +1143,23 @@
     "before": "Avant",
     "after": "Après",
     "selectEvent": "Sélectionnez un événement",
-    "selectEventHint": "Choisissez une ligne pour afficher le détail de l'action."
+    "selectEventHint": "Choisissez une ligne pour afficher le détail de l'action.",
+    "referenceTitle": "Référentiels",
+    "referenceSubtitle": "Gérez les listes qui alimentent les filtres et les formulaires de la plateforme.",
+    "referenceAdd": "Ajouter une entrée",
+    "referenceName": "Libellé",
+    "referenceCode": "Code",
+    "referenceCodeHint": "Minuscules, chiffres et tirets bas uniquement (ex. : btp_travaux).",
+    "referenceRank": "Rang",
+    "referenceUsage": "Utilisations",
+    "referenceInUse": "Cette entrée est utilisée et ne peut pas être supprimée.",
+    "referenceSaveFailed": "L'enregistrement a échoué. Vérifiez le libellé et le code, puis réessayez.",
+    "referenceLists": {
+      "sectors": "Secteurs d'activité",
+      "skills": "Compétences",
+      "qualification-levels": "Niveaux de diplôme",
+      "contract-types": "Types de contrat"
+    }
   },
   "permissions": {
     "gerer_comptes_agents": "Gérer les comptes agents",

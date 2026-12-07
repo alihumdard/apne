@@ -1,9 +1,18 @@
 "use client";
 
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 
 import type { ListParams } from "@/lib/api/types";
-import { adminService } from "@/services/admin";
+import {
+  adminService,
+  type ReferenceDraft,
+  type ReferenceList,
+} from "@/services/admin";
 
 export function useStaffAccounts(params: ListParams) {
   return useQuery({
@@ -39,4 +48,43 @@ export function useVisaWorkflow() {
     queryKey: ["admin", "visa-workflow"],
     queryFn: () => adminService.visaWorkflow(),
   });
+}
+
+/**
+ * S20 — one reference list, with the writes that keep it.
+ *
+ * The lists feed filters and forms all over the platform, so a change
+ * clears every cached query rather than only this list's: an offer form
+ * holding the old sectors would otherwise offer a sector that is gone.
+ */
+export function useReferenceList(list: ReferenceList) {
+  const queryClient = useQueryClient();
+
+  const query = useQuery({
+    queryKey: ["admin", "reference", list],
+    queryFn: () => adminService.reference(list),
+  });
+
+  const settle = () => {
+    void queryClient.invalidateQueries({ queryKey: ["admin", "reference", list] });
+    void queryClient.invalidateQueries({ queryKey: ["reference"] });
+  };
+
+  const add = useMutation({
+    mutationFn: (body: ReferenceDraft) => adminService.addReference(list, body),
+    onSuccess: settle,
+  });
+
+  const update = useMutation({
+    mutationFn: ({ id, body }: { id: string; body: ReferenceDraft }) =>
+      adminService.updateReference(list, id, body),
+    onSuccess: settle,
+  });
+
+  const remove = useMutation({
+    mutationFn: (id: string) => adminService.deleteReference(list, id),
+    onSuccess: settle,
+  });
+
+  return { query, add, update, remove };
 }

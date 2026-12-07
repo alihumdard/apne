@@ -1,4 +1,4 @@
-import { apiGet, apiPost } from "@/lib/api/client";
+import { apiDelete, apiGet, apiPatch, apiPost } from "@/lib/api/client";
 import type { ListParams, Paginated, Resource } from "@/lib/api/types";
 import type { Role } from "@/config/roles";
 import type { MatchingCriterion } from "@/config/workflows";
@@ -19,6 +19,30 @@ export type PermissionMatrix = {
     roles: Record<Role, boolean>;
   }[];
 };
+
+/** The reference lists an administrator keeps (M2). */
+export const REFERENCE_LISTS = [
+  "sectors",
+  "skills",
+  "qualification-levels",
+  "contract-types",
+] as const;
+export type ReferenceList = (typeof REFERENCE_LISTS)[number];
+
+export type ReferenceEntry = {
+  id: string;
+  nom: string;
+  /** Absent on a skill, which is identified by its name. */
+  code?: string;
+  /** Only on a qualification level, which is ordered. */
+  rang?: number;
+  /** Only on a skill. */
+  sector_id?: number | null;
+  /** How many records point at this entry; 0 means it can be removed. */
+  utilisations: number;
+};
+
+export type ReferenceDraft = Partial<Omit<ReferenceEntry, "id" | "utilisations">>;
 
 /** `/admin` endpoints (S20–S23). */
 export const adminService = {
@@ -65,4 +89,16 @@ export const adminService = {
         }[];
       }>
     >("/admin/visa-workflow"),
+
+  reference: (list: ReferenceList) =>
+    apiGet<Resource<ReferenceEntry[]>>(`/admin/reference/${list}`),
+
+  addReference: (list: ReferenceList, body: ReferenceDraft) =>
+    apiPost<Resource<ReferenceEntry>>(`/admin/reference/${list}`, body),
+
+  updateReference: (list: ReferenceList, id: string, body: ReferenceDraft) =>
+    apiPatch<Resource<ReferenceEntry>>(`/admin/reference/${list}/${id}`, body),
+
+  deleteReference: (list: ReferenceList, id: string) =>
+    apiDelete<void>(`/admin/reference/${list}/${id}`),
 };
