@@ -22,7 +22,7 @@ export function PageHeader({
   className,
 }: {
   title: string;
-  subtitle?: string;
+  subtitle?: ReactNode;
   icon?: LucideIcon;
   breadcrumb?: readonly Crumb[];
   actions?: ReactNode;

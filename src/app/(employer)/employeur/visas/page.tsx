@@ -6,8 +6,8 @@ import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { CurrentEmployerScope } from "@/features/employers/components/CurrentEmployerScope";
 import { VisaTable } from "@/features/visas/components/VisaTable";
-import { currentEmployer } from "@/mocks/handlers/employers";
 
 /** Employer work-visa files. */
 export default async function EmployerVisasPage() {
@@ -30,7 +30,10 @@ export default async function EmployerVisasPage() {
         }
       />
       <Suspense fallback={<Skeleton className="h-96 rounded-xl" />}>
-        <VisaTable employerId={currentEmployer.id} />
+        <CurrentEmployerScope
+          table={VisaTable}
+          fallbackTitle={t("noCompany")}
+        />
       </Suspense>
     </section>
   );

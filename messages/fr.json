@@ -718,7 +718,9 @@
     "passeport": "Passeport",
     "contrat_travail": "Contrat de travail",
     "casier_judiciaire": "Casier judiciaire",
-    "justificatif_entreprise": "Justificatif de l'entreprise"
+    "justificatif_entreprise": "Justificatif de l'entreprise",
+    "cv": "CV",
+    "autre": "Autre document"
   },
   "seeker": {
     "welcome": "Bonjour {name}",
@@ -759,6 +761,9 @@
     "documentsSubtitle": "Gérez et téléchargez vos documents justificatifs.",
     "requiredDocuments": "Documents requis",
     "requiredHint": "Les documents suivants sont nécessaires pour valider votre profil ANPE.",
+    "addDocument": "Ajouter un document",
+    "noDocuments": "Aucun document déposé pour le moment.",
+    "uploadFailed": "L'envoi du document a échoué. Vérifiez le format (PDF, JPG ou PNG) et la taille (5 Mo maximum).",
     "provided": "Fourni",
     "myDocuments": "Mes documents ({count})",
     "documentType": "Type de document",
@@ -883,6 +888,7 @@
     "offersSubtitle": "Gérez vos offres d'emploi et suivez les candidatures reçues.",
     "candidatesTitle": "Candidats",
     "candidatesSubtitle": "Consultez les candidatures reçues, classées par score de correspondance.",
+    "noCompany": "Aucune entreprise n'est rattachée à ce compte.",
     "minScore": "Score minimum",
     "visasTitle": "Visas de travail",
     "visasSubtitle": "Déposez et suivez vos demandes de visa de travail.",

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Eye, FileText, Trash2, TriangleAlert } from "lucide-react";
+import { Check, Download, FileText, Trash2, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -8,6 +8,13 @@ import { FileUpload } from "@/components/shared/FileUpload";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   Table,
   TableBody,
@@ -17,39 +24,87 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { IssuedDocuments } from "@/features/documents/components/IssuedDocuments";
-import { useCurrentJobSeeker } from "@/features/jobSeekers/hooks";
+import {
+  useCurrentJobSeeker,
+  useDeleteSeekerDocument,
+  useSeekerDocuments,
+  useUploadSeekerDocument,
+} from "@/features/jobSeekers/hooks";
+import { jobSeekersService } from "@/services/jobSeekers";
 import { formatDate } from "@/lib/format";
 import { REQUIRED_DOCUMENTS } from "@/types/jobSeekers";
+
+/** The types the agency accepts, mirroring the API's own list. */
+const UPLOADABLE = [...REQUIRED_DOCUMENTS, "cv", "autre"] as const;
 
 /** S09 — upload and track supporting documents. */
 export function SeekerDocuments() {
   const t = useTranslations();
   const { data: me } = useCurrentJobSeeker();
-  const documents = me?.data.documents ?? [];
-  const [pendingNames, setPendingNames] = useState<string[]>([]);
+  const seekerId = me?.data.id ?? "";
 
+  const { data, isPending } = useSeekerDocuments(seekerId);
+  const upload = useUploadSeekerDocument(seekerId);
+  const remove = useDeleteSeekerDocument(seekerId);
+
+  const [type, setType] = useState<string>(REQUIRED_DOCUMENTS[0]);
+  const [error, setError] = useState<string | null>(null);
+
+  const documents = data?.data ?? [];
   const providedTypes = new Set(documents.map((document) => document.type));
+
+  const handleFiles = (files: File[]) => {
+    const file = files[0];
+    if (!file || !seekerId) return;
+
+    setError(null);
+    upload.mutate(
+      { type, file },
+      { onError: () => setError(t("seeker.uploadFailed")) },
+    );
+  };
 
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="space-y-5">
-        <FileUpload
-          onFiles={(files) =>
-            setPendingNames((current) => [
-              ...current,
-              ...files.map((file) => file.name),
-            ])
-          }
-        />
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("seeker.addDocument")}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {/* The type is chosen before the file, because the API files one
+                document per type and replaces the previous one. */}
+            <Select value={type} onValueChange={setType}>
+              <SelectTrigger aria-label={t("seeker.documentType")}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {UPLOADABLE.map((value) => (
+                  <SelectItem key={value} value={value}>
+                    {t(`documentTypes.${value}`)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
 
-        {pendingNames.length ? (
-          <p
-            role="status"
-            className="rounded-lg bg-status-info-subtle px-4 py-3 text-sm text-status-info"
-          >
-            {t("auth.demoNotice")} ({pendingNames.join(", ")})
-          </p>
-        ) : null}
+            <FileUpload onFiles={handleFiles} />
+
+            {upload.isPending ? (
+              <p role="status" className="text-sm text-muted-foreground">
+                {t("common.loading")}
+              </p>
+            ) : null}
+
+            {error ? (
+              <p
+                role="alert"
+                className="rounded-lg bg-status-danger-subtle px-4 py-3 text-sm text-status-danger"
+              >
+                {error}
+              </p>
+            ) : null}
+          </CardContent>
+        </Card>
 
         <Card>
           <CardHeader>
@@ -91,15 +146,24 @@ export function SeekerDocuments() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          aria-label={t("common.view")}
+                          aria-label={t("common.download")}
+                          onClick={() =>
+                            void jobSeekersService.downloadDocument(
+                              seekerId,
+                              document.id,
+                              document.fichier,
+                            )
+                          }
                         >
-                          <Eye className="size-4" aria-hidden="true" />
+                          <Download className="size-4" aria-hidden="true" />
                         </Button>
                         <Button
                           variant="ghost"
                           size="icon"
                           aria-label={t("common.delete")}
                           className="text-status-danger"
+                          disabled={remove.isPending}
+                          onClick={() => remove.mutate(document.id)}
                         >
                           <Trash2 className="size-4" aria-hidden="true" />
                         </Button>
@@ -107,6 +171,16 @@ export function SeekerDocuments() {
                     </TableCell>
                   </TableRow>
                 ))}
+                {!isPending && documents.length === 0 ? (
+                  <TableRow>
+                    <TableCell
+                      colSpan={5}
+                      className="py-8 text-center text-sm text-muted-foreground"
+                    >
+                      {t("seeker.noDocuments")}
+                    </TableCell>
+                  </TableRow>
+                ) : null}
               </TableBody>
             </Table>
           </CardContent>
@@ -124,11 +198,11 @@ export function SeekerDocuments() {
             {t("seeker.requiredHint")}
           </p>
           <ul className="space-y-2">
-            {REQUIRED_DOCUMENTS.map((type) => {
-              const provided = providedTypes.has(type);
+            {REQUIRED_DOCUMENTS.map((required) => {
+              const provided = providedTypes.has(required);
               return (
                 <li
-                  key={type}
+                  key={required}
                   className="flex items-center justify-between gap-2 rounded-lg border border-border-subtle px-3 py-2"
                 >
                   <span className="flex min-w-0 items-center gap-2 text-sm">
@@ -144,7 +218,7 @@ export function SeekerDocuments() {
                       />
                     )}
                     <span className="truncate">
-                      {t(`documentTypes.${type}`)}
+                      {t(`documentTypes.${required}`)}
                     </span>
                   </span>
                   <StatusBadge

@@ -1,10 +1,18 @@
 "use client";
 
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 
 import type { ListParams } from "@/lib/api/types";
 import { qk } from "@/lib/query-keys";
-import { jobSeekersService } from "@/services/jobSeekers";
+import {
+  jobSeekersService,
+  type SeekerProfileUpdate,
+} from "@/services/jobSeekers";
 
 export function useCurrentJobSeeker() {
   return useQuery({
@@ -44,5 +52,58 @@ export function useJobSeeker(id: string) {
     queryKey: qk.jobSeekers.detail(id),
     queryFn: () => jobSeekersService.get(id),
     enabled: Boolean(id),
+  });
+}
+
+/** S09 — the documents the seeker has filed. */
+export function useSeekerDocuments(id: string) {
+  return useQuery({
+    queryKey: ["job-seekers", "documents", id],
+    queryFn: () => jobSeekersService.documents(id),
+    enabled: Boolean(id),
+  });
+}
+
+export function useUploadSeekerDocument(id: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ type, file }: { type: string; file: File }) =>
+      jobSeekersService.uploadDocument(id, type, file),
+    // The profile carries its own copy of the list, so both are refreshed.
+    onSuccess: () => {
+      void queryClient.invalidateQueries({
+        queryKey: ["job-seekers", "documents", id],
+      });
+      void queryClient.invalidateQueries({ queryKey: ["me", "job-seeker"] });
+    },
+  });
+}
+
+export function useDeleteSeekerDocument(id: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (documentId: string) =>
+      jobSeekersService.deleteDocument(id, documentId),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({
+        queryKey: ["job-seekers", "documents", id],
+      });
+      void queryClient.invalidateQueries({ queryKey: ["me", "job-seeker"] });
+    },
+  });
+}
+
+/** S08 — the seeker corrects their own profile. */
+export function useUpdateJobSeeker(id: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (body: SeekerProfileUpdate) =>
+      jobSeekersService.update(id, body),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["me", "job-seeker"] });
+    },
   });
 }

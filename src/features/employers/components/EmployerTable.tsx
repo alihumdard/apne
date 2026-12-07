@@ -8,53 +8,23 @@ import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Badge } from "@/components/ui/badge";
 import { REGIONS } from "@/config/roles";
 import { ACCOUNT_STATUSES } from "@/config/statuses";
+import { useEmployers } from "@/features/employers/hooks";
 import { useListParams } from "@/lib/use-list-params";
-import { employers } from "@/mocks/fixtures/reference";
-import { offerFixtures } from "@/mocks/fixtures/offers";
-import { SECTORS, type EmployerRef } from "@/types/offers";
+import { SECTORS } from "@/types/offers";
+import type { EmployerRow } from "@/services/employers";
 
 /**
  * Mockup 04 — staff management of employer accounts.
  *
- * Offer counts are derived from the offer fixtures rather than stored, so this
- * screen cannot disagree with the offers list.
+ * Reads the register through the API, which scopes it to the agent's own
+ * region, so a regional counsellor never sees another region's companies.
  */
-type EmployerRow = EmployerRef & {
-  offres: number;
-  statut: "valide" | "en_attente" | "rejete" | "desactive";
-};
-
-const rows: EmployerRow[] = employers.map((employer, index) => ({
-  ...employer,
-  offres: offerFixtures.filter((offer) => offer.employeur.id === employer.id)
-    .length,
-  // A couple of pending and one rejected account so every state is visible.
-  statut:
-    index === 4 ? "en_attente" : index === 9 ? "rejete" : index === 11 ? "desactive" : "valide",
-}));
-
 export function EmployerTable() {
   const t = useTranslations();
   const { params, setParams, resetFilters } = useListParams();
+  const { data, isPending } = useEmployers(params);
 
-  const filter = params.filter ?? {};
-  const search = (params.search ?? "").toLowerCase();
-
-  const filtered = rows.filter((row) => {
-    if (filter.statut && row.statut !== filter.statut) return false;
-    if (filter.secteur && row.secteur !== filter.secteur) return false;
-    if (filter.region_code && row.region_code !== filter.region_code) {
-      return false;
-    }
-    if (search && !`${row.raison_sociale} ${row.id}`.toLowerCase().includes(search)) {
-      return false;
-    }
-    return true;
-  });
-
-  const perPage = params.per_page ?? 10;
-  const page = params.page ?? 1;
-  const pageRows = filtered.slice((page - 1) * perPage, page * perPage);
+  const rows = data?.data ?? [];
 
   const columns: Column<EmployerRow>[] = [
     {
@@ -145,17 +115,10 @@ export function EmployerTable() {
       />
       <DataTable
         columns={columns}
-        rows={pageRows}
+        rows={rows}
         rowKey={(row) => row.id}
-        meta={{
-          current_page: page,
-          from: filtered.length ? (page - 1) * perPage + 1 : null,
-          last_page: Math.max(1, Math.ceil(filtered.length / perPage)),
-          path: "/employers",
-          per_page: perPage,
-          to: Math.min(page * perPage, filtered.length),
-          total: filtered.length,
-        }}
+        isLoading={isPending}
+        meta={data?.meta}
         params={params}
         onParamsChange={setParams}
       />

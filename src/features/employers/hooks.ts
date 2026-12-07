@@ -1,8 +1,17 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
+import type { ListParams } from "@/lib/api/types";
 import { employersService } from "@/services/employers";
+
+export function useEmployers(params: ListParams) {
+  return useQuery({
+    queryKey: ["employers", "list", params],
+    queryFn: () => employersService.list(params),
+    placeholderData: keepPreviousData,
+  });
+}
 
 export function useCurrentEmployer() {
   return useQuery({

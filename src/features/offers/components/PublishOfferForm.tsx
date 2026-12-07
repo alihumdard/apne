@@ -3,6 +3,8 @@
 import { Eye, FileText, Info, Save, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { useCurrentEmployer } from "@/features/employers/hooks";
+
 import { formErrors } from "@/features/auth/hooks";
 import { useCreateOffer } from "@/features/offers/hooks";
 import { useEffect } from "react";
@@ -22,7 +24,6 @@ import {
   EXPERIENCE_LEVELS,
   SECTORS,
 } from "@/types/offers";
-import { currentEmployer } from "@/mocks/handlers/employers";
 
 type OfferDraft = {
   intitule: string;
@@ -46,6 +47,7 @@ type OfferDraft = {
 export function PublishOfferForm() {
   const t = useTranslations();
   const publish = useCreateOffer();
+  const { data: employer } = useCurrentEmployer();
 
   const { register, control, handleSubmit, setError, reset } = useForm<OfferDraft>({
     defaultValues: {
@@ -291,7 +293,7 @@ export function PublishOfferForm() {
                 {draft.intitule || t("employer.offerTitle")}
               </p>
               <p className="mt-0.5 text-sm text-muted-foreground">
-                {currentEmployer.raison_sociale}
+                {employer?.data.raison_sociale ?? ""}
               </p>
 
               <div className="mt-3 flex flex-wrap gap-2 text-xs">

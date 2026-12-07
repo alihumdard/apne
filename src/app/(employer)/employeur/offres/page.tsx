@@ -6,8 +6,8 @@ import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { CurrentEmployerScope } from "@/features/employers/components/CurrentEmployerScope";
 import { StaffOfferTable } from "@/features/offers/components/StaffOfferTable";
-import { currentEmployer } from "@/mocks/handlers/employers";
 
 /** The employer's own offers — the offer table scoped to this company. */
 export default async function EmployerOffersPage() {
@@ -30,7 +30,10 @@ export default async function EmployerOffersPage() {
         }
       />
       <Suspense fallback={<Skeleton className="h-96 rounded-xl" />}>
-        <StaffOfferTable employerId={currentEmployer.id} />
+        <CurrentEmployerScope
+          table={StaffOfferTable}
+          fallbackTitle={t("noCompany")}
+        />
       </Suspense>
     </section>
   );

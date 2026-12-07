@@ -4,8 +4,8 @@ import { getTranslations } from "next-intl/server";
 
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
+import { CurrentEmployerScope } from "@/features/employers/components/CurrentEmployerScope";
 import { CandidateTable } from "@/features/applications/components/CandidateTable";
-import { currentEmployer } from "@/mocks/handlers/employers";
 
 /** U1 — candidates with compatibility scores. */
 export default async function EmployerCandidatesPage() {
@@ -20,7 +20,10 @@ export default async function EmployerCandidatesPage() {
         breadcrumb={[{ label: t("candidatesTitle") }]}
       />
       <Suspense fallback={<Skeleton className="h-96 rounded-xl" />}>
-        <CandidateTable employerId={currentEmployer.id} />
+        <CurrentEmployerScope
+          table={CandidateTable}
+          fallbackTitle={t("noCompany")}
+        />
       </Suspense>
     </section>
   );

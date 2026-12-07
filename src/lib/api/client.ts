@@ -57,6 +57,39 @@ export const apiPatch = <T>(path: string, body?: unknown) =>
 export const apiDelete = <T>(path: string) => request<T>("DELETE", path);
 
 /**
+ * Sends a file as multipart form data.
+ *
+ * Upload cannot go through `request`, which serialises its body as JSON:
+ * the browser has to set the multipart boundary itself, so Content-Type is
+ * deliberately left unset here.
+ */
+export async function apiUpload<T>(
+  path: string,
+  form: FormData,
+): Promise<T> {
+  if (USE_MOCKS) {
+    throw new ApiError(501, {
+      message: "Envoi de fichier indisponible hors ligne.",
+    });
+  }
+
+  const token = getStoredToken();
+  const response = await fetch(`${BASE_URL}${path}`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    body: form,
+    credentials: "include",
+  });
+
+  if (!response.ok) throw await ApiError.from(response);
+  if (response.status === 204) return undefined as T;
+  return (await response.json()) as T;
+}
+
+/**
  * Fetches a file and hands it to the browser to save.
  *
  * A plain link cannot carry the bearer token, and the API answers 401
