@@ -478,7 +478,14 @@
     "verifyCode": "Vérifier le code",
     "demoNotice": "Environnement de test : les comptes créés ici sont réels et validés par un conseiller ANPE.",
     "activationCodeValidity": "Code à usage unique, valable {days} jours.",
-    "rccmPlaceholder": "NI-NIA-2026-B-1234"
+    "rccmPlaceholder": "NI-NIA-2026-B-1234",
+    "verifyEmailTitle": "Confirmation de votre adresse",
+    "verifyEmailDone": "Votre adresse e-mail est confirmée. Votre dossier est transmis à un conseiller de l'ANPE, qui validera votre compte.",
+    "verifyEmailFailed": "Ce lien est invalide ou a expiré. Demandez-en un nouveau pour confirmer votre adresse.",
+    "verifyEmailMissing": "Ce lien est incomplet. Ouvrez-le directement depuis l'e-mail que nous vous avons envoyé.",
+    "verifyEmailResend": "Renvoyer le lien",
+    "verifyEmailResent": "Un nouveau lien vient de vous être envoyé.",
+    "registerCheckEmail": "Un e-mail de confirmation vient de vous être envoyé. Confirmez votre adresse pour que votre dossier soit transmis à un conseiller."
   },
   "publicPages": {
     "employersTitle": "Espace Employeurs",

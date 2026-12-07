@@ -128,7 +128,7 @@ function SubmittedNotice() {
       role="status"
       className="rounded-lg bg-status-success-subtle px-3 py-2.5 text-sm text-status-success"
     >
-      {t("demoNotice")}
+      {t("registerCheckEmail")}
     </p>
   );
 }

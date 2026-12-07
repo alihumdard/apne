@@ -56,6 +56,14 @@ export const authService = {
   register: (body: RegisterBody) =>
     apiPost<Resource<AuthUser>>("/auth/register", body),
 
+  /** §6.1 — confirms a self-registered address from the emailed link. */
+  verifyEmail: (body: { email: string; token: string }) =>
+    apiPost<Resource<{ confirme: boolean }>>("/auth/verify-email", body),
+
+  /** Sends the confirmation link again, for a message lost or expired. */
+  resendVerification: (body: { email: string }) =>
+    apiPost<Resource<{ envoye: boolean }>>("/auth/resend-verification", body),
+
   /** Spends a single-use code and sets the account's password. */
   activate: (body: ActivateBody) =>
     apiPost<Resource<AuthSession>>("/auth/activate", body),
