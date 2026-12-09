@@ -5,8 +5,6 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
-  ChevronLeft,
-  ChevronRight,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
@@ -24,6 +22,7 @@ import {
 } from "@/components/ui/table";
 import type { ListParams, Paginated } from "@/lib/api/types";
 import { parseSort } from "@/lib/api/types";
+import { Pagination } from "@/components/shared/Pagination";
 import { cn } from "@/lib/utils";
 
 export type Column<T> = {
@@ -207,41 +206,15 @@ export function DataTable<T>({
         />
       ) : null}
 
-      {meta && meta.total > 0 ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle px-4 py-3">
-          <p className="text-xs text-muted-foreground">
-            {t("table.showing", {
-              from: meta.from ?? 0,
-              to: meta.to ?? 0,
-              total: meta.total,
-            })}
-          </p>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              disabled={page <= 1}
-              onClick={() => onParamsChange({ page: page - 1 })}
-              aria-label={t("table.previousPage")}
-            >
-              <ChevronLeft aria-hidden="true" />
-              {t("common.previous")}
-            </Button>
-            <span className="text-xs font-semibold text-foreground">
-              {t("table.page", { page, last: lastPage })}
-            </span>
-            <Button
-              variant="ghost"
-              size="sm"
-              disabled={page >= lastPage}
-              onClick={() => onParamsChange({ page: page + 1 })}
-              aria-label={t("table.nextPage")}
-            >
-              {t("common.next")}
-              <ChevronRight aria-hidden="true" />
-            </Button>
-          </div>
-        </div>
+      {meta ? (
+        <Pagination
+          page={page}
+          lastPage={lastPage}
+          from={meta.from ?? 0}
+          to={meta.to ?? 0}
+          total={meta.total}
+          onPageChange={(next) => onParamsChange({ page: next })}
+        />
       ) : null}
     </div>
   );

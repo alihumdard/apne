@@ -61,7 +61,9 @@
     "previousPage": "Page précédente",
     "nextPage": "Page suivante",
     "sortAscending": "Trier par ordre croissant",
-    "sortDescending": "Trier par ordre décroissant"
+    "sortDescending": "Trier par ordre décroissant",
+    "pagination": "Pagination",
+    "goToPage": "Aller à la page {page}"
   },
   "nav": {
     "public": {

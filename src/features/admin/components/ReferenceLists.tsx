@@ -2,8 +2,6 @@
 
 import {
   Check,
-  ChevronLeft,
-  ChevronRight,
   Pencil,
   Plus,
   Trash2,
@@ -14,6 +12,7 @@ import { useState } from "react";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { Badge } from "@/components/ui/badge";
+import { Pagination } from "@/components/shared/Pagination";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -295,44 +294,14 @@ function ReferenceTable({ list }: { list: ReferenceList }) {
           </TableBody>
         </Table>
 
-        {/* Worded and laid out as DataTable's own footer, so a list here
-            pages the same way every other list screen does. */}
-        {rows.length > 0 ? (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle px-4 py-3">
-            <p className="text-xs text-muted-foreground">
-              {t("table.showing", {
-                from: (current - 1) * PER_PAGE + 1,
-                to: Math.min(current * PER_PAGE, rows.length),
-                total: rows.length,
-              })}
-            </p>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="ghost"
-                size="sm"
-                disabled={current <= 1}
-                onClick={() => setPage(current - 1)}
-                aria-label={t("table.previousPage")}
-              >
-                <ChevronLeft aria-hidden="true" />
-                {t("common.previous")}
-              </Button>
-              <span className="text-xs font-semibold text-foreground">
-                {t("table.page", { page: current, last: pageCount })}
-              </span>
-              <Button
-                variant="ghost"
-                size="sm"
-                disabled={current >= pageCount}
-                onClick={() => setPage(current + 1)}
-                aria-label={t("table.nextPage")}
-              >
-                {t("common.next")}
-                <ChevronRight aria-hidden="true" />
-              </Button>
-            </div>
-          </div>
-        ) : null}
+        <Pagination
+          page={current}
+          lastPage={pageCount}
+          from={(current - 1) * PER_PAGE + 1}
+          to={Math.min(current * PER_PAGE, rows.length)}
+          total={rows.length}
+          onPageChange={setPage}
+        />
       </CardContent>
 
       <ConfirmDialog
