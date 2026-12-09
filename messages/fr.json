@@ -873,7 +873,10 @@
     "addSkill": "Ajouter une compétence",
     "cvEmpty": "Aucun élément pour le moment.",
     "cvSaveFailed": "L'enregistrement a échoué. Vérifiez les champs et réessayez.",
-    "downloadCvFailed": "Le téléchargement du CV a échoué. Réessayez dans un instant."
+    "downloadCvFailed": "Le téléchargement du CV a échoué. Réessayez dans un instant.",
+    "confirmDeleteDocument": "Supprimer ce document ?",
+    "confirmDeleteDocumentHint": "Le fichier sera définitivement retiré de votre dossier. Vous pourrez en déposer un nouveau.",
+    "confirmDeleteCvEntry": "Supprimer cet élément de votre CV ?"
   },
   "employer": {
     "dashboardTitle": "Tableau de bord",
@@ -1167,7 +1170,9 @@
       "skills": "Compétences",
       "qualification-levels": "Niveaux de diplôme",
       "contract-types": "Types de contrat"
-    }
+    },
+    "confirmDeleteReference": "Supprimer cette entrée ?",
+    "confirmDeleteReferenceHint": "Elle disparaîtra des filtres et des formulaires de la plateforme."
   },
   "permissions": {
     "gerer_comptes_agents": "Gérer les comptes agents",

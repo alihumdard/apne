@@ -4,6 +4,7 @@ import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -58,6 +59,7 @@ export function CvSectionEditor<S extends CvSection>({
   const [open, setOpen] = useState<string | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
   const [failed, setFailed] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<string | null>(null);
 
   const start = (entry?: Entry) => {
     setFailed(false);
@@ -229,7 +231,7 @@ export function CvSectionEditor<S extends CvSection>({
                   aria-label={t("common.delete")}
                   className="text-status-danger"
                   disabled={remove.isPending}
-                  onClick={() => remove.mutate(entry.id)}
+                  onClick={() => setPendingDelete(entry.id)}
                 >
                   <Trash2 className="size-4" aria-hidden="true" />
                 </Button>
@@ -242,6 +244,19 @@ export function CvSectionEditor<S extends CvSection>({
       {entries.length === 0 && open !== "new" ? (
         <p className="text-sm text-muted-foreground">{t("seeker.cvEmpty")}</p>
       ) : null}
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title={t("seeker.confirmDeleteCvEntry")}
+        busy={remove.isPending}
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          if (!pendingDelete) return;
+          remove.mutate(pendingDelete, {
+            onSettled: () => setPendingDelete(null),
+          });
+        }}
+      />
     </div>
   );
 }

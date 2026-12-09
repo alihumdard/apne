@@ -4,6 +4,7 @@ import { Check, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -65,6 +66,7 @@ function ReferenceTable({ list }: { list: ReferenceList }) {
   const [open, setOpen] = useState<string | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<string | null>(null);
 
   const rows = query.data?.data ?? [];
 
@@ -263,7 +265,7 @@ function ReferenceTable({ list }: { list: ReferenceList }) {
                             ? t("admin.referenceInUse")
                             : undefined
                         }
-                        onClick={() => remove.mutate(entry.id)}
+                        onClick={() => setPendingDelete(entry.id)}
                       >
                         <Trash2 className="size-4" aria-hidden="true" />
                       </Button>
@@ -275,6 +277,20 @@ function ReferenceTable({ list }: { list: ReferenceList }) {
           </TableBody>
         </Table>
       </CardContent>
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title={t("admin.confirmDeleteReference")}
+        description={t("admin.confirmDeleteReferenceHint")}
+        busy={remove.isPending}
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          if (!pendingDelete) return;
+          remove.mutate(pendingDelete, {
+            onSettled: () => setPendingDelete(null),
+          });
+        }}
+      />
     </Card>
   );
 }

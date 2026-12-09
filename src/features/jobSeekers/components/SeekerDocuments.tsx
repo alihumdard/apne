@@ -4,6 +4,7 @@ import { Check, Download, FileText, Trash2, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { FileUpload } from "@/components/shared/FileUpload";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Button } from "@/components/ui/button";
@@ -49,6 +50,8 @@ export function SeekerDocuments() {
 
   const [type, setType] = useState<string>(REQUIRED_DOCUMENTS[0]);
   const [error, setError] = useState<string | null>(null);
+  // The document awaiting confirmation; null while nothing is being removed.
+  const [pendingDelete, setPendingDelete] = useState<string | null>(null);
 
   const documents = data?.data ?? [];
   const providedTypes = new Set(documents.map((document) => document.type));
@@ -210,7 +213,7 @@ export function SeekerDocuments() {
                           aria-label={t("common.delete")}
                           className="text-status-danger"
                           disabled={remove.isPending}
-                          onClick={() => remove.mutate(document.id)}
+                          onClick={() => setPendingDelete(document.id)}
                         >
                           <Trash2 className="size-4" aria-hidden="true" />
                         </Button>
@@ -234,6 +237,20 @@ export function SeekerDocuments() {
         </Card>
 
       <IssuedDocuments />
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title={t("seeker.confirmDeleteDocument")}
+        description={t("seeker.confirmDeleteDocumentHint")}
+        busy={remove.isPending}
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          if (!pendingDelete) return;
+          remove.mutate(pendingDelete, {
+            onSettled: () => setPendingDelete(null),
+          });
+        }}
+      />
 
     </div>
   );
