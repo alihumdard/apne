@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { ExternalLink, Globe, LogOut } from "lucide-react";
+import { ChevronDown, ExternalLink, Globe, LogOut } from "lucide-react";
 
 import { useLogout } from "@/features/auth/hooks";
 import { useSession } from "@/features/auth/session-provider";
@@ -48,6 +49,10 @@ export function AppSidebar({
   const allowed = visibleNav(NAV_SETS[navKey](), session.role);
   const activeHref = activeNavHref(allowed, pathname);
 
+  // A section opens on its own once the reader is inside it, and can then
+  // be closed again; null means "follow the address".
+  const [toggled, setToggled] = useState<string | null>(null);
+
   return (
     <div
       className={cn(
@@ -85,12 +90,79 @@ export function AppSidebar({
         <ul className="space-y-1">
           {allowed.map((item) => {
             const Icon = item.icon;
-            const isActive = item.href === activeHref;
-            // A section opens once the reader is inside it, rather than
-            // needing a click of its own to reveal where they already are.
             const section = item.href.split("/").slice(0, 3).join("/");
-            const isOpen =
-              item.children !== undefined && pathname.startsWith(`${section}/`);
+            const inSection =
+              item.children !== undefined &&
+              (pathname === item.href || pathname.startsWith(`${section}/`));
+
+            // Inside the section it starts open; a click then closes or
+            // reopens it, so the reader is not stuck with it either way.
+            const isOpen = toggled === null ? inSection : toggled === item.href;
+
+            // The parent is never shown as the current page when one of its
+            // own screens is: two highlights would claim to be where you are.
+            const isActive = item.children
+              ? false
+              : item.href === activeHref;
+
+            const rowClass = cn(
+              "flex h-11 w-full items-center gap-3 rounded-lg px-3 text-sm transition-colors",
+              "focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none",
+              isActive || (item.children && inSection && !isOpen)
+                ? "bg-sidebar-active font-bold text-accent-foreground"
+                : "text-sidebar-foreground/90 hover:bg-sidebar-foreground/10",
+            );
+
+            if (item.children) {
+              return (
+                <li key={item.href}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setToggled(isOpen ? "" : item.href)}
+                    className={rowClass}
+                  >
+                    <Icon className="size-5 shrink-0" aria-hidden="true" />
+                    <span className="flex-1 truncate text-left">
+                      {t(item.labelKey)}
+                    </span>
+                    <ChevronDown
+                      className={cn(
+                        "size-4 shrink-0 transition-transform",
+                        isOpen && "rotate-180",
+                      )}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {isOpen ? (
+                    <ul className="mt-1 ml-[1.65rem] space-y-0.5 border-l border-sidebar-foreground/25 pl-2">
+                      {item.children.map((child) => {
+                        const childActive = pathname === child.href;
+                        return (
+                          <li key={child.href}>
+                            <Link
+                              href={child.href}
+                              onClick={onNavigate}
+                              aria-current={childActive ? "page" : undefined}
+                              className={cn(
+                                "flex min-h-9 items-center rounded-md px-3 py-1.5 text-[13px] leading-5 transition-colors",
+                                "focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none",
+                                childActive
+                                  ? "bg-sidebar-active font-bold text-accent-foreground"
+                                  : "text-sidebar-foreground/70 hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground",
+                              )}
+                            >
+                              {t(child.labelKey)}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : null}
+                </li>
+              );
+            }
 
             return (
               <li key={item.href}>
@@ -98,43 +170,11 @@ export function AppSidebar({
                   href={item.href}
                   onClick={onNavigate}
                   aria-current={isActive ? "page" : undefined}
-                  className={cn(
-                    "flex h-11 items-center gap-3 rounded-lg px-3 text-sm transition-colors",
-                    "focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none",
-                    isActive
-                      ? "bg-sidebar-active font-bold text-accent-foreground"
-                      : "text-sidebar-foreground/90 hover:bg-sidebar-foreground/10",
-                  )}
+                  className={rowClass}
                 >
                   <Icon className="size-5 shrink-0" aria-hidden="true" />
                   <span className="truncate">{t(item.labelKey)}</span>
                 </Link>
-
-                {isOpen && item.children ? (
-                  <ul className="mt-1 ml-5 space-y-0.5 border-l border-sidebar-foreground/20 pl-3">
-                    {item.children.map((child) => {
-                      const childActive = pathname === child.href;
-                      return (
-                        <li key={child.href}>
-                          <Link
-                            href={child.href}
-                            onClick={onNavigate}
-                            aria-current={childActive ? "page" : undefined}
-                            className={cn(
-                              "flex min-h-9 items-center rounded-lg px-3 py-1.5 text-[13px] leading-5 transition-colors",
-                              "focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none",
-                              childActive
-                                ? "bg-sidebar-foreground/15 font-bold text-accent-foreground"
-                                : "text-sidebar-foreground/75 hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground",
-                            )}
-                          >
-                            {t(child.labelKey)}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                ) : null}
               </li>
             );
           })}
