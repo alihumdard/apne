@@ -128,15 +128,26 @@ export function AppSidebar({
                     </span>
                     <ChevronDown
                       className={cn(
-                        "size-4 shrink-0 transition-transform",
+                        "size-4 shrink-0 transition-transform duration-200 ease-out motion-reduce:transition-none",
                         isOpen && "rotate-180",
                       )}
                       aria-hidden="true"
                     />
                   </button>
 
-                  {isOpen ? (
-                    <ul className="mt-1 ml-[1.65rem] space-y-0.5 border-l border-sidebar-foreground/25 pl-2">
+                  {/* Height cannot be transitioned from auto, so the list
+                      sits in a grid row that animates between 0fr and 1fr
+                      and the content keeps its natural height. */}
+                  <div
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none",
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0",
+                    )}
+                  >
+                    <div className="overflow-hidden">
+                      <ul className="mt-1 ml-[1.65rem] space-y-0.5 border-l border-sidebar-foreground/25 pl-2">
                       {item.children.map((child) => {
                         const childActive = pathname === child.href;
                         return (
@@ -144,6 +155,11 @@ export function AppSidebar({
                             <Link
                               href={child.href}
                               onClick={onNavigate}
+                              // Skipped by keyboard and screen readers while
+                              // the section is closed, since it is still in
+                              // the document rather than unmounted.
+                              tabIndex={isOpen ? undefined : -1}
+                              aria-hidden={isOpen ? undefined : true}
                               aria-current={childActive ? "page" : undefined}
                               className={cn(
                                 "flex min-h-9 items-center rounded-md px-3 py-1.5 text-[13px] leading-5 transition-colors",
@@ -158,8 +174,9 @@ export function AppSidebar({
                           </li>
                         );
                       })}
-                    </ul>
-                  ) : null}
+                      </ul>
+                    </div>
+                  </div>
                 </li>
               );
             }
