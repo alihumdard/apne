@@ -22,6 +22,7 @@ import { CvSectionEditor } from "@/features/jobSeekers/components/CvSectionEdito
 import { useCurrentJobSeeker } from "@/features/jobSeekers/hooks";
 import { jobSeekersService } from "@/services/jobSeekers";
 import { formatDate } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { LANGUAGE_LEVELS, SKILL_LEVELS } from "@/types/jobSeekers";
 
 /** S08 — profile and CV, with a live preview of the generated CV. */
@@ -58,14 +59,31 @@ export function SeekerProfile() {
               {[
                 { label: t("seeker.fullName"), value: `${seeker.prenom} ${seeker.nom}` },
                 { label: "NIN", value: seeker.nin },
-                { label: t("common.email"), value: seeker.email },
-                { label: t("common.phone"), value: seeker.telephone },
+                // Capitalised only where the value is a bare code. An
+                // address is written as its holder wrote it, and a
+                // translated label already reads as a sentence.
+                { label: t("common.email"), value: seeker.email, raw: true },
+                { label: t("common.phone"), value: seeker.telephone, raw: true },
                 { label: t("common.region"), value: seeker.region_code },
-                { label: t("seeker.availability"), value: seeker.disponibilite },
+                {
+                  label: t("seeker.availability"),
+                  // Stored as a code; the screen showed it raw, so a
+                  // profile read "Sous_1_mois" where the PDF read
+                  // "Sous 1 mois".
+                  value: seeker.disponibilite
+                    ? t(`availabilityLevels.${seeker.disponibilite}`)
+                    : null,
+                  raw: true,
+                },
               ].map((row) => (
                 <div key={row.label}>
                   <dt className="text-xs text-muted-foreground">{row.label}</dt>
-                  <dd className="font-semibold text-primary-dark capitalize">
+                  <dd
+                    className={cn(
+                      "font-semibold text-primary-dark",
+                      !row.raw && "capitalize",
+                    )}
+                  >
                     {row.value}
                   </dd>
                 </div>

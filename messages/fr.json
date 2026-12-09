@@ -1290,5 +1290,10 @@
     "helpTitle": "Besoin d'assistance ?",
     "helpText": "Nos conseillers sont à votre écoute pour vous guider et vous orienter vers le service approprié.",
     "helpCta": "Nous contacter"
+  },
+  "availabilityLevels": {
+    "immediate": "Immédiate",
+    "sous_1_mois": "Sous 1 mois",
+    "sous_3_mois": "Sous 3 mois"
   }
 }
