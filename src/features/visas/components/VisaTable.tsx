@@ -83,8 +83,14 @@ export function VisaTable({
     {
       key: "etape",
       header: t("visaFile.currentStatus"),
+      // A finished file has no step left to be at, and asking for the name
+      // of one printed the lookup key itself: "visa.steps.null".
       cell: (visa) => (
-        <span className="text-sm">{t(`visa.steps.${visa.etape_courante}`)}</span>
+        <span className="text-sm">
+          {visa.etape_courante
+            ? t(`visa.steps.${visa.etape_courante}`)
+            : t("visaFile.noCurrentStep")}
+        </span>
       ),
     },
     {

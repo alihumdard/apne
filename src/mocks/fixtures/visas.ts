@@ -132,7 +132,7 @@ function buildVisas(): VisaApplication[] {
 
     const statut: VisaStatus =
       currentIndex === VISA_STEPS.length - 1
-        ? "approuve"
+        ? "accorde"
         : chance(rng, 0.12)
           ? "rejete"
           : chance(rng, 0.1)

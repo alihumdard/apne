@@ -162,7 +162,7 @@
     },
     "visa": {
       "en_cours": "En cours",
-      "approuve": "Approuvé",
+      "accorde": "Accordé",
       "rejete": "Rejeté",
       "complements_requis": "Compléments requis"
     },
@@ -992,7 +992,8 @@
     "submit": "Soumettre la demande",
     "noFiles": "Aucun dossier de visa",
     "noFilesHint": "Vous n'avez pas encore déposé de demande de visa de travail.",
-    "submitted": "Votre demande a été enregistrée. Vous pouvez suivre son avancement depuis la liste de vos demandes."
+    "submitted": "Votre demande a été enregistrée. Vous pouvez suivre son avancement depuis la liste de vos demandes.",
+    "noCurrentStep": "Circuit terminé"
   },
   "staff": {
     "dashboardTitle": "Vue d'ensemble de la plateforme ANPE",

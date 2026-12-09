@@ -102,7 +102,9 @@ export const CARD_STATUS_META: Record<CardStatus, StatusMeta> = {
 /** Work-visa file state. */
 export const VISA_STATUSES = [
   "en_cours",
-  "approuve",
+  // The API's own word. It read "approuve" here, which matched nothing
+  // the server sends, so a granted file showed an empty badge.
+  "accorde",
   "rejete",
   "complements_requis",
 ] as const;
@@ -110,7 +112,7 @@ export type VisaStatus = (typeof VISA_STATUSES)[number];
 
 export const VISA_STATUS_META: Record<VisaStatus, StatusMeta> = {
   en_cours: { tone: "pending", labelKey: "status.visa.en_cours" },
-  approuve: { tone: "success", labelKey: "status.visa.approuve" },
+  accorde: { tone: "success", labelKey: "status.visa.accorde" },
   rejete: { tone: "danger", labelKey: "status.visa.rejete" },
   complements_requis: {
     tone: "info",
