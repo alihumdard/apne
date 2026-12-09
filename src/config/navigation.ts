@@ -24,6 +24,13 @@ export type NavItem = {
   icon: LucideIcon;
   /** Roles allowed to see this entry. */
   roles: readonly Role[];
+  /**
+   * Sub-entries, shown indented under the parent when it is the open
+   * section. A section whose screens have no other way in belongs here
+   * rather than behind a row of tabs that scrolls its last one out of
+   * sight.
+   */
+  children?: readonly { href: string; labelKey: string }[];
 };
 
 /**
@@ -212,6 +219,14 @@ export const staffNav: readonly NavItem[] = [
     labelKey: "nav.staff.administration",
     icon: ShieldCheck,
     roles: ["administrateur"],
+    children: [
+      { href: "/espace/administration/utilisateurs", labelKey: "admin.usersTitle" },
+      { href: "/espace/administration/roles", labelKey: "admin.permissionMatrix" },
+      { href: "/espace/administration/referentiels", labelKey: "admin.referenceTitle" },
+      { href: "/espace/administration/matching", labelKey: "admin.matchingTitle" },
+      { href: "/espace/administration/circuit-visas", labelKey: "admin.circuitTitle" },
+      { href: "/espace/administration/journal", labelKey: "admin.auditTitle" },
+    ],
   },
 ];
 

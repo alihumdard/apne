@@ -86,6 +86,12 @@ export function AppSidebar({
           {allowed.map((item) => {
             const Icon = item.icon;
             const isActive = item.href === activeHref;
+            // A section opens once the reader is inside it, rather than
+            // needing a click of its own to reveal where they already are.
+            const section = item.href.split("/").slice(0, 3).join("/");
+            const isOpen =
+              item.children !== undefined && pathname.startsWith(`${section}/`);
+
             return (
               <li key={item.href}>
                 <Link
@@ -103,6 +109,32 @@ export function AppSidebar({
                   <Icon className="size-5 shrink-0" aria-hidden="true" />
                   <span className="truncate">{t(item.labelKey)}</span>
                 </Link>
+
+                {isOpen && item.children ? (
+                  <ul className="mt-1 ml-5 space-y-0.5 border-l border-sidebar-foreground/20 pl-3">
+                    {item.children.map((child) => {
+                      const childActive = pathname === child.href;
+                      return (
+                        <li key={child.href}>
+                          <Link
+                            href={child.href}
+                            onClick={onNavigate}
+                            aria-current={childActive ? "page" : undefined}
+                            className={cn(
+                              "flex min-h-9 items-center rounded-lg px-3 py-1.5 text-[13px] leading-5 transition-colors",
+                              "focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none",
+                              childActive
+                                ? "bg-sidebar-foreground/15 font-bold text-accent-foreground"
+                                : "text-sidebar-foreground/75 hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground",
+                            )}
+                          >
+                            {t(child.labelKey)}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : null}
               </li>
             );
           })}
