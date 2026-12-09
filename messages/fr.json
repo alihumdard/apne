@@ -451,7 +451,7 @@
     "confirmPassword": "Confirmer le mot de passe",
     "acceptTerms": "J'accepte les conditions générales d'utilisation",
     "submitRegister": "Créer mon compte",
-    "validationNotice": "Votre compte sera validé par un conseiller ANPE",
+    "validationNotice": "Vous recevrez un e-mail pour confirmer votre adresse. Votre compte sera ensuite validé par un conseiller ANPE.",
     "alreadyHaveAccount": "Vous avez déjà un compte ?",
     "companyName": "Raison sociale",
     "companyNamePlaceholder": "Nom de l'entreprise",

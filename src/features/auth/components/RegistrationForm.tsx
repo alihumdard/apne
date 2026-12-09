@@ -110,12 +110,17 @@ export function RegistrationForm() {
   );
 }
 
-/** Notice that an ANPE counsellor validates the account (architecture §6.1). */
+/**
+ * What happens after the form is sent (§6.1).
+ *
+ * Both steps, not just the second: the visitor confirms their address
+ * first, and only then does a counsellor see the file.
+ */
 function ValidationNotice() {
   const t = useTranslations("auth");
   return (
-    <p className="flex items-start gap-2 rounded-lg bg-status-info-subtle px-3 py-2.5 text-sm text-status-info">
-      <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+    <p className="flex items-start gap-2 rounded-lg bg-status-info-subtle px-3 py-2.5 text-sm leading-6 text-status-info">
+      <Info className="mt-1 size-4 shrink-0" aria-hidden="true" />
       {t("validationNotice")}
     </p>
   );
