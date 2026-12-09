@@ -65,8 +65,11 @@ export function SeekerDocuments() {
   };
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <div className="space-y-5">
+    <div className="space-y-5">
+      {/* Only the upload form is paired with the checklist beside it. The
+          tables below span the width: the checklist is short, and keeping
+          them in its column left them narrow against empty space. */}
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Card>
           <CardHeader>
             <CardTitle>{t("seeker.addDocument")}</CardTitle>
@@ -106,13 +109,57 @@ export function SeekerDocuments() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="h-fit">
           <CardHeader>
-            <CardTitle>
-              <FileText className="size-4" aria-hidden="true" />
-              {t("seeker.myDocuments", { count: documents.length })}
-            </CardTitle>
+            <CardTitle>{t("seeker.requiredDocuments")}</CardTitle>
           </CardHeader>
+          <CardContent className="space-y-3">
+            <p className="text-xs text-muted-foreground">
+              {t("seeker.requiredHint")}
+            </p>
+            <ul className="space-y-2">
+              {REQUIRED_DOCUMENTS.map((required) => {
+                const provided = providedTypes.has(required);
+                return (
+                  <li
+                    key={required}
+                    className="flex items-center justify-between gap-2 rounded-lg border border-border-subtle px-3 py-2"
+                  >
+                    <span className="flex min-w-0 items-center gap-2 text-sm">
+                      {provided ? (
+                        <Check
+                          className="size-4 shrink-0 text-status-success"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <TriangleAlert
+                          className="size-4 shrink-0 text-status-pending"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="truncate">
+                        {t(`documentTypes.${required}`)}
+                      </span>
+                    </span>
+                    <StatusBadge
+                      kind="document"
+                      status={provided ? "verifie" : "a_fournir"}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          </CardContent>
+        </Card>
+        </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            <FileText className="size-4" aria-hidden="true" />
+            {t("seeker.myDocuments", { count: documents.length })}
+          </CardTitle>
+        </CardHeader>
           <CardContent className="p-0">
             <Table>
               <TableHeader>
@@ -186,51 +233,8 @@ export function SeekerDocuments() {
           </CardContent>
         </Card>
 
-        <IssuedDocuments />
-      </div>
+      <IssuedDocuments />
 
-      <Card className="h-fit">
-        <CardHeader>
-          <CardTitle>{t("seeker.requiredDocuments")}</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <p className="text-xs text-muted-foreground">
-            {t("seeker.requiredHint")}
-          </p>
-          <ul className="space-y-2">
-            {REQUIRED_DOCUMENTS.map((required) => {
-              const provided = providedTypes.has(required);
-              return (
-                <li
-                  key={required}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-border-subtle px-3 py-2"
-                >
-                  <span className="flex min-w-0 items-center gap-2 text-sm">
-                    {provided ? (
-                      <Check
-                        className="size-4 shrink-0 text-status-success"
-                        aria-hidden="true"
-                      />
-                    ) : (
-                      <TriangleAlert
-                        className="size-4 shrink-0 text-status-pending"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span className="truncate">
-                      {t(`documentTypes.${required}`)}
-                    </span>
-                  </span>
-                  <StatusBadge
-                    kind="document"
-                    status={provided ? "verifie" : "a_fournir"}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        </CardContent>
-      </Card>
     </div>
   );
 }
