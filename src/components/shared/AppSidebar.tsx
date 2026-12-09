@@ -99,10 +99,11 @@ export function AppSidebar({
             // reopens it, so the reader is not stuck with it either way.
             const isOpen = toggled === null ? inSection : toggled === item.href;
 
-            // The parent is never shown as the current page when one of its
-            // own screens is: two highlights would claim to be where you are.
+            // A parent is current only when its own screen is open and the
+            // list is folded away; with the list showing, the child row
+            // carries the highlight and two would claim the same place.
             const isActive = item.children
-              ? false
+              ? pathname === item.href && !isOpen
               : item.href === activeHref;
 
             const rowClass = cn(
@@ -116,34 +117,46 @@ export function AppSidebar({
             if (item.children) {
               return (
                 <li key={item.href}>
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setToggled(isOpen ? "" : item.href)}
-                    className={rowClass}
-                  >
-                    <Icon className="size-5 shrink-0" aria-hidden="true" />
-                    <span className="flex-1 truncate text-left">
-                      {t(item.labelKey)}
-                    </span>
-                    <ChevronDown
-                      className={cn(
-                        "size-4 shrink-0 transition-transform duration-200 ease-out motion-reduce:transition-none",
-                        isOpen && "rotate-180",
-                      )}
-                      aria-hidden="true"
-                    />
-                  </button>
+                  {/* The row still opens its own screen; only the chevron
+                      folds the section, so reaching the section and
+                      browsing it are not the same click. */}
+                  <div className={cn(rowClass, "gap-0 pr-1")}>
+                    <Link
+                      href={item.href}
+                      onClick={onNavigate}
+                      className="flex min-w-0 flex-1 items-center gap-3 rounded-lg focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none"
+                    >
+                      <Icon className="size-5 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{t(item.labelKey)}</span>
+                    </Link>
+
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-label={t(item.labelKey)}
+                      onClick={() => setToggled(isOpen ? "" : item.href)}
+                      className="ml-1 flex size-7 shrink-0 items-center justify-center rounded-md hover:bg-sidebar-foreground/15 focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none"
+                    >
+                      <ChevronDown
+                        className={cn(
+                          "size-4 transition-transform duration-300 ease-in-out motion-reduce:transition-none",
+                          isOpen && "rotate-180",
+                        )}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
 
                   {/* Height cannot be transitioned from auto, so the list
                       sits in a grid row that animates between 0fr and 1fr
                       and the content keeps its natural height. */}
                   <div
                     className={cn(
-                      "grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none",
-                      isOpen
-                        ? "grid-rows-[1fr] opacity-100"
-                        : "grid-rows-[0fr] opacity-0",
+                      // Only the row is animated. Fading at the same time
+                      // emptied the panel before it had finished folding,
+                      // which read as a jump rather than a close.
+                      "grid transition-[grid-template-rows] duration-300 ease-in-out motion-reduce:transition-none",
+                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
                     )}
                   >
                     <div className="overflow-hidden">
