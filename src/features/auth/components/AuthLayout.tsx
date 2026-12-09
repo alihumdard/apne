@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { Container } from "@/components/shared/Container";
 import { siteSettings } from "@/config/settings";
+import { cn } from "@/lib/utils";
 
 /**
  * Split layout used by S04/S05/S06: an ANPE panel on the left, the form on
@@ -13,9 +14,17 @@ import { siteSettings } from "@/config/settings";
 export async function AuthLayout({
   title,
   children,
+  compact = false,
 }: {
   title: string;
   children: ReactNode;
+  /**
+   * For the short screens — a confirmation, a message — whose content is
+   * a few lines. The panel beside them is tall enough for a whole
+   * registration form, and the grid matches their heights, so without
+   * this they end in a half-page of empty card.
+   */
+  compact?: boolean;
 }) {
   const t = await getTranslations("auth");
 
@@ -23,7 +32,12 @@ export async function AuthLayout({
     <section className="bg-canvas py-8">
       <Container>
         <div className="grid overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-sm lg:grid-cols-2">
-          <div className="relative hidden min-h-[560px] bg-primary-dark lg:block">
+          <div
+            className={cn(
+              "relative hidden bg-primary-dark lg:block",
+              compact ? "min-h-[22rem]" : "min-h-[560px]",
+            )}
+          >
             {/* anpe-hero-people.png is 524px wide, far short of this panel,
                 so it enlarged into a smear. The counsellors artwork is
                 1200px and holds up at this size. */}
@@ -77,7 +91,12 @@ export async function AuthLayout({
             </div>
           </div>
 
-          <div className="p-5 sm:p-8 lg:p-10">
+          <div
+            className={cn(
+              "p-5 sm:p-8 lg:p-10",
+              compact && "flex flex-col justify-center",
+            )}
+          >
             <h1 className="sr-only">{title}</h1>
             {children}
           </div>

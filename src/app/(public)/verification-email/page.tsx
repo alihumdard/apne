@@ -21,7 +21,7 @@ export default async function EmailVerificationPage() {
   const t = await getTranslations("auth");
 
   return (
-    <AuthLayout title={t("verifyEmailTitle")}>
+    <AuthLayout title={t("verifyEmailTitle")} compact>
       <Suspense fallback={<Skeleton className="h-48 rounded-xl" />}>
         <EmailVerification />
       </Suspense>
