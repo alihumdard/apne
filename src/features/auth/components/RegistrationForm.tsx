@@ -551,11 +551,13 @@ function PasswordRules<T extends { password: string }>({
   ];
 
   return (
-    <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+    // Laid out as chips that wrap: in two fixed columns each rule broke
+    // across two lines and the tick drifted to the middle of them.
+    <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5">
       {rules.map((rule) => (
         <li
           key={rule.label}
-          className={`flex items-center gap-1.5 text-xs ${
+          className={`flex items-center gap-1.5 text-xs whitespace-nowrap ${
             rule.ok ? "text-status-success" : "text-muted-foreground"
           }`}
         >
