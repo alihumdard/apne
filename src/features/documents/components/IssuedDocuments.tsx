@@ -1,7 +1,14 @@
 "use client";
 
-import { Download, FileText, Loader2 } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  FileText,
+  Loader2,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 import { EmptyState } from "@/components/shared/EmptyState";
 import { Button } from "@/components/ui/button";
@@ -27,12 +34,22 @@ import { formatDate } from "@/lib/format";
  * They were produced and stored but reachable from no screen: a PDF could
  * only be fetched by someone who already knew its reference.
  */
+/** Rows per page, matching the list screens built on DataTable. */
+const PER_PAGE = 12;
+
 export function IssuedDocuments() {
   const t = useTranslations();
   const { data, isPending } = useGeneratedDocuments();
   const download = useDownloadDocument();
 
+  const [page, setPage] = useState(1);
   const documents = data?.data ?? [];
+
+  // The agency keeps issuing documents against one file, so this list only
+  // ever grows: a card is issued again each time one is reprinted.
+  const pageCount = Math.max(1, Math.ceil(documents.length / PER_PAGE));
+  const current = Math.min(page, pageCount);
+  const visible = documents.slice((current - 1) * PER_PAGE, current * PER_PAGE);
 
   return (
     <Card className="min-w-0">
@@ -67,7 +84,7 @@ export function IssuedDocuments() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {documents.map((document) => {
+              {visible.map((document) => {
                 const key = `verification.docType_${document.type}`;
                 const busy =
                   download.isPending && download.variables === document.reference;
@@ -102,6 +119,44 @@ export function IssuedDocuments() {
             </TableBody>
           </Table>
         )}
+
+        {/* Worded and laid out as DataTable's own footer. */}
+        {documents.length > PER_PAGE ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle px-4 py-3">
+            <p className="text-xs text-muted-foreground">
+              {t("table.showing", {
+                from: (current - 1) * PER_PAGE + 1,
+                to: Math.min(current * PER_PAGE, documents.length),
+                total: documents.length,
+              })}
+            </p>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={current <= 1}
+                onClick={() => setPage(current - 1)}
+                aria-label={t("table.previousPage")}
+              >
+                <ChevronLeft aria-hidden="true" />
+                {t("common.previous")}
+              </Button>
+              <span className="text-xs font-semibold text-foreground">
+                {t("table.page", { page: current, last: pageCount })}
+              </span>
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={current >= pageCount}
+                onClick={() => setPage(current + 1)}
+                aria-label={t("table.nextPage")}
+              >
+                {t("common.next")}
+                <ChevronRight aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
+        ) : null}
       </CardContent>
     </Card>
   );

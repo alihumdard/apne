@@ -1,6 +1,14 @@
 "use client";
 
-import { Check, Pencil, Plus, Trash2, X } from "lucide-react";
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Pencil,
+  Plus,
+  Trash2,
+  X,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -32,6 +40,9 @@ import {
  * Each list is a tab rather than a page, because they are short, read the
  * same way and are edited in the same sitting.
  */
+/** Rows per page, matching the list screens built on DataTable. */
+const PER_PAGE = 12;
+
 export function ReferenceLists() {
   const t = useTranslations();
   const [list, setList] = useState<ReferenceList>(REFERENCE_LISTS[0]);
@@ -67,8 +78,15 @@ function ReferenceTable({ list }: { list: ReferenceList }) {
   const [values, setValues] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
 
   const rows = query.data?.data ?? [];
+
+  // The endpoint returns a whole list, which is short enough to hold but
+  // long enough to read badly: skills alone run to nearly forty rows.
+  const pageCount = Math.max(1, Math.ceil(rows.length / PER_PAGE));
+  const current = Math.min(page, pageCount);
+  const visible = rows.slice((current - 1) * PER_PAGE, current * PER_PAGE);
 
   // A skill is identified by its name; every other list carries a code,
   // and a qualification level is ordered as well.
@@ -219,7 +237,7 @@ function ReferenceTable({ list }: { list: ReferenceList }) {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {rows.map((entry) =>
+            {visible.map((entry) =>
               open === entry.id ? (
                 <TableRow key={entry.id}>
                   <TableCell colSpan={5}>{form}</TableCell>
@@ -276,6 +294,45 @@ function ReferenceTable({ list }: { list: ReferenceList }) {
             )}
           </TableBody>
         </Table>
+
+        {/* Worded and laid out as DataTable's own footer, so a list here
+            pages the same way every other list screen does. */}
+        {rows.length > 0 ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle px-4 py-3">
+            <p className="text-xs text-muted-foreground">
+              {t("table.showing", {
+                from: (current - 1) * PER_PAGE + 1,
+                to: Math.min(current * PER_PAGE, rows.length),
+                total: rows.length,
+              })}
+            </p>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={current <= 1}
+                onClick={() => setPage(current - 1)}
+                aria-label={t("table.previousPage")}
+              >
+                <ChevronLeft aria-hidden="true" />
+                {t("common.previous")}
+              </Button>
+              <span className="text-xs font-semibold text-foreground">
+                {t("table.page", { page: current, last: pageCount })}
+              </span>
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={current >= pageCount}
+                onClick={() => setPage(current + 1)}
+                aria-label={t("table.nextPage")}
+              >
+                {t("common.next")}
+                <ChevronRight aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
+        ) : null}
       </CardContent>
 
       <ConfirmDialog
