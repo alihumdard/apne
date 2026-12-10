@@ -3,7 +3,13 @@ import { getTranslations } from "next-intl/server";
 
 import { Container } from "@/components/shared/Container";
 
-/** Partner strip from the artwork. */
+/**
+ * The partners the agency works with.
+ *
+ * A row rather than a grid of cards: this names who stands behind the
+ * agency, and four cards gave each name a box of its own to sit in, which
+ * repeated the contact block directly below it.
+ */
 export async function HomePartners() {
   const t = await getTranslations("home");
 
@@ -15,36 +21,44 @@ export async function HomePartners() {
   ];
 
   return (
-    <section className="bg-canvas py-10 sm:py-12 lg:py-14">
+    <section className="bg-surface py-8 sm:py-9">
       <Container>
-        <div className="text-center">
-          <h2 className="text-xl font-extrabold text-primary-dark sm:text-2xl lg:text-3xl">
-            {t("partnersTitle")}
-          </h2>
-          <div
-            className="mx-auto mt-2 h-1 w-20 rounded-full bg-accent"
+        <div className="flex flex-col items-center gap-5 lg:flex-row lg:items-center lg:gap-10">
+          <div className="shrink-0 text-center lg:text-left">
+            <h2 className="text-lg font-extrabold text-primary-dark sm:text-xl">
+              {t("partnersTitle")}
+            </h2>
+            <div
+              className="mx-auto mt-2 h-1 w-14 rounded-full bg-accent lg:mx-0"
+              aria-hidden="true"
+            />
+          </div>
+
+          {/* A rule, not a card edge, separates the heading from the names. */}
+          <span
+            className="hidden h-12 w-px shrink-0 bg-border lg:block"
             aria-hidden="true"
           />
-        </div>
 
-        <ul className="mt-5 grid grid-cols-2 gap-2 sm:mt-7 sm:gap-4 lg:grid-cols-4">
-          {partners.map((partner) => {
-            const Icon = partner.icon;
-            return (
-              <li
-                key={partner.label}
-                className="flex h-full min-h-24 flex-col items-center justify-center gap-2.5 rounded-xl bg-surface px-3 py-4 text-center shadow-[0_1px_3px_rgba(0,0,0,0.06),0_8px_24px_-12px_rgba(0,0,0,0.12)] ring-1 ring-black/5 sm:min-h-28 sm:gap-3 sm:px-4 sm:py-5"
-              >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary-subtle text-primary sm:size-12">
-                  <Icon className="size-5 sm:size-6" strokeWidth={1.7} aria-hidden="true" />
-                </span>
-                <span className="text-[0.68rem] font-semibold leading-tight text-foreground sm:text-sm">
-                  {partner.label}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+          <ul className="grid w-full grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4 lg:gap-x-8">
+            {partners.map((partner) => {
+              const Icon = partner.icon;
+              return (
+                <li
+                  key={partner.label}
+                  className="flex flex-col items-center gap-2 text-center sm:flex-row sm:gap-3 sm:text-left"
+                >
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-subtle text-primary">
+                    <Icon className="size-5" strokeWidth={1.7} aria-hidden="true" />
+                  </span>
+                  <span className="text-xs leading-snug font-semibold text-foreground sm:text-[0.8rem]">
+                    {partner.label}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </Container>
     </section>
   );
