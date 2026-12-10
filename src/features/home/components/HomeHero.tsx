@@ -27,13 +27,14 @@ export async function HomeHero() {
               fill
               priority
               sizes="100vw"
-              // Anchored right so the couple stays in frame as the card
-              // narrows; the green half is what can afford to be lost.
-              className="object-cover object-right"
+              // The couple stands at about two thirds across, so a phone
+              // crop anchors there rather than at the right edge, which
+              // framed the building and the flag and cut them both out.
+              className="object-cover object-[68%_center] lg:object-right"
             />
             {/* Deepens the green behind the headline, which the band's own
                 panel cannot do once it is cropped. */}
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/60 to-transparent lg:from-primary/85 lg:via-primary/25" />
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 via-40% to-primary/25 to-85% lg:via-primary/35 lg:via-30% lg:to-transparent lg:to-70%" />
           </div>
 
           <Container className="relative py-10 sm:py-14 lg:py-20">
