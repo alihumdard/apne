@@ -9,6 +9,9 @@ import { Container } from "@/components/shared/Container";
  * A row rather than a grid of cards: this names who stands behind the
  * agency, and four cards gave each name a box of its own to sit in, which
  * repeated the contact block directly below it.
+ *
+ * It sits on the page's grey, so the white card beneath it reads as a
+ * card; on white the two ran together into one pale block.
  */
 export async function HomePartners() {
   const t = await getTranslations("home");
@@ -21,9 +24,11 @@ export async function HomePartners() {
   ];
 
   return (
-    <section className="bg-surface py-8 sm:py-9">
+    <section className="bg-canvas pt-10 pb-10 sm:pt-12 sm:pb-12">
       <Container>
-        <div className="flex flex-col items-center gap-5 lg:flex-row lg:items-center lg:gap-10">
+        {/* A rule along the foot closes the row, so the card below it
+            starts rather than continuing the same stretch of grey. */}
+        <div className="flex flex-col items-center gap-5 border-b border-border pb-10 sm:pb-12 lg:flex-row lg:items-center lg:gap-10">
           <div className="shrink-0 text-center lg:text-left">
             <h2 className="text-lg font-extrabold text-primary-dark sm:text-xl">
               {t("partnersTitle")}
