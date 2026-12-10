@@ -21,7 +21,10 @@ export async function HomeEmployers() {
   return (
     <section id="employers" className="scroll-mt-28 py-10 sm:py-12 lg:py-14">
       <Container>
-        <div className="grid items-center gap-6 rounded-2xl bg-primary px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[1fr_auto] lg:gap-12 lg:px-10">
+        {/* The action lines up with the heading rather than the middle of
+            the list: centred, it floated between two of the points with
+            nothing to align to. */}
+        <div className="grid gap-6 rounded-2xl bg-primary px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[1fr_auto] lg:items-start lg:gap-12 lg:px-10">
           <div>
             <h2 className="flex items-center gap-2.5 text-xl font-extrabold text-primary-foreground sm:text-2xl lg:text-[1.75rem]">
               <Building2 className="size-6 shrink-0 text-accent" aria-hidden="true" />
