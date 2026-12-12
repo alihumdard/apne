@@ -14,7 +14,7 @@ import {
   SearchX,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 import { EmptyState } from "@/components/shared/EmptyState";
 import { Button } from "@/components/ui/button";
@@ -56,6 +56,73 @@ const NEW_WITHIN_DAYS = 7;
  * The sidebar's checkboxes write the same URL parameters the top bar does,
  * so the two never disagree about what is being filtered.
  */
+type FilterGroupData = {
+  key: string;
+  label: string;
+  options: { value: string; label: string }[];
+};
+
+/** How many options a group shows before it offers the rest. */
+const VISIBLE_OPTIONS = 6;
+
+/**
+ * One filter group.
+ *
+ * Every option is reachable: the list was cut at five with nothing to
+ * open it, so three of Niger's eight regions, and half the sectors,
+ * could not be filtered on at all.
+ */
+function FilterGroup({
+  group,
+  selected,
+  onToggle,
+}: {
+  group: FilterGroupData;
+  selected: string | number | boolean | undefined;
+  onToggle: (value: string) => void;
+}) {
+  const t = useTranslations();
+  const [expanded, setExpanded] = useState(false);
+
+  const overflow = group.options.length - VISIBLE_OPTIONS;
+  const visible = expanded
+    ? group.options
+    : group.options.slice(0, VISIBLE_OPTIONS);
+
+  return (
+    <section>
+      <h3 className="font-bold text-primary-dark">{group.label}</h3>
+      <ul className="mt-2 space-y-1.5">
+        {visible.map((option) => (
+          <li key={option.value}>
+            <label className="flex cursor-pointer items-center gap-2.5 text-sm text-foreground/80">
+              <input
+                type="checkbox"
+                checked={selected === option.value}
+                onChange={() => onToggle(option.value)}
+                className="size-4 shrink-0 rounded border-border accent-primary"
+              />
+              {option.label}
+            </label>
+          </li>
+        ))}
+      </ul>
+
+      {overflow > 0 ? (
+        <button
+          type="button"
+          onClick={() => setExpanded((isOpen: boolean) => !isOpen)}
+          className="mt-2 text-xs font-semibold text-primary underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+        >
+          {expanded
+            ? t("offers.filterShowLess")
+            : t("offers.filterShowAll", { count: overflow })}
+        </button>
+      ) : null}
+    </section>
+  );
+}
+
 export function PublicOfferList() {
   const t = useTranslations();
   const { params, setParams, resetFilters } = useListParams({ per_page: 5 });
@@ -193,27 +260,12 @@ export function PublicOfferList() {
 
           <div className="mt-4 space-y-5">
             {groups.map((group) => (
-              <section key={group.key}>
-                <h3 className="font-bold text-primary-dark">{group.label}</h3>
-                <ul className="mt-2 space-y-1.5">
-                  {group.options.slice(0, 5).map((option) => {
-                    const checked = filter[group.key] === option.value;
-                    return (
-                      <li key={option.value}>
-                        <label className="flex cursor-pointer items-center gap-2.5 text-sm text-foreground/80">
-                          <input
-                            type="checkbox"
-                            checked={checked}
-                            onChange={() => toggleFilter(group.key, option.value)}
-                            className="size-4 shrink-0 rounded border-border accent-primary"
-                          />
-                          {option.label}
-                        </label>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
+              <FilterGroup
+                key={group.key}
+                group={group}
+                selected={filter[group.key]}
+                onToggle={(value) => toggleFilter(group.key, value)}
+              />
             ))}
           </div>
 

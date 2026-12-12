@@ -95,7 +95,7 @@ export async function PublicFooter() {
                 show it. The footer carried a different mark entirely.
                 It is drawn on white here, since the emblem's own
                 background would otherwise sit as a square on the green. */}
-            <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-surface p-1.5">
+            <span className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-surface p-1">
               <Image
                 src={siteSettings.logo.src}
                 alt=""

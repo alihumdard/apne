@@ -311,7 +311,9 @@
     "isNew": "Nouveau",
     "applyAction": "Postuler",
     "applyDone": "Candidature envoyée",
-    "applyAlready": "Déjà postulé"
+    "applyAlready": "Déjà postulé",
+    "filterShowAll": "Voir les {count} autres",
+    "filterShowLess": "Voir moins"
   },
   "footer": {
     "about": "À propos",
