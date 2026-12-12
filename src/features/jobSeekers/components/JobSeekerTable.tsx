@@ -5,12 +5,11 @@ import { useTranslations } from "next-intl";
 import { DataTable, type Column } from "@/components/shared/DataTable";
 import { FilterBar } from "@/components/shared/FilterBar";
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { REGIONS } from "@/config/roles";
 import { ACCOUNT_STATUSES } from "@/config/statuses";
 import { useJobSeekers } from "@/features/jobSeekers/hooks";
 import { formatDate } from "@/lib/format";
+import { useRegions, useSectors } from "@/features/reference/hooks";
 import { useListParams } from "@/lib/use-list-params";
-import { SECTORS } from "@/types/offers";
 import type { JobSeeker } from "@/types/jobSeekers";
 
 /** Mockup 03 — staff management of job seekers. */
@@ -18,6 +17,8 @@ export function JobSeekerTable() {
   const t = useTranslations();
   const { params, setParams, resetFilters } = useListParams();
   const { data, isPending, isError, refetch } = useJobSeekers(params);
+  const { data: sectors } = useSectors();
+  const { data: regions } = useRegions();
 
   const columns: Column<JobSeeker>[] = [
     {
@@ -45,7 +46,7 @@ export function JobSeekerTable() {
       header: t("common.region"),
       cell: (seeker) => (
         <span className="text-sm">
-          {REGIONS.find((region) => region.code === seeker.region_code)?.name}
+          {regions?.data.find((region) => region.code === seeker.region_code)?.nom}
         </span>
       ),
     },
@@ -100,17 +101,17 @@ export function JobSeekerTable() {
           {
             key: "region_code",
             label: t("common.region"),
-            options: REGIONS.map((region) => ({
+            options: (regions?.data ?? []).map((region) => ({
               value: region.code,
-              label: region.name,
+              label: region.nom,
             })),
           },
           {
             key: "secteur",
             label: t("common.sector"),
-            options: SECTORS.map((sector) => ({
-              value: sector,
-              label: t(`sectors.${sector}`),
+            options: (sectors?.data ?? []).map((sector) => ({
+              value: sector.code,
+              label: sector.nom,
             })),
           },
         ]}

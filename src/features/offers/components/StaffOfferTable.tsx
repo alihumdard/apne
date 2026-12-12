@@ -7,12 +7,12 @@ import { DataTable, type Column } from "@/components/shared/DataTable";
 import { FilterBar } from "@/components/shared/FilterBar";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Button } from "@/components/ui/button";
-import { REGIONS } from "@/config/roles";
 import { OFFER_STATUSES } from "@/config/statuses";
 import { useOffers } from "@/features/offers/hooks";
 import { formatDate, formatNumber } from "@/lib/format";
+import { useRegions, useSectors } from "@/features/reference/hooks";
 import { useListParams } from "@/lib/use-list-params";
-import { SECTORS, type JobOffer } from "@/types/offers";
+import type { JobOffer } from "@/types/offers";
 
 /**
  * Offer management table (original mockup 05).
@@ -27,6 +27,8 @@ export function StaffOfferTable({ employerId }: { employerId?: string } = {}) {
     ...params,
     filter: { ...params.filter, employeur_id: employerId },
   });
+  const { data: sectors } = useSectors();
+  const { data: regions } = useRegions();
 
   const columns: Column<JobOffer>[] = [
     {
@@ -120,17 +122,17 @@ export function StaffOfferTable({ employerId }: { employerId?: string } = {}) {
     {
       key: "secteur",
       label: t("common.sector"),
-      options: SECTORS.map((sector) => ({
-        value: sector,
-        label: t(`sectors.${sector}`),
+      options: (sectors?.data ?? []).map((sector) => ({
+        value: sector.code,
+        label: sector.nom,
       })),
     },
     {
       key: "region_code",
       label: t("common.region"),
-      options: REGIONS.map((region) => ({
+      options: (regions?.data ?? []).map((region) => ({
         value: region.code,
-        label: region.name,
+        label: region.nom,
       })),
     },
   ];

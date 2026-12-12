@@ -18,7 +18,6 @@ import { PasswordInput } from "@/components/shared/PasswordInput";
 import { SelectField } from "@/components/shared/SelectField";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { REGIONS } from "@/config/roles";
 import {
   checkPasswordRules,
   employerRegistrationSchema,
@@ -27,8 +26,8 @@ import {
   type JobSeekerRegistrationValues,
 } from "@/features/auth/schemas";
 import { formErrors, useRegister } from "@/features/auth/hooks";
+import { useRegions, useSectors } from "@/features/reference/hooks";
 import { cn } from "@/lib/utils";
-import { SECTORS } from "@/types/offers";
 
 type Tab = "demandeur" | "employeur";
 
@@ -141,6 +140,7 @@ function SubmittedNotice() {
 function JobSeekerFields() {
   const t = useTranslations("auth");
   const registration = useRegister();
+  const { data: regions } = useRegions();
 
   const {
     register,
@@ -260,9 +260,9 @@ function JobSeekerFields() {
         placeholder={t("selectRegion")}
         error={errors.region_code?.message}
         required
-        options={REGIONS.map((region) => ({
+        options={(regions?.data ?? []).map((region) => ({
           value: region.code,
-          label: region.name,
+          label: region.nom,
         }))}
       />
 
@@ -327,8 +327,9 @@ function JobSeekerFields() {
 
 function EmployerFields() {
   const t = useTranslations("auth");
-  const tSectors = useTranslations("sectors");
   const registration = useRegister();
+  const { data: regions } = useRegions();
+  const { data: sectors } = useSectors();
 
   const {
     register,
@@ -406,9 +407,9 @@ function EmployerFields() {
           placeholder={t("selectSector")}
           error={errors.secteur?.message}
           required
-          options={SECTORS.map((sector) => ({
-            value: sector,
-            label: tSectors(sector),
+          options={(sectors?.data ?? []).map((sector) => ({
+            value: sector.code,
+            label: sector.nom,
           }))}
         />
       </div>
@@ -421,9 +422,9 @@ function EmployerFields() {
           placeholder={t("selectRegion")}
           error={errors.region_code?.message}
           required
-          options={REGIONS.map((region) => ({
+          options={(regions?.data ?? []).map((region) => ({
             value: region.code,
-            label: region.name,
+            label: region.nom,
           }))}
         />
         <FormField

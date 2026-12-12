@@ -4,6 +4,11 @@ import { Eye, FileText, Info, Save, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { useCurrentEmployer } from "@/features/employers/hooks";
+import {
+  useContractTypes,
+  useRegions,
+  useSectors,
+} from "@/features/reference/hooks";
 
 import { formErrors } from "@/features/auth/hooks";
 import { useCreateOffer } from "@/features/offers/hooks";
@@ -15,15 +20,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
-import { REGIONS } from "@/config/roles";
 import { formatDate, formatSalaryRange } from "@/lib/format";
 import { useForm, useWatch } from "react-hook-form";
-import {
-  CONTRACT_TYPES,
-  EDUCATION_LEVELS,
-  EXPERIENCE_LEVELS,
-  SECTORS,
-} from "@/types/offers";
+import { EDUCATION_LEVELS, EXPERIENCE_LEVELS } from "@/types/offers";
 
 type OfferDraft = {
   intitule: string;
@@ -48,6 +47,9 @@ export function PublishOfferForm() {
   const t = useTranslations();
   const publish = useCreateOffer();
   const { data: employer } = useCurrentEmployer();
+  const { data: sectors } = useSectors();
+  const { data: regions } = useRegions();
+  const { data: contractTypes } = useContractTypes();
 
   const { register, control, handleSubmit, setError, reset } = useForm<OfferDraft>({
     defaultValues: {
@@ -136,9 +138,9 @@ export function PublishOfferForm() {
               label={t("common.sector")}
               placeholder={t("auth.selectSector")}
               required
-              options={SECTORS.map((sector) => ({
-                value: sector,
-                label: t(`sectors.${sector}`),
+              options={(sectors?.data ?? []).map((sector) => ({
+                value: sector.code,
+                label: sector.nom,
               }))}
             />
             <SelectField
@@ -147,9 +149,9 @@ export function PublishOfferForm() {
               label={t("common.region")}
               placeholder={t("auth.selectRegion")}
               required
-              options={REGIONS.map((region) => ({
+              options={(regions?.data ?? []).map((region) => ({
                 value: region.code,
-                label: region.name,
+                label: region.nom,
               }))}
             />
             <SelectField
@@ -158,9 +160,9 @@ export function PublishOfferForm() {
               label={t("offers.contractType")}
               placeholder={t("offers.contractType")}
               required
-              options={CONTRACT_TYPES.map((type) => ({
-                value: type,
-                label: t(`contractTypes.${type}`),
+              options={(contractTypes?.data ?? []).map((type) => ({
+                value: type.code,
+                label: type.nom,
               }))}
             />
             <FormField label={t("offers.positions")} required>
@@ -298,7 +300,7 @@ export function PublishOfferForm() {
 
               <div className="mt-3 flex flex-wrap gap-2 text-xs">
                 <Badge tone="muted">
-                  {REGIONS.find((r) => r.code === draft.region_code)?.name}
+                  {regions?.data.find((r) => r.code === draft.region_code)?.nom}
                 </Badge>
                 <Badge tone="muted">
                   {t(`contractTypes.${draft.type_contrat ?? "cdi"}`)}

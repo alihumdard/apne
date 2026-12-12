@@ -6,11 +6,10 @@ import { DataTable, type Column } from "@/components/shared/DataTable";
 import { FilterBar } from "@/components/shared/FilterBar";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Badge } from "@/components/ui/badge";
-import { REGIONS } from "@/config/roles";
 import { ACCOUNT_STATUSES } from "@/config/statuses";
 import { useEmployers } from "@/features/employers/hooks";
+import { useRegions, useSectors } from "@/features/reference/hooks";
 import { useListParams } from "@/lib/use-list-params";
-import { SECTORS } from "@/types/offers";
 import type { EmployerRow } from "@/services/employers";
 
 /**
@@ -23,6 +22,8 @@ export function EmployerTable() {
   const t = useTranslations();
   const { params, setParams, resetFilters } = useListParams();
   const { data, isPending } = useEmployers(params);
+  const { data: sectors } = useSectors();
+  const { data: regions } = useRegions();
 
   const rows = data?.data ?? [];
 
@@ -53,7 +54,7 @@ export function EmployerTable() {
       header: t("common.region"),
       cell: (row) => (
         <span className="text-sm">
-          {REGIONS.find((region) => region.code === row.region_code)?.name}
+          {regions?.data.find((region) => region.code === row.region_code)?.nom}
         </span>
       ),
     },
@@ -98,17 +99,17 @@ export function EmployerTable() {
           {
             key: "secteur",
             label: t("common.sector"),
-            options: SECTORS.map((sector) => ({
-              value: sector,
-              label: t(`sectors.${sector}`),
+            options: (sectors?.data ?? []).map((sector) => ({
+              value: sector.code,
+              label: sector.nom,
             })),
           },
           {
             key: "region_code",
             label: t("common.region"),
-            options: REGIONS.map((region) => ({
+            options: (regions?.data ?? []).map((region) => ({
               value: region.code,
-              label: region.name,
+              label: region.nom,
             })),
           },
         ]}
