@@ -14,6 +14,11 @@ import {
   SearchX,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import {
+  useContractTypes,
+  useRegions,
+  useSectors,
+} from "@/features/reference/hooks";
 import { useState, useSyncExternalStore } from "react";
 
 import { EmptyState } from "@/components/shared/EmptyState";
@@ -27,11 +32,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { REGIONS } from "@/config/roles";
 import { usePublicOffers } from "@/features/offers/hooks";
 import { formatDate } from "@/lib/format";
 import { useListParams } from "@/lib/use-list-params";
-import { CONTRACT_TYPES, SECTORS } from "@/types/offers";
 
 /** The clock never changes under us, so there is nothing to subscribe to. */
 const subscribeToNothing = () => () => {};
@@ -141,29 +144,36 @@ export function PublicOfferList() {
       filter: { ...filter, [key]: filter[key] === value ? undefined : value },
     });
 
+  const { data: sectors } = useSectors();
+  const { data: regions } = useRegions();
+  const { data: contractTypes } = useContractTypes();
+
   const groups: { key: string; label: string; options: { value: string; label: string }[] }[] = [
     {
       key: "secteur",
       label: t("offers.filterSector"),
-      options: SECTORS.map((sector) => ({
-        value: sector,
-        label: t(`sectors.${sector}`),
+      // From the API, not a list compiled into the build: these are the
+      // administrator's to extend, and a sector added in administration
+      // has to reach the filter.
+      options: (sectors?.data ?? []).map((sector) => ({
+        value: sector.code,
+        label: sector.nom,
       })),
     },
     {
       key: "type_contrat",
       label: t("offers.filterContract"),
-      options: CONTRACT_TYPES.map((type) => ({
-        value: type,
-        label: t(`contractTypes.${type}`),
+      options: (contractTypes?.data ?? []).map((type) => ({
+        value: type.code,
+        label: type.nom,
       })),
     },
     {
       key: "region_code",
       label: t("offers.filterLocation"),
-      options: REGIONS.map((region) => ({
+      options: (regions?.data ?? []).map((region) => ({
         value: region.code,
-        label: region.name,
+        label: region.nom,
       })),
     },
   ];

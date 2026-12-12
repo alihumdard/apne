@@ -54,7 +54,7 @@ export async function AuthLayout({
             />
             <div className="relative flex h-full flex-col justify-between p-10 text-primary-foreground">
               <div className="flex items-center gap-3">
-                <span className="flex size-14 items-center justify-center rounded-2xl bg-surface p-1.5">
+                <span className="flex size-16 items-center justify-center rounded-2xl bg-surface p-1">
                   <Image
                     src={siteSettings.logo.src}
                     alt=""

@@ -64,7 +64,7 @@ export function AppSidebar({
         href="/"
         className="flex items-center gap-3 border-b border-sidebar-foreground/10 px-4 py-4 focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none"
       >
-        <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface p-1">
+        <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface p-1">
           <Image
             src={siteSettings.logo.src}
             alt=""

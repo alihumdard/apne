@@ -35,7 +35,7 @@ export async function PublicHeader() {
               alt=""
               width={80}
               height={80}
-              className="size-9 shrink-0 object-contain sm:size-10"
+              className="size-11 shrink-0 object-contain sm:size-12"
               priority
             />
             <span className="leading-tight">
@@ -82,7 +82,7 @@ export async function PublicHeader() {
               alt=""
               width={80}
               height={80}
-              className="size-8 shrink-0 rounded-full bg-surface object-contain p-0.5"
+              className="size-10 shrink-0 rounded-lg bg-surface object-contain p-0.5"
               priority
             />
             <span className="text-base font-extrabold tracking-tight text-primary-foreground">
