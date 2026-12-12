@@ -91,13 +91,19 @@ export async function PublicFooter() {
       <Container className="grid grid-cols-2 gap-x-5 gap-y-8 py-8 sm:gap-8 sm:py-10 md:grid-cols-2 lg:grid-cols-5">
         <div className="col-span-2 sm:col-span-1">
           <div className="flex items-center gap-3">
-            <Image
-              src="/anpe-logo-footer.png"
-              alt=""
-              width={64}
-              height={64}
-              className="size-16 shrink-0 object-contain"
-            />
+            {/* The agency's own emblem, as the header and the workspaces
+                show it. The footer carried a different mark entirely.
+                It is drawn on white here, since the emblem's own
+                background would otherwise sit as a square on the green. */}
+            <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-surface p-1.5">
+              <Image
+                src={siteSettings.logo.src}
+                alt=""
+                width={80}
+                height={80}
+                className="size-full object-contain"
+              />
+            </span>
             <div className="leading-tight">
               <p className="text-lg font-extrabold">
                 {siteSettings.agencyShortName}
