@@ -168,7 +168,12 @@ export function ValidationQueue() {
         })}
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
+      {/* The panel joins the table side by side only at 2xl. At xl its
+          fixed width left the table 660px for the 698 it needs, so the
+          name column was cut off on a 1366 laptop — the commonest width
+          there is. Below that the panel sits under the queue, full
+          width, where it has more room than it ever had beside it. */}
+      <div className="grid gap-5 2xl:grid-cols-[minmax(0,1fr)_360px]">
         <DataTable
           columns={columns}
           rows={rows}
@@ -193,7 +198,7 @@ export function ValidationQueue() {
             scrolled: the list is long and the buttons were ending up
             well above the bottom of the page, leaving the column empty
             beneath them. top-20 clears the sticky top bar. */}
-        <Card className="h-fit xl:sticky xl:top-20">
+        <Card className="h-fit 2xl:sticky 2xl:top-20">
           {selected ? (
             <>
               <CardHeader>
@@ -201,7 +206,7 @@ export function ValidationQueue() {
                 <StatusBadge kind="account" status="en_attente" />
               </CardHeader>
               <CardContent className="space-y-4">
-                <dl className="divide-y divide-border-subtle text-sm">
+                <dl className="divide-y divide-border-subtle text-sm 2xl:divide-y max-[1535px]:grid max-[1535px]:grid-cols-3 max-[1535px]:gap-4 max-[1535px]:divide-y-0">
                   <Row
                     label={t("queue.reference")}
                     value={selected.reference}
@@ -281,7 +286,10 @@ export function ValidationQueue() {
                 {/* Stacked, not side by side: the panel is a narrow
                     column, and two buttons in it broke "Valider le
                     compte" across two lines. */}
-                <div className="grid gap-2">
+                {/* Two to a row once the card is the full width of the
+                    page, where a single column made each button a bar
+                    the width of the screen. */}
+                <div className="grid gap-2 max-[1535px]:grid-cols-2 max-[1535px]:justify-self-end max-[1535px]:*:min-w-56">
                   <Button
                     disabled={decide.isPending}
                     onClick={() => {
@@ -345,11 +353,22 @@ export function ValidationQueue() {
   );
 }
 
+/**
+ * One fact about the selected file.
+ *
+ * Label and value sit on one line in the narrow column beside the
+ * queue, where that is the only way three of them fit. Under the queue
+ * the card is the full width of the page and they are three cells of a
+ * row, so the value goes beneath its label: spread across a wide cell,
+ * "Référence ........ ANPE-NE-2026-000033" ran into the next pair.
+ */
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-2 py-2">
+    <div className="gap-2 py-2 max-[1535px]:py-0 2xl:flex 2xl:items-center 2xl:justify-between">
       <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-right font-semibold text-primary-dark">{value}</dd>
+      <dd className="font-semibold text-primary-dark max-[1535px]:mt-0.5 2xl:text-right">
+        {value}
+      </dd>
     </div>
   );
 }
