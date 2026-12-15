@@ -13,6 +13,7 @@ import {
 import { useTranslations } from "next-intl";
 
 import { StatusBadge } from "@/components/shared/StatusBadge";
+import { FactRow } from "@/components/shared/FactRow";
 import { Timeline, type TimelineItem } from "@/components/shared/Timeline";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -119,20 +120,20 @@ export function VisaFileDetail({ visa }: { visa: VisaApplication }) {
             </CardHeader>
             <CardContent>
               <dl className="divide-y divide-border-subtle text-sm">
-                <Row label={t("visaFile.fileNumber")} value={visa.id} />
-                <Row
+                <FactRow layout="inline" label={t("visaFile.fileNumber")} value={visa.id} />
+                <FactRow layout="inline"
                   label={t("visaFile.depositDate")}
                   value={formatDate(visa.date_depot)}
                 />
-                <Row
+                <FactRow layout="inline"
                   label={t("visaFile.visaType")}
                   value={t("visaFile.workVisa")}
                 />
-                <Row
+                <FactRow layout="inline"
                   label={t("visaFile.contractDuration")}
                   value={t("visaFile.months", { count: visa.duree_mois })}
                 />
-                <Row
+                <FactRow layout="inline"
                   label={t("visaFile.nationality")}
                   value={visa.travailleur.nationalite}
                 />
@@ -279,11 +280,3 @@ function Fact({
   );
 }
 
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between gap-2 py-2">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-right font-semibold text-primary-dark">{value}</dd>
-    </div>
-  );
-}

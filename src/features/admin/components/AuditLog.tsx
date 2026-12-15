@@ -12,6 +12,7 @@ import {
 import { useTranslations } from "next-intl";
 
 import { DataTable, type Column } from "@/components/shared/DataTable";
+import { FactRow } from "@/components/shared/FactRow";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { FilterBar } from "@/components/shared/FilterBar";
 import { KpiCard } from "@/components/shared/KpiCard";
@@ -243,22 +244,22 @@ export function AuditLog() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <dl className="divide-y divide-border-subtle text-sm">
-                  <Row
+                  <FactRow layout="inline"
                     label={t("admin.action")}
                     value={actionLabel(selected.action, t)}
                   />
-                  <Row label={t("admin.user")} value={selected.utilisateur} />
-                  <Row
+                  <FactRow layout="inline" label={t("admin.user")} value={selected.utilisateur} />
+                  <FactRow layout="inline"
                     label={t("common.role")}
                     value={t(`roles.${selected.role}`)}
                   />
-                  <Row
+                  <FactRow layout="inline"
                     label={t("admin.dateTime")}
                     value={formatDateTime(selected.date)}
                   />
-                  <Row label={t("admin.module")} value={selected.module} />
-                  <Row label={t("admin.entity")} value={selected.entite} />
-                  <Row
+                  <FactRow layout="inline" label={t("admin.module")} value={selected.module} />
+                  <FactRow layout="inline" label={t("admin.entity")} value={selected.entite} />
+                  <FactRow layout="inline"
                     label={t("admin.ipAddress")}
                     value={selected.adresse_ip}
                   />
@@ -307,11 +308,3 @@ export function AuditLog() {
   );
 }
 
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between gap-2 py-2">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-right font-semibold text-primary-dark">{value}</dd>
-    </div>
-  );
-}

@@ -4,6 +4,7 @@ import { CalendarCheck, MapPin, Video } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { DataTable, type Column } from "@/components/shared/DataTable";
+import { FactRow } from "@/components/shared/FactRow";
 import { ScoreBar } from "@/components/shared/ScoreBadge";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Timeline, type TimelineItem } from "@/components/shared/Timeline";
@@ -206,15 +207,15 @@ function ApplicationDetail({ application }: { application: Application }) {
 
         <div className="space-y-4">
           <dl className="divide-y divide-border-subtle text-sm">
-            <Row
+            <FactRow layout="inline"
               label={t("seeker.appliedOn")}
               value={formatDate(application.date_candidature)}
             />
-            <Row
+            <FactRow layout="inline"
               label={t("seeker.matchScore")}
               value={`${application.score} %`}
             />
-            <Row
+            <FactRow layout="inline"
               label={t("seeker.currentStatus")}
               value={t(`status.application.${application.statut}`)}
             />
@@ -256,11 +257,3 @@ function ApplicationDetail({ application }: { application: Application }) {
   );
 }
 
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between gap-2 py-2">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="font-semibold text-primary-dark">{value}</dd>
-    </div>
-  );
-}

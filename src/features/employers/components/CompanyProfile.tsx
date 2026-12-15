@@ -189,8 +189,10 @@ function Field({
 }) {
   return (
     <div>
-      <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="mt-0.5 flex items-center gap-1.5 font-semibold text-primary-dark">
+      <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+        {label}
+      </dt>
+      <dd className="mt-0.5 flex items-center gap-1.5 text-sm text-foreground">
         {Icon ? (
           <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
         ) : null}

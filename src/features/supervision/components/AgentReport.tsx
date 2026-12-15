@@ -15,6 +15,7 @@ import {
 import { useTranslations } from "next-intl";
 
 import { KpiCard } from "@/components/shared/KpiCard";
+import { FactRow } from "@/components/shared/FactRow";
 import { Timeline, type TimelineItem } from "@/components/shared/Timeline";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -149,19 +150,19 @@ export function AgentReport({ agentId }: { agentId: string }) {
             </CardHeader>
             <CardContent>
               <dl className="divide-y divide-border-subtle text-sm">
-                <Row
+                <FactRow layout="inline"
                   label={t("supervision.validatedAccounts")}
                   value={report.comptes_valides}
                 />
-                <Row
+                <FactRow layout="inline"
                   label={t("supervision.validatedOffers")}
                   value={report.offres_validees}
                 />
-                <Row
+                <FactRow layout="inline"
                   label={t("supervision.processedFiles")}
                   value={report.dossiers_traites}
                 />
-                <Row
+                <FactRow layout="inline"
                   label={t("supervision.otherActions")}
                   value={report.autres_actions}
                 />
@@ -199,11 +200,3 @@ export function AgentReport({ agentId }: { agentId: string }) {
   );
 }
 
-function Row({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="flex items-center justify-between gap-2 py-2">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="font-semibold text-primary-dark">{value}</dd>
-    </div>
-  );
-}

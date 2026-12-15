@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { FileUpload } from "@/components/shared/FileUpload";
+import { FactRow } from "@/components/shared/FactRow";
 import { FormField } from "@/components/shared/FormField";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Stepper } from "@/components/shared/Stepper";
@@ -205,17 +206,17 @@ export function NewVisaWizard() {
             {step === 3 ? (
               <div className="space-y-4">
                 <dl className="divide-y divide-border-subtle text-sm">
-                  <Row label={t("visaFile.worker")} value="Rajesh Kumar" />
-                  <Row label={t("visaFile.nationality")} value="Indienne" />
-                  <Row
+                  <FactRow layout="inline" label={t("visaFile.worker")} value="Rajesh Kumar" />
+                  <FactRow layout="inline" label={t("visaFile.nationality")} value="Indienne" />
+                  <FactRow layout="inline"
                     label={t("visaFile.position")}
                     value="Ingénieur minier"
                   />
-                  <Row
+                  <FactRow layout="inline"
                     label={t("visaFile.contractDuration")}
                     value={t("visaFile.months", { count: 24 })}
                   />
-                  <Row
+                  <FactRow layout="inline"
                     label={t("visaFile.documentsTitle", { count: total })}
                     value={t("visaFile.documentsProvided", {
                       provided: provided.length,
@@ -311,11 +312,3 @@ export function NewVisaWizard() {
   );
 }
 
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between gap-2 py-2">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-right font-semibold text-primary-dark">{value}</dd>
-    </div>
-  );
-}

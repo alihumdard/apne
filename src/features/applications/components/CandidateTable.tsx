@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { DataTable, type Column } from "@/components/shared/DataTable";
+import { FactRow } from "@/components/shared/FactRow";
 import { FilterBar } from "@/components/shared/FilterBar";
 import {
   ScoreBar,
@@ -218,16 +219,16 @@ export function CandidateTable({
               />
             </div>
             <dl className="divide-y divide-border-subtle text-sm">
-              <Row label={t("seeker.offer")} value={selected.offre.intitule} />
-              <Row
+              <FactRow layout="inline" label={t("seeker.offer")} value={selected.offre.intitule} />
+              <FactRow layout="inline"
                 label={t("employer.location")}
                 value={selected.offre.lieu}
               />
-              <Row
+              <FactRow layout="inline"
                 label={t("seeker.appliedOn")}
                 value={formatDate(selected.date_candidature)}
               />
-              <Row
+              <FactRow layout="inline"
                 label={t("seeker.currentStatus")}
                 value={t(`status.application.${selected.statut}`)}
               />
@@ -239,11 +240,3 @@ export function CandidateTable({
   );
 }
 
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between gap-2 py-2">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-right font-semibold text-primary-dark">{value}</dd>
-    </div>
-  );
-}

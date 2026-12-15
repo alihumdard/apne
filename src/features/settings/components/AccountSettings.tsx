@@ -217,7 +217,9 @@ function Field({
 }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+        {label}
+      </dt>
       <dd className={`mt-0.5 truncate text-sm ${mono ? "font-mono" : ""}`}>
         {value}
       </dd>

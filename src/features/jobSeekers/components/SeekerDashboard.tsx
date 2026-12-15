@@ -248,8 +248,12 @@ export function SeekerDashboard() {
                     key={row.label}
                     className="flex items-center justify-between gap-2 py-2"
                   >
-                    <dt className="text-muted-foreground">{row.label}</dt>
-                    <dd className="text-right font-semibold text-primary-dark capitalize">
+                    {/* The label carries the weight, as on the profile
+                        card: it is what the eye looks for. */}
+                    <dt className="text-sm font-semibold text-muted-foreground">
+                      {row.label}
+                    </dt>
+                    <dd className="text-right text-sm text-foreground capitalize">
                       {row.value}
                     </dd>
                   </div>

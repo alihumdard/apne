@@ -22,6 +22,7 @@ import { CvSectionEditor } from "@/features/jobSeekers/components/CvSectionEdito
 import { useCurrentJobSeeker } from "@/features/jobSeekers/hooks";
 import { jobSeekersService } from "@/services/jobSeekers";
 import { formatDate } from "@/lib/format";
+import { useRegions } from "@/features/reference/hooks";
 import { cn } from "@/lib/utils";
 import { LANGUAGE_LEVELS, SKILL_LEVELS } from "@/types/jobSeekers";
 
@@ -29,6 +30,7 @@ import { LANGUAGE_LEVELS, SKILL_LEVELS } from "@/types/jobSeekers";
 export function SeekerProfile() {
   const t = useTranslations();
   const { data: me, isPending } = useCurrentJobSeeker();
+  const { data: regions } = useRegions();
   const [downloading, setDownloading] = useState(false);
   const [downloadFailed, setDownloadFailed] = useState(false);
   const seeker = me?.data;
@@ -64,7 +66,14 @@ export function SeekerProfile() {
                 // translated label already reads as a sentence.
                 { label: t("common.email"), value: seeker.email, raw: true },
                 { label: t("common.phone"), value: seeker.telephone, raw: true },
-                { label: t("common.region"), value: seeker.region_code },
+                {
+                  label: t("common.region"),
+                  value:
+                    regions?.data.find(
+                      (region) => region.code === seeker.region_code,
+                    )?.nom ?? null,
+                  raw: true,
+                },
                 {
                   label: t("seeker.availability"),
                   // Stored as a code; the screen showed it raw, so a
@@ -77,10 +86,12 @@ export function SeekerProfile() {
                 },
               ].map((row) => (
                 <div key={row.label}>
-                  <dt className="text-xs text-muted-foreground">{row.label}</dt>
+                  <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                    {row.label}
+                  </dt>
                   <dd
                     className={cn(
-                      "font-semibold text-primary-dark",
+                      "mt-0.5 text-sm text-foreground",
                       !row.raw && "capitalize",
                     )}
                   >

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { DataTable, type Column } from "@/components/shared/DataTable";
+import { FactRow } from "@/components/shared/FactRow";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Badge } from "@/components/ui/badge";
@@ -232,11 +233,13 @@ export function ValidationQueue() {
               </CardHeader>
               <CardContent className="space-y-3 max-[1535px]:pt-3">
                 <dl className="divide-y divide-border-subtle text-sm 2xl:divide-y max-[1535px]:grid max-[1535px]:grid-cols-3 max-[1535px]:gap-4 max-[1535px]:divide-y-0">
-                  <Row
+                  <FactRow
+                    layout="inline-narrow"
                     label={t("queue.reference")}
                     value={selected.reference}
                   />
-                  <Row
+                  <FactRow
+                    layout="inline-narrow"
                     label={t("common.region")}
                     value={
                       REGIONS.find(
@@ -244,7 +247,8 @@ export function ValidationQueue() {
                       )?.name ?? ""
                     }
                   />
-                  <Row
+                  <FactRow
+                    layout="inline-narrow"
                     label={t("queue.requestDate")}
                     value={formatDate(selected.date_demande)}
                   />
@@ -421,13 +425,3 @@ export function ValidationQueue() {
  * row, so the value goes beneath its label: spread across a wide cell,
  * "Référence ........ ANPE-NE-2026-000033" ran into the next pair.
  */
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="gap-2 py-2 max-[1535px]:py-0 2xl:flex 2xl:items-center 2xl:justify-between">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="font-semibold text-primary-dark max-[1535px]:mt-0.5 2xl:text-right">
-        {value}
-      </dd>
-    </div>
-  );
-}
