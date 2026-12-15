@@ -126,13 +126,6 @@
     "demandeur": "Demandeur d'emploi",
     "employeur": "Employeur"
   },
-  "devTools": {
-    "title": "Aperçu des rôles",
-    "description": "Outil de développement : prévisualisez la plateforme avec un autre profil.",
-    "role": "Rôle",
-    "region": "Région",
-    "nationalScope": "Portée nationale"
-  },
   "status": {
     "offer": {
       "brouillon": "Brouillon",

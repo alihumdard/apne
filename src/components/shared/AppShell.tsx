@@ -6,7 +6,6 @@ import { Suspense, useEffect, useState, type ReactNode } from "react";
 
 import { AppSidebar } from "@/components/shared/AppSidebar";
 import { AppTopbar } from "@/components/shared/AppTopbar";
-import { RoleSwitcher } from "@/features/auth/RoleSwitcher";
 import { Button } from "@/components/ui/button";
 import type { NavKey } from "@/config/navigation";
 
@@ -91,9 +90,6 @@ export function AppShell({
 
       <div className="min-w-0 lg:pl-64">
         <AppTopbar onOpenSidebar={() => setDrawerOpen(true)} />
-        <div className="border-b border-border bg-surface px-4 py-2 md:hidden">
-          <RoleSwitcher />
-        </div>
         {/* min-w-0 so a wide child cannot stretch the column, and the
             overflow guard so one that still does scrolls inside itself
             rather than taking the page with it. */}

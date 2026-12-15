@@ -3,7 +3,6 @@
 import { Bell, Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { RoleSwitcher } from "@/features/auth/RoleSwitcher";
 import { useSession } from "@/features/auth/session-provider";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -40,10 +39,6 @@ export function AppTopbar({
       </Button>
 
       <div className="flex-1" />
-
-      <div className="hidden md:block">
-        <RoleSwitcher />
-      </div>
 
       <Button
         variant="ghost"
