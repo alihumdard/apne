@@ -20,9 +20,9 @@ export function NameCell({
 }) {
   return (
     <div className={cn("min-w-0", className)}>
-      <p className="truncate font-semibold text-primary-dark">{name}</p>
+      <p className="truncate text-sm font-semibold text-primary-dark">{name}</p>
       {reference ? (
-        <p className="truncate font-mono text-[0.7rem] text-muted-foreground">
+        <p className="truncate font-mono text-[0.68rem] leading-4 text-muted-foreground/80">
           {reference}
         </p>
       ) : null}

@@ -81,7 +81,7 @@ export function TableCell({
 }: TdHTMLAttributes<HTMLTableCellElement>) {
   return (
     <td
-      className={cn("px-4 py-3.5 align-middle text-foreground", className)}
+      className={cn("px-4 py-2.5 align-middle text-foreground", className)}
       {...props}
     />
   );

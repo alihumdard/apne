@@ -93,7 +93,14 @@ export function AppShell({
         {/* min-w-0 so a wide child cannot stretch the column, and the
             overflow guard so one that still does scrolls inside itself
             rather than taking the page with it. */}
-        <main id="contenu" className="min-w-0 overflow-x-hidden p-4 sm:p-6">
+        {/* min-h so the page reaches the bottom of the window even when
+            a screen holds little: the sidebar is inset-y-0 and runs the
+            full height, so a short page left green down one side and
+            nothing down the other. 4rem is the top bar. */}
+        <main
+          id="contenu"
+          className="min-h-[calc(100vh-4rem)] min-w-0 overflow-x-hidden p-4 sm:p-6"
+        >
           {children}
         </main>
       </div>
