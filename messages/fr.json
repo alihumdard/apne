@@ -33,6 +33,7 @@
     "sector": "Secteur",
     "date": "Date",
     "name": "Nom",
+    "reference": "Référence",
     "email": "E-mail",
     "phone": "Téléphone",
     "role": "Rôle",

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { DataTable, type Column } from "@/components/shared/DataTable";
 import { FilterBar } from "@/components/shared/FilterBar";
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { NameCell } from "@/components/shared/NameCell";
+import { NameCell, ReferenceCell } from "@/components/shared/NameCell";
 import { ACCOUNT_STATUSES } from "@/config/statuses";
 import { useJobSeekers } from "@/features/jobSeekers/hooks";
 import { formatDate } from "@/lib/format";
@@ -26,12 +26,12 @@ export function JobSeekerTable() {
       key: "nom",
       header: t("common.name"),
       sortable: true,
-      cell: (seeker) => (
-        <NameCell
-          name={`${seeker.prenom} ${seeker.nom}`}
-          reference={seeker.id}
-        />
-      ),
+      cell: (seeker) => <NameCell name={`${seeker.prenom} ${seeker.nom}`} />,
+    },
+    {
+      key: "identifiant",
+      header: t("common.reference"),
+      cell: (seeker) => <ReferenceCell reference={seeker.id} />,
     },
     {
       key: "metier",

@@ -6,7 +6,7 @@ import { DataTable, type Column } from "@/components/shared/DataTable";
 import { FilterBar } from "@/components/shared/FilterBar";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Badge } from "@/components/ui/badge";
-import { NameCell } from "@/components/shared/NameCell";
+import { NameCell, ReferenceCell } from "@/components/shared/NameCell";
 import { ACCOUNT_STATUSES } from "@/config/statuses";
 import { useEmployers } from "@/features/employers/hooks";
 import { useRegions, useSectors } from "@/features/reference/hooks";
@@ -32,9 +32,12 @@ export function EmployerTable() {
     {
       key: "raison_sociale",
       header: t("employer.companyName"),
-      cell: (row) => (
-        <NameCell name={row.raison_sociale} reference={row.id} />
-      ),
+      cell: (row) => <NameCell name={row.raison_sociale} />,
+    },
+    {
+      key: "identifiant",
+      header: t("common.reference"),
+      cell: (row) => <ReferenceCell reference={row.id} />,
     },
     {
       key: "secteur",

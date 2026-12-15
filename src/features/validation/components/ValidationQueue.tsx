@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { NameCell } from "@/components/shared/NameCell";
+import { NameCell, ReferenceCell } from "@/components/shared/NameCell";
 import { REGIONS } from "@/config/roles";
 import {
   useDecideValidation,
@@ -81,9 +81,12 @@ export function ValidationQueue() {
     {
       key: "libelle",
       header: t("common.name"),
-      cell: (item) => (
-        <NameCell name={item.libelle} reference={item.reference} />
-      ),
+      cell: (item) => <NameCell name={item.libelle} />,
+    },
+    {
+      key: "reference",
+      header: t("common.reference"),
+      cell: (item) => <ReferenceCell reference={item.reference} />,
     },
     {
       key: "region_code",
@@ -186,7 +189,11 @@ export function ValidationQueue() {
           emptyDescription={t("queue.emptyQueueHint")}
         />
 
-        <Card className="h-fit">
+        {/* sticky so the decision panel stays in view while the queue is
+            scrolled: the list is long and the buttons were ending up
+            well above the bottom of the page, leaving the column empty
+            beneath them. top-20 clears the sticky top bar. */}
+        <Card className="h-fit xl:sticky xl:top-20">
           {selected ? (
             <>
               <CardHeader>

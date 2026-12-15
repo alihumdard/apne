@@ -1,31 +1,59 @@
 import { cn } from "@/lib/utils";
 
 /**
- * A name over the identifier that belongs to it, as the first column of
- * every list of people, employers and files.
+ * The name in the first column of a list of people, employers or files.
  *
- * The three tables wrote this out separately and had begun to drift. The
- * identifier is monospaced because it is read character by character
- * when someone checks it against a card or a form, and it is quieter
- * than the name so a column of them does not compete with it.
+ * The identifier that belongs to it used to sit underneath, but an ANPE
+ * reference is nineteen characters and came out wider than the name
+ * however small it was set — and the eye reads width before size, so
+ * the reference led and the name read as its caption. It has a column
+ * of its own now: see ReferenceCell.
  */
 export function NameCell({
   name,
-  reference,
   className,
 }: {
   name: string;
-  reference?: string | null;
   className?: string;
 }) {
   return (
-    <div className={cn("min-w-0", className)}>
-      <p className="truncate text-sm font-semibold text-primary-dark">{name}</p>
-      {reference ? (
-        <p className="truncate font-mono text-[0.68rem] leading-4 text-muted-foreground/80">
-          {reference}
-        </p>
-      ) : null}
-    </div>
+    <p
+      className={cn(
+        "min-w-0 truncate text-sm font-semibold text-primary-dark",
+        className,
+      )}
+    >
+      {name}
+    </p>
+  );
+}
+
+/**
+ * An ANPE reference, in the column beside the name.
+ *
+ * Monospaced, because this is read and compared character by character
+ * against a card or a form — which is the same reason it cannot share a
+ * cell with the name.
+ */
+export function ReferenceCell({
+  reference,
+  className,
+}: {
+  reference?: string | null;
+  className?: string;
+}) {
+  if (!reference) {
+    return <span className="text-sm text-muted-foreground/50">—</span>;
+  }
+
+  return (
+    <span
+      className={cn(
+        "font-mono text-xs whitespace-nowrap text-muted-foreground",
+        className,
+      )}
+    >
+      {reference}
+    </span>
   );
 }
