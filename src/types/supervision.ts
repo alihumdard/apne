@@ -75,5 +75,11 @@ export type ValidationItem = {
   date_demande: string;
   /** Whole days waiting, used for the queue's "Attente" column. */
   attente_jours: number;
+  /**
+   * Whether the holder has confirmed their address — §6.1's first step,
+   * which has to happen before a counsellor accepts the file. Job
+   * seekers only; the API omits it for employers and offers.
+   */
+  email_confirme?: boolean;
   documents: { type: string; fichier: string; statut: string }[];
 };

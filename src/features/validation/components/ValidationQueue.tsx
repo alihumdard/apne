@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, FileText, Inbox, X } from "lucide-react";
+import { Check, FileText, Inbox, Info, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -87,6 +87,21 @@ export function ValidationQueue() {
       key: "reference",
       header: t("common.reference"),
       cell: (item) => <ReferenceCell reference={item.reference} />,
+    },
+    {
+      key: "email_confirme",
+      header: t("queue.emailConfirmed"),
+      // §6.1's first step. Two files are otherwise identical on screen,
+      // and only one of them can be accepted.
+      cell: (item) =>
+        item.email_confirme === undefined ? null : item.email_confirme ? (
+          <span className="inline-flex items-center gap-1.5 text-sm whitespace-nowrap text-status-success">
+            <Check className="size-3.5" aria-hidden="true" />
+            {t("queue.emailConfirmedYes")}
+          </span>
+        ) : (
+          <Badge tone="pending">{t("queue.emailConfirmedNo")}</Badge>
+        ),
     },
     {
       key: "region_code",
@@ -299,9 +314,21 @@ export function ValidationQueue() {
                 {/* Two to a row once the card is the full width of the
                     page, where a single column made each button a bar
                     the width of the screen. */}
+                {selected.email_confirme === false ? (
+                  <p className="flex items-start gap-2 rounded-lg bg-status-pending-subtle px-3 py-2.5 text-sm leading-6 text-status-pending">
+                    <Info className="mt-1 size-4 shrink-0" aria-hidden="true" />
+                    {t("queue.emailNotConfirmed")}
+                  </p>
+                ) : null}
+
                 <div className="grid gap-2 max-[1535px]:grid-cols-2 max-[1535px]:justify-self-end max-[1535px]:*:min-w-56">
                   <Button
-                    disabled={decide.isPending}
+                    // The server refuses this too; disabling it here
+                    // spares the counsellor a rejected request and says
+                    // why in the notice above.
+                    disabled={
+                      decide.isPending || selected.email_confirme === false
+                    }
                     onClick={() => {
                       setFeedback(null);
                       decide.mutate(
