@@ -182,9 +182,9 @@
       "delivrance": "Délivrance du visa"
     },
     "sla": {
-      "remaining": "Délai : {days} jour(s) restant(s)",
-      "overdue": "En retard de {days} jour(s)",
-      "target": "Délai cible : {days} jour(s)"
+      "remaining": "Délai : {days, plural, one {# jour restant} other {# jours restants}}",
+      "overdue": "En retard de {days, plural, one {# jour} other {# jours}}",
+      "target": "Délai cible : {days, plural, one {# jour} other {# jours}}"
     },
     "actors": {
       "employeur": "À la charge de l'employeur",
@@ -970,8 +970,8 @@
     "documentsTitle": "Pièces justificatives ({count})",
     "commentsTitle": "Commentaires / Historique",
     "expectedBy": "Réponse attendue avant le {date}",
-    "daysRemaining": "Délai : {days} jour(s) restant(s)",
-    "overdue": "En retard de {days} jour(s)",
+    "daysRemaining": "Délai : {days, plural, one {# jour restant} other {# jours restants}}",
+    "overdue": "En retard de {days, plural, one {# jour} other {# jours}}",
     "newTitle": "Nouvelle demande de visa de travail",
     "newSubtitle": "Constituez et soumettez un dossier de demande de visa pour un travailleur étranger.",
     "step1": "Travailleur étranger",
@@ -1192,7 +1192,7 @@
     "tabEmployers": "Comptes employeurs",
     "tabOffers": "Offres d'emploi",
     "waiting": "Attente",
-    "waitingDays": "il y a {days} jour(s)",
+    "waitingDays": "{days, plural, =0 {aujourd'hui} one {depuis # jour} other {depuis # jours}}",
     "requestDate": "Date de demande",
     "reference": "Référence",
     "submittedDocuments": "Documents soumis",

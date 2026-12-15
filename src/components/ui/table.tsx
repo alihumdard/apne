@@ -67,7 +67,7 @@ export function TableHead({
     <th
       scope="col"
       className={cn(
-        "px-4 py-3 text-left text-xs font-bold whitespace-nowrap text-muted-foreground",
+        "px-4 py-3 text-left text-[0.7rem] font-bold tracking-wide whitespace-nowrap text-muted-foreground uppercase",
         className,
       )}
       {...props}
@@ -81,7 +81,7 @@ export function TableCell({
 }: TdHTMLAttributes<HTMLTableCellElement>) {
   return (
     <td
-      className={cn("px-4 py-3 align-middle text-foreground", className)}
+      className={cn("px-4 py-3.5 align-middle text-foreground", className)}
       {...props}
     />
   );

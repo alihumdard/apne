@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { DataTable, type Column } from "@/components/shared/DataTable";
 import { FilterBar } from "@/components/shared/FilterBar";
 import { StatusBadge } from "@/components/shared/StatusBadge";
+import { NameCell } from "@/components/shared/NameCell";
 import { ACCOUNT_STATUSES } from "@/config/statuses";
 import { useJobSeekers } from "@/features/jobSeekers/hooks";
 import { formatDate } from "@/lib/format";
@@ -26,14 +27,10 @@ export function JobSeekerTable() {
       header: t("common.name"),
       sortable: true,
       cell: (seeker) => (
-        <div className="min-w-0">
-          <p className="truncate font-semibold text-primary-dark">
-            {seeker.prenom} {seeker.nom}
-          </p>
-          <p className="truncate font-mono text-xs text-muted-foreground">
-            {seeker.id}
-          </p>
-        </div>
+        <NameCell
+          name={`${seeker.prenom} ${seeker.nom}`}
+          reference={seeker.id}
+        />
       ),
     },
     {

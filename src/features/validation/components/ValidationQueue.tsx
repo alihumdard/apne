@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NameCell } from "@/components/shared/NameCell";
 import { REGIONS } from "@/config/roles";
 import {
   useDecideValidation,
@@ -28,6 +29,16 @@ const TABS = [
   { type: "employeur", labelKey: "queue.tabEmployers" },
   { type: "offre", labelKey: "queue.tabOffers" },
 ] as const;
+
+/**
+ * How long a file may wait before the queue calls attention to it.
+ *
+ * The specification sets no deadline for validating an account — only the
+ * visa steps carry one — so this is the screen's own threshold. It is
+ * deliberately generous: marking every row made the column a block of
+ * colour, which says no more than marking none of them.
+ */
+const WAITING_TARGET_DAYS = 10;
 
 /** S17 — validation queue for pending accounts and offers. */
 export function ValidationQueue() {
@@ -52,14 +63,7 @@ export function ValidationQueue() {
       key: "libelle",
       header: t("common.name"),
       cell: (item) => (
-        <div className="min-w-0">
-          <p className="truncate font-semibold text-primary-dark">
-            {item.libelle}
-          </p>
-          <p className="truncate font-mono text-xs text-muted-foreground">
-            {item.reference}
-          </p>
-        </div>
+        <NameCell name={item.libelle} reference={item.reference} />
       ),
     },
     {
@@ -83,11 +87,19 @@ export function ValidationQueue() {
     {
       key: "attente",
       header: t("queue.waiting"),
-      cell: (item) => (
-        <Badge tone={item.attente_jours > 4 ? "danger" : "pending"}>
-          {t("queue.waitingDays", { days: item.attente_jours })}
-        </Badge>
-      ),
+      // Only a file that has waited past the target is a badge. Every row
+      // carrying one made the column a wall of red and left nothing for
+      // the overdue ones to stand out against.
+      cell: (item) =>
+        item.attente_jours > WAITING_TARGET_DAYS ? (
+          <Badge tone="danger">
+            {t("queue.waitingDays", { days: item.attente_jours })}
+          </Badge>
+        ) : (
+          <span className="text-sm whitespace-nowrap text-muted-foreground">
+            {t("queue.waitingDays", { days: item.attente_jours })}
+          </span>
+        ),
     },
   ];
 
@@ -240,7 +252,10 @@ export function ValidationQueue() {
                   </p>
                 ) : null}
 
-                <div className="grid gap-2 sm:grid-cols-2">
+                {/* Stacked, not side by side: the panel is a narrow
+                    column, and two buttons in it broke "Valider le
+                    compte" across two lines. */}
+                <div className="grid gap-2">
                   <Button
                     disabled={decide.isPending}
                     onClick={() => {

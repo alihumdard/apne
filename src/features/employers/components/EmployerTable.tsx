@@ -6,6 +6,7 @@ import { DataTable, type Column } from "@/components/shared/DataTable";
 import { FilterBar } from "@/components/shared/FilterBar";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Badge } from "@/components/ui/badge";
+import { NameCell } from "@/components/shared/NameCell";
 import { ACCOUNT_STATUSES } from "@/config/statuses";
 import { useEmployers } from "@/features/employers/hooks";
 import { useRegions, useSectors } from "@/features/reference/hooks";
@@ -32,14 +33,7 @@ export function EmployerTable() {
       key: "raison_sociale",
       header: t("employer.companyName"),
       cell: (row) => (
-        <div className="min-w-0">
-          <p className="truncate font-semibold text-primary-dark">
-            {row.raison_sociale}
-          </p>
-          <p className="truncate font-mono text-xs text-muted-foreground">
-            {row.id}
-          </p>
-        </div>
+        <NameCell name={row.raison_sociale} reference={row.id} />
       ),
     },
     {
