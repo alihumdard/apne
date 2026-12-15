@@ -203,14 +203,14 @@ export function ValidationQueue() {
             one long block.
             sticky from 2xl so it stays beside the queue while the list
             is scrolled; top-20 clears the sticky top bar. */}
-        <Card className="h-fit ring-1 ring-primary/15 max-[1535px]:order-1 2xl:sticky 2xl:top-20">
+        <Card className="h-fit overflow-hidden border-t-4 border-t-primary ring-1 ring-black/5 max-[1535px]:order-1 2xl:sticky 2xl:top-20">
           {selected ? (
             <>
-              <CardHeader>
+              <CardHeader className="max-[1535px]:py-3">
                 <CardTitle>{selected.libelle}</CardTitle>
                 <StatusBadge kind="account" status="en_attente" />
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-3 max-[1535px]:pt-3">
                 <dl className="divide-y divide-border-subtle text-sm 2xl:divide-y max-[1535px]:grid max-[1535px]:grid-cols-3 max-[1535px]:gap-4 max-[1535px]:divide-y-0">
                   <Row
                     label={t("queue.reference")}
@@ -268,7 +268,8 @@ export function ValidationQueue() {
                     value={reason}
                     onChange={(event) => setReason(event.target.value)}
                     placeholder={t("queue.rejectPlaceholder")}
-                    rows={3}
+                    rows={2}
+                    className="max-[1535px]:min-h-0 max-[1535px]:py-2"
                   />
                 </div>
 
