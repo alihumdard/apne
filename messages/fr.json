@@ -1235,12 +1235,18 @@
     "selectItemHint": "Choisissez une ligne dans la liste pour afficher le détail et les documents soumis.",
     "emptyQueue": "Aucune demande en attente",
     "emptyQueueHint": "Toutes les demandes de cette catégorie ont été traitées.",
+    "validated": "Compte validé. Le demandeur en est informé par e-mail.",
+    "validatedOffer": "Offre validée. Elle est maintenant visible par les demandeurs d'emploi.",
+    "rejected": "Demande refusée. Le motif a été transmis au demandeur.",
     "reasonRequired": "Le motif est obligatoire pour rejeter une demande."
   },
   "visaActions": {
     "title": "Actions sur le dossier",
     "comment": "Commentaire",
     "commentPlaceholder": "Précisez le motif de votre décision ou les compléments attendus.",
+    "validated": "Compte validé. Le demandeur en est informé par e-mail.",
+    "validatedOffer": "Offre validée. Elle est maintenant visible par les demandeurs d'emploi.",
+    "rejected": "Demande refusée. Le motif a été transmis au demandeur.",
     "reasonRequired": "Un commentaire est obligatoire pour cette action.",
     "forward": "Transmettre",
     "requestDocuments": "Demander des compléments",

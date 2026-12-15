@@ -285,7 +285,11 @@ export function ValidationQueue() {
                   >
                     {feedback === "reason-required"
                       ? t("queue.reasonRequired")
-                      : t("auth.demoNotice")}
+                      : feedback === "rejected"
+                        ? t("queue.rejected")
+                        : selected.type === "offre"
+                          ? t("queue.validatedOffer")
+                          : t("queue.validated")}
                   </p>
                 ) : null}
 
@@ -302,7 +306,7 @@ export function ValidationQueue() {
                       setFeedback(null);
                       decide.mutate(
                         { id: selected.reference, decision: "valide" },
-                        { onSuccess: () => setFeedback("done") },
+                        { onSuccess: () => setFeedback("validated") },
                       );
                     }}
                   >
@@ -332,7 +336,7 @@ export function ValidationQueue() {
                         {
                           onSuccess: () => {
                             setReason("");
-                            setFeedback("done");
+                            setFeedback("rejected");
                           },
                         },
                       );
