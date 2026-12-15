@@ -40,6 +40,25 @@ const TABS = [
  */
 const WAITING_TARGET_DAYS = 10;
 
+/** Past this, a count of days stops being something anyone reads. */
+const WAITING_MONTHS_FROM_DAYS = 60;
+
+/**
+ * How long a file has waited, in the unit that still means something.
+ *
+ * "321 jours" is a number nobody converts; at that range what the
+ * counsellor needs to know is "about ten months". The column header
+ * already says Attente, so the cell does not repeat "depuis".
+ */
+function waitingLabel(
+  days: number,
+  t: ReturnType<typeof useTranslations>,
+): string {
+  if (days < WAITING_MONTHS_FROM_DAYS) return t("queue.waitingDays", { days });
+
+  return t("queue.waitingMonths", { months: Math.round(days / 30.44) });
+}
+
 /** S17 — validation queue for pending accounts and offers. */
 export function ValidationQueue() {
   const t = useTranslations();
@@ -90,16 +109,16 @@ export function ValidationQueue() {
       // Only a file that has waited past the target is a badge. Every row
       // carrying one made the column a wall of red and left nothing for
       // the overdue ones to stand out against.
-      cell: (item) =>
-        item.attente_jours > WAITING_TARGET_DAYS ? (
-          <Badge tone="danger">
-            {t("queue.waitingDays", { days: item.attente_jours })}
-          </Badge>
+      cell: (item) => {
+        const label = waitingLabel(item.attente_jours, t);
+        return item.attente_jours > WAITING_TARGET_DAYS ? (
+          <Badge tone="danger">{label}</Badge>
         ) : (
           <span className="text-sm whitespace-nowrap text-muted-foreground">
-            {t("queue.waitingDays", { days: item.attente_jours })}
+            {label}
           </span>
-        ),
+        );
+      },
     },
   ];
 
