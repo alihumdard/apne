@@ -171,10 +171,14 @@ export function ValidationQueue() {
       {/* The panel joins the table side by side only at 2xl. At xl its
           fixed width left the table 660px for the 698 it needs, so the
           name column was cut off on a 1366 laptop — the commonest width
-          there is. Below that the panel sits under the queue, full
-          width, where it has more room than it ever had beside it. */}
+          there is.
+          Below that it sits above the queue, not under it: it is what
+          the counsellor acts in, and under a list of ten it was off the
+          bottom of the screen. The order flips back at 2xl, where it is
+          the right-hand column. */}
       <div className="grid gap-5 2xl:grid-cols-[minmax(0,1fr)_360px]">
         <DataTable
+          className="max-[1535px]:order-2"
           columns={columns}
           rows={rows}
           rowKey={(item) => item.id}
@@ -194,11 +198,12 @@ export function ValidationQueue() {
           emptyDescription={t("queue.emptyQueueHint")}
         />
 
-        {/* sticky so the decision panel stays in view while the queue is
-            scrolled: the list is long and the buttons were ending up
-            well above the bottom of the page, leaving the column empty
-            beneath them. top-20 clears the sticky top bar. */}
-        <Card className="h-fit 2xl:sticky 2xl:top-20">
+        {/* The ring picks the card out from the queue below it: the two
+            are the same white on the same grey, and stacked they read as
+            one long block.
+            sticky from 2xl so it stays beside the queue while the list
+            is scrolled; top-20 clears the sticky top bar. */}
+        <Card className="h-fit ring-1 ring-primary/15 max-[1535px]:order-1 2xl:sticky 2xl:top-20">
           {selected ? (
             <>
               <CardHeader>
