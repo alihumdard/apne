@@ -1132,10 +1132,37 @@
     "auditTitle": "Journal d'audit",
     "auditSubtitle": "Consultez l'historique des actions effectuées sur la plateforme (traçabilité, sécurité et conformité).",
     "totalEvents": "Total des événements",
-    "activeUsers": "Utilisateurs actifs",
+    "activeUsers": "Utilisateurs actifs aujourd'hui",
     "sensitiveActions": "Actions sensibles",
     "failedAttempts": "Tentatives échouées",
     "actionLog": "Journal des actions",
+    "actions": {
+      "carte": {
+        "emission": "Émission de carte",
+        "active": "Carte activée",
+        "suspendue": "Carte suspendue",
+        "expiree": "Carte expirée"
+      },
+      "compte": {
+        "valide": "Compte validé",
+        "rejete": "Compte rejeté",
+        "desactive": "Compte désactivé",
+        "en_attente": "Compte remis en attente"
+      },
+      "validation": {
+        "valide": "Validation acceptée",
+        "rejete": "Validation refusée"
+      },
+      "offre": {
+        "changement_statut": "Changement de statut d'une offre"
+      },
+      "valider": "Étape validée",
+      "visa": {
+        "valider": "Étape de visa validée",
+        "rejeter": "Dossier de visa rejeté",
+        "complement": "Complément demandé"
+      }
+    },
     "dateTime": "Date & heure",
     "user": "Utilisateur",
     "action": "Action",

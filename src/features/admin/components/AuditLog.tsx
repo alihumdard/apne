@@ -25,6 +25,27 @@ import type { AuditEntry } from "@/types/supervision";
 
 const MODULES = ["Identité", "Emploi", "Visas", "Administration"];
 
+/**
+ * Reads the stored action as a sentence.
+ *
+ * The API builds some of these at runtime ("carte." + statut), so the
+ * list in the messages cannot be exhaustive. An action with no entry
+ * falls back to its own last segment, spelled out — "visa.complement"
+ * reads "Complement" rather than staying a dotted key on screen.
+ */
+function actionLabel(
+  action: string,
+  t: ReturnType<typeof useTranslations>,
+): string {
+  const key = `admin.actions.${action}`;
+  const label = t.has(key) ? t(key) : null;
+  if (label) return label;
+
+  const tail = action.split(".").pop() ?? action;
+  const words = tail.replaceAll("_", " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 /** S24 — audit log, with a before/after panel for sensitive changes. */
 export function AuditLog() {
   const t = useTranslations();
@@ -65,12 +86,20 @@ export function AuditLog() {
     {
       key: "action",
       header: t("admin.action"),
-      cell: (entry) => <span className="text-sm">{entry.action}</span>,
+      cell: (entry) => (
+        <span className="text-sm">{actionLabel(entry.action, t)}</span>
+      ),
     },
     {
       key: "entite",
       header: t("admin.entity"),
-      cell: (entry) => <span className="font-mono text-xs">{entry.entite}</span>,
+      // whitespace-nowrap: a reference is one token to read, and
+      // "VT-2026-00003" was wrapping across two lines in this column.
+      cell: (entry) => (
+        <span className="font-mono text-xs whitespace-nowrap">
+          {entry.entite}
+        </span>
+      ),
     },
     {
       key: "ip",
@@ -214,7 +243,10 @@ export function AuditLog() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <dl className="divide-y divide-border-subtle text-sm">
-                  <Row label={t("admin.action")} value={selected.action} />
+                  <Row
+                    label={t("admin.action")}
+                    value={actionLabel(selected.action, t)}
+                  />
                   <Row label={t("admin.user")} value={selected.utilisateur} />
                   <Row
                     label={t("common.role")}
