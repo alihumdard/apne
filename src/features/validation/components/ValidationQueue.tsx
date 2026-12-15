@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/shared/EmptyState";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -149,7 +150,7 @@ export function ValidationQueue() {
       <div role="tablist" className="flex flex-wrap gap-2">
         {TABS.map((tab) => {
           const isActive = activeType === tab.type;
-          const count = counts?.data[tab.type] ?? 0;
+          const count = counts?.data[tab.type];
           return (
             <button
               key={tab.type}
@@ -180,7 +181,7 @@ export function ValidationQueue() {
                     : "bg-canvas text-muted-foreground",
                 )}
               >
-                {count}
+                {count ?? "–"}
               </span>
             </button>
           );
@@ -391,6 +392,11 @@ export function ValidationQueue() {
                 </div>
               </CardContent>
             </>
+          ) : isPending ? (
+            <CardContent className="space-y-3 py-8">
+              <Skeleton className="mx-auto h-4 w-40" />
+              <Skeleton className="mx-auto h-4 w-64" />
+            </CardContent>
           ) : (
             <CardContent>
               <EmptyState
