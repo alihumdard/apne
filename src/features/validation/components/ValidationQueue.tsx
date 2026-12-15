@@ -69,7 +69,11 @@ export function ValidationQueue() {
   const { data: counts } = useValidationCounts();
 
   const [reason, setReason] = useState("");
-  const [feedback, setFeedback] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<{
+    kind: string;
+    /** The file it is about, so it does not follow the panel. */
+    libelle: string;
+  } | null>(null);
   const decide = useDecideValidation();
 
   const rows = data?.data ?? [];
@@ -293,18 +297,18 @@ export function ValidationQueue() {
                     role="status"
                     className={cn(
                       "rounded-lg px-3 py-2.5 text-sm",
-                      feedback === "reason-required"
+                      feedback.kind === "reason-required"
                         ? "bg-status-danger-subtle text-status-danger"
                         : "bg-status-success-subtle text-status-success",
                     )}
                   >
-                    {feedback === "reason-required"
+                    {feedback.kind === "reason-required"
                       ? t("queue.reasonRequired")
-                      : feedback === "rejected"
-                        ? t("queue.rejected")
+                      : feedback.kind === "rejected"
+                        ? t("queue.rejected", { nom: feedback.libelle })
                         : selected.type === "offre"
-                          ? t("queue.validatedOffer")
-                          : t("queue.validated")}
+                          ? t("queue.validatedOffer", { nom: feedback.libelle })
+                          : t("queue.validated", { nom: feedback.libelle })}
                   </p>
                 ) : null}
 
@@ -333,7 +337,13 @@ export function ValidationQueue() {
                       setFeedback(null);
                       decide.mutate(
                         { id: selected.reference, decision: "valide" },
-                        { onSuccess: () => setFeedback("validated") },
+                        {
+                          onSuccess: () =>
+                            setFeedback({
+                              kind: "validated",
+                              libelle: selected.libelle,
+                            }),
+                        },
                       );
                     }}
                   >
@@ -349,7 +359,10 @@ export function ValidationQueue() {
                       // The architecture requires a reason on every refusal,
                       // and the server enforces it too.
                       if (!reason.trim()) {
-                        setFeedback("reason-required");
+                        setFeedback({
+                          kind: "reason-required",
+                          libelle: selected.libelle,
+                        });
                         return;
                       }
 
@@ -363,7 +376,10 @@ export function ValidationQueue() {
                         {
                           onSuccess: () => {
                             setReason("");
-                            setFeedback("rejected");
+                            setFeedback({
+                              kind: "rejected",
+                              libelle: selected.libelle,
+                            });
                           },
                         },
                       );
