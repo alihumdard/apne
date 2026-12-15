@@ -25,12 +25,14 @@ import {
   useJobSeekerDashboard,
   useRecommendedOffers,
 } from "@/features/jobSeekers/hooks";
+import { useRegions } from "@/features/reference/hooks";
 import { formatDate } from "@/lib/format";
 
 /** S07 — job seeker dashboard. */
 export function SeekerDashboard() {
   const t = useTranslations();
   const { data: me } = useCurrentJobSeeker();
+  const { data: regions } = useRegions();
   const seeker = me?.data;
   const seekerId = seeker?.id ?? "";
 
@@ -218,21 +220,26 @@ export function SeekerDashboard() {
                   },
                   {
                     label: t("common.region"),
-                    value: seeker?.region_code ?? "—",
+                    value:
+                      regions?.data.find(
+                        (region) => region.code === seeker?.region_code,
+                      )?.nom ?? "—",
                   },
                   {
                     label: t("seeker.domain"),
-                    value: seeker ? t(`sectors.${seeker.secteur}`) : "—",
+                    value: seeker?.secteur
+                      ? t(`sectors.${seeker.secteur}`)
+                      : "—",
                   },
                   {
                     label: t("offers.experience"),
-                    value: seeker
+                    value: seeker?.experience
                       ? t(`experienceLevels.${seeker.experience}`)
                       : "—",
                   },
                   {
                     label: t("offers.educationLevel"),
-                    value: seeker
+                    value: seeker?.niveau_etudes
                       ? t(`educationLevels.${seeker.niveau_etudes}`)
                       : "—",
                   },

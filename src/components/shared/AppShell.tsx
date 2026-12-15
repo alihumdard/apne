@@ -108,7 +108,47 @@ export function AppShell({
   );
 }
 
-/** Holds the sidebar's footprint while the active state streams in. */
+/**
+ * Holds the sidebar's shape while the active state streams in.
+ *
+ * It was a bare green column, so the sidebar appeared empty and then
+ * filled, which read as a page that had failed to load. Drawing the
+ * same blocks in the same places makes the real one arrive rather than
+ * appear: logo, a run of entries, the footer.
+ */
 function SidebarFallback() {
-  return <div className="h-full w-64 bg-sidebar" aria-hidden="true" />;
+  return (
+    <div
+      className="flex h-full w-64 flex-col bg-sidebar"
+      aria-hidden="true"
+    >
+      <div className="flex items-center gap-3 border-b border-sidebar-foreground/10 px-4 py-4">
+        <div className="size-12 shrink-0 rounded-xl bg-sidebar-foreground/15" />
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <div className="h-3.5 w-16 rounded bg-sidebar-foreground/20" />
+          <div className="h-2.5 w-24 rounded bg-sidebar-foreground/10" />
+        </div>
+      </div>
+
+      <div className="flex-1 space-y-1 px-3 py-4">
+        {Array.from({ length: 8 }).map((_, index) => (
+          <div key={index} className="flex h-11 items-center gap-3 px-3">
+            <div className="size-5 shrink-0 rounded bg-sidebar-foreground/15" />
+            <div
+              className="h-3 rounded bg-sidebar-foreground/12"
+              // Entries are not all the same length; a column of
+              // identical bars looks like a loading graphic rather than
+              // the menu that is about to replace it.
+              style={{ width: `${[68, 86, 60, 78, 64, 90, 56, 72][index]}%` }}
+            />
+          </div>
+        ))}
+      </div>
+
+      <div className="space-y-1 border-t border-sidebar-foreground/10 px-3 py-4">
+        <div className="h-4 w-40 rounded bg-sidebar-foreground/12" />
+        <div className="h-4 w-28 rounded bg-sidebar-foreground/10" />
+      </div>
+    </div>
+  );
 }
