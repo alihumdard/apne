@@ -45,7 +45,9 @@ export function PermissionMatrix() {
               key={entry.role}
               className="flex items-center justify-between gap-2 rounded-lg border border-border-subtle px-3 py-2.5"
             >
-              <span className="min-w-0 truncate text-sm font-semibold text-primary-dark">
+              {/* The card is wide enough for these names; truncating
+                  left "Agent instructe…" and "Représentant …". */}
+              <span className="min-w-0 text-sm font-semibold text-balance text-primary-dark">
                 {t(`roles.${entry.role}`)}
               </span>
               <Badge tone="muted">
@@ -78,8 +80,15 @@ export function PermissionMatrix() {
                   {t("admin.featurePermission")}
                 </TableHead>
                 {roles.map((entry) => (
-                  <TableHead key={entry.role} className="text-center">
-                    <span className="block max-w-20 text-[11px] leading-tight">
+                  // whitespace-normal overrides TableHead's nowrap: seven
+                  // role names across one row need to wrap, and without
+                  // this "Représentant ministériel" ran out of its column
+                  // and over the one beside it.
+                  <TableHead
+                    key={entry.role}
+                    className="w-24 text-center align-bottom whitespace-normal"
+                  >
+                    <span className="block text-[11px] leading-tight normal-case">
                       {t(`roles.${entry.role}`)}
                     </span>
                   </TableHead>
