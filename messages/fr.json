@@ -489,7 +489,9 @@
     "verifyEmailMissing": "Ce lien est incomplet. Ouvrez-le directement depuis l'e-mail que nous vous avons envoyé.",
     "verifyEmailResend": "Renvoyer le lien",
     "verifyEmailResent": "Un nouveau lien vient de vous être envoyé.",
-    "registerCheckEmail": "Un e-mail de confirmation vient de vous être envoyé. Confirmez votre adresse pour que votre dossier soit transmis à un conseiller."
+    "registerCheckEmail": "Un e-mail de confirmation vient de vous être envoyé. Confirmez votre adresse pour que votre dossier soit transmis à un conseiller.",
+    "registerDoneTitle": "Votre compte a bien été créé",
+    "registerDoneHint": "Vous ne trouvez pas l'e-mail ? Pensez à regarder dans vos courriers indésirables."
   },
   "publicPages": {
     "employersTitle": "Espace Employeurs",

@@ -16,6 +16,7 @@ import { CheckboxField } from "@/components/shared/CheckboxField";
 import { FormField } from "@/components/shared/FormField";
 import { PasswordInput } from "@/components/shared/PasswordInput";
 import { SelectField } from "@/components/shared/SelectField";
+import { SuccessDialog } from "@/components/shared/SuccessDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -125,15 +126,27 @@ function ValidationNotice() {
   );
 }
 
+/**
+ * Confirms the account in front of the page rather than under the form.
+ *
+ * As a line below the submit button it sat past the fold on a form this
+ * long, so the visitor pressed "Créer mon compte" and saw nothing move.
+ * Dismissing it is enough: the account exists either way, and the step
+ * that remains is in the visitor's mailbox, not on this screen.
+ */
 function SubmittedNotice() {
   const t = useTranslations("auth");
+  const [dismissed, setDismissed] = useState(false);
+
   return (
-    <p
-      role="status"
-      className="rounded-lg bg-status-success-subtle px-3 py-2.5 text-sm text-status-success"
+    <SuccessDialog
+      open={!dismissed}
+      title={t("registerDoneTitle")}
+      description={t("registerCheckEmail")}
+      onClose={() => setDismissed(true)}
     >
-      {t("registerCheckEmail")}
-    </p>
+      <p className="text-xs text-muted-foreground">{t("registerDoneHint")}</p>
+    </SuccessDialog>
   );
 }
 
