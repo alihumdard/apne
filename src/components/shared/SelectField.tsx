@@ -53,7 +53,11 @@ export function SelectField<
         name={name}
         render={({ field }) => (
           <Select
-            value={field.value ? String(field.value) : undefined}
+            // "" and not undefined while the field is empty: undefined
+            // tells Radix the select is uncontrolled, so the first
+            // choice switched it from uncontrolled to controlled and
+            // React warned that the value could be dropped.
+            value={field.value == null ? "" : String(field.value)}
             onValueChange={field.onChange}
           >
             <SelectTrigger
