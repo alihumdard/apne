@@ -169,7 +169,12 @@ export function DataTable<T>({
                     onClick={onRowClick ? () => onRowClick(row) : undefined}
                     className={cn(
                       onRowClick && "cursor-pointer",
-                      isSelected && "bg-primary-subtle hover:bg-primary-subtle",
+                      // A deeper fill than primary-subtle, which on the
+                      // page's grey was barely a tint, plus a bar down
+                      // the left edge: scanning a long list, the bar is
+                      // what finds the open row, not the fill.
+                      isSelected &&
+                        "bg-primary/12 shadow-[inset_3px_0_0_0_var(--color-primary)] hover:bg-primary/12",
                     )}
                     aria-selected={onRowClick ? isSelected : undefined}
                   >
