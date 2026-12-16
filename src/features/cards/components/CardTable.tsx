@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { DataTable, type Column } from "@/components/shared/DataTable";
+import { REFERENCE_COLUMN } from "@/components/shared/NameCell";
 import { FilterBar } from "@/components/shared/FilterBar";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { REGIONS } from "@/config/roles";
@@ -29,6 +30,8 @@ export function CardTable() {
     {
       key: "id",
       header: t("staff.cardNumber"),
+      className: REFERENCE_COLUMN,
+      headerClassName: REFERENCE_COLUMN,
       cell: (card) => (
         <span className="font-mono text-sm font-semibold text-primary-dark">
           {card.id}

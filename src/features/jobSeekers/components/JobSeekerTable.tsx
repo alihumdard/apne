@@ -5,7 +5,11 @@ import { useTranslations } from "next-intl";
 import { DataTable, type Column } from "@/components/shared/DataTable";
 import { FilterBar } from "@/components/shared/FilterBar";
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { NameCell, ReferenceCell } from "@/components/shared/NameCell";
+import {
+  NameCell,
+  REFERENCE_COLUMN,
+  ReferenceCell,
+} from "@/components/shared/NameCell";
 import { ACCOUNT_STATUSES } from "@/config/statuses";
 import { useJobSeekers } from "@/features/jobSeekers/hooks";
 import { formatDate } from "@/lib/format";
@@ -31,6 +35,8 @@ export function JobSeekerTable() {
     {
       key: "identifiant",
       header: t("common.reference"),
+      className: REFERENCE_COLUMN,
+      headerClassName: REFERENCE_COLUMN,
       cell: (seeker) => <ReferenceCell reference={seeker.id} />,
     },
     {

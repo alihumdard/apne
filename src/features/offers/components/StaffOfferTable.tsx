@@ -84,14 +84,16 @@ export function StaffOfferTable({ employerId }: { employerId?: string } = {}) {
     {
       key: "statut",
       header: t("common.status"),
+      className: "w-44",
+      headerClassName: "w-44",
       cell: (offer) => <StatusBadge kind="offer" status={offer.statut} />,
     },
     {
       key: "nb_candidatures",
       header: t("offers.applications"),
       sortable: true,
-      className: "text-right",
-      headerClassName: "text-right",
+      className: "w-28 text-right",
+      headerClassName: "w-28 text-right",
       cell: (offer) => (
         <span className="font-semibold">
           {formatNumber(offer.nb_candidatures)}
@@ -101,8 +103,8 @@ export function StaffOfferTable({ employerId }: { employerId?: string } = {}) {
     {
       key: "actions",
       header: t("common.actions"),
-      className: "text-right",
-      headerClassName: "text-right",
+      className: "w-24 text-right",
+      headerClassName: "w-24 text-right",
       cell: (offer) => (
         <Button asChild variant="ghost" size="sm">
           <Link href={`/offres/${offer.id}`}>{t("common.view")}</Link>
@@ -143,7 +145,7 @@ export function StaffOfferTable({ employerId }: { employerId?: string } = {}) {
       {/* Beside the filters, where every other list screen puts the
           action that adds a row. It used to sit in the page banner,
           over the photograph that runs along it. */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 flex-1">
           <FilterBar
             params={params}

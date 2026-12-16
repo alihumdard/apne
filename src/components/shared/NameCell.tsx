@@ -34,7 +34,13 @@ export function NameCell({
  * Monospaced, because this is read and compared character by character
  * against a card or a form — which is the same reason it cannot share a
  * cell with the name.
+ *
+ * REFERENCE_COLUMN is the width its column wants: these are fixed-length
+ * strings, and left to the table's own sharing the column took twice
+ * what the text needs and opened a gap beside it.
  */
+export const REFERENCE_COLUMN = "w-48";
+
 export function ReferenceCell({
   reference,
   className,

@@ -15,7 +15,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { NameCell, ReferenceCell } from "@/components/shared/NameCell";
+import {
+  NameCell,
+  REFERENCE_COLUMN,
+  ReferenceCell,
+} from "@/components/shared/NameCell";
 import { REGIONS } from "@/config/roles";
 import {
   useDecideValidation,
@@ -93,6 +97,8 @@ export function ValidationQueue() {
     {
       key: "reference",
       header: t("common.reference"),
+      className: REFERENCE_COLUMN,
+      headerClassName: REFERENCE_COLUMN,
       cell: (item) => <ReferenceCell reference={item.reference} />,
     },
     {

@@ -6,7 +6,11 @@ import { DataTable, type Column } from "@/components/shared/DataTable";
 import { FilterBar } from "@/components/shared/FilterBar";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Badge } from "@/components/ui/badge";
-import { NameCell, ReferenceCell } from "@/components/shared/NameCell";
+import {
+  NameCell,
+  REFERENCE_COLUMN,
+  ReferenceCell,
+} from "@/components/shared/NameCell";
 import { ACCOUNT_STATUSES } from "@/config/statuses";
 import { useEmployers } from "@/features/employers/hooks";
 import { useRegions, useSectors } from "@/features/reference/hooks";
@@ -37,6 +41,8 @@ export function EmployerTable() {
     {
       key: "identifiant",
       header: t("common.reference"),
+      className: REFERENCE_COLUMN,
+      headerClassName: REFERENCE_COLUMN,
       cell: (row) => <ReferenceCell reference={row.id} />,
     },
     {
