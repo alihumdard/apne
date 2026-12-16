@@ -5,6 +5,14 @@ import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -114,10 +122,7 @@ export function CvSectionEditor<S extends CvSection>({
   const busy = add.isPending || update.isPending;
 
   const form = (
-    <form
-      onSubmit={submit}
-      className="space-y-3 rounded-lg border border-border-subtle bg-canvas p-4"
-    >
+    <form onSubmit={submit} className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-2">
         {fields.map((field) => {
           const id = `${section}-${field.name}`;
@@ -203,19 +208,32 @@ export function CvSectionEditor<S extends CvSection>({
 
   return (
     <div className="space-y-3">
-      {open === "new" ? (
-        form
-      ) : (
-        <Button variant="accent" size="sm" onClick={() => start()}>
-          <Plus aria-hidden="true" />
-          {addLabel}
-        </Button>
-      )}
+      {/* In a dialog, not under the list: five fields opened 300px of
+          page on a screen that already carries four of these sections,
+          and the entry being corrected scrolled away from its own
+          form. */}
+      <Dialog
+        open={open !== null}
+        onOpenChange={(next) => (next ? start() : close())}
+      >
+        <DialogTrigger asChild>
+          <Button variant="accent" size="sm">
+            <Plus aria-hidden="true" />
+            {addLabel}
+          </Button>
+        </DialogTrigger>
 
-      {entries.map((entry) =>
-        open === entry.id ? (
-          <div key={entry.id}>{form}</div>
-        ) : (
+        <DialogContent closeLabel={t("common.close")}>
+          <DialogHeader>
+            <DialogTitle>
+              {open === "new" ? addLabel : t("common.edit")}
+            </DialogTitle>
+          </DialogHeader>
+          <DialogBody>{form}</DialogBody>
+        </DialogContent>
+      </Dialog>
+
+      {entries.map((entry) => (
           <article
             key={entry.id}
             className="rounded-lg border border-border-subtle p-4"
@@ -244,10 +262,9 @@ export function CvSectionEditor<S extends CvSection>({
               </div>
             </div>
           </article>
-        ),
-      )}
+      ))}
 
-      {entries.length === 0 && open !== "new" ? (
+      {entries.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t("seeker.cvEmpty")}</p>
       ) : null}
 

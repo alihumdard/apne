@@ -1,6 +1,5 @@
 "use client";
 
-import { User } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -9,10 +8,14 @@ import { FormField } from "@/components/shared/FormField";
 import { SelectField } from "@/components/shared/SelectField";
 import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input, Textarea } from "@/components/ui/input";
 import { formErrors } from "@/features/auth/hooks";
 import { useUpdateJobSeeker } from "@/features/jobSeekers/hooks";
@@ -40,17 +43,17 @@ type Values = {
 /**
  * S08 — the seeker corrects their own profile.
  *
- * It replaces the card it edits rather than opening over it. A modal
- * <dialog> was the first shape, but Radix portals a select's list to
- * document.body, outside the dialog, and a modal dialog makes
- * everything outside itself inert: every dropdown rendered and none of
- * them could be clicked.
+ * In a dialog, like every other form on these screens. It is Radix's
+ * Dialog and not the native <dialog>, which cannot hold a Radix Select
+ * — see components/ui/dialog.
  */
 export function ProfileEditForm({
   seeker,
+  open,
   onClose,
 }: {
   seeker: JobSeeker;
+  open: boolean;
   onClose: () => void;
 }) {
   const t = useTranslations();
@@ -85,8 +88,10 @@ export function ProfileEditForm({
   const failure = update.error ? formErrors(update.error).message : null;
 
   return (
-    <Card>
-      <form
+    <Dialog open={open} onOpenChange={(next) => (next ? undefined : onClose())}>
+      <DialogContent closeLabel={t("common.close")}>
+        <form
+          className="flex min-h-0 flex-col"
         onSubmit={handleSubmit((values) =>
           update.mutate(
             {
@@ -105,17 +110,14 @@ export function ProfileEditForm({
         )}
         noValidate
       >
-        <CardHeader className="block">
-          <CardTitle>
-            <User className="size-4" aria-hidden="true" />
-            {t("seeker.editProfile")}
-          </CardTitle>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {t("seeker.editProfileHint")}
-          </p>
-        </CardHeader>
+          <DialogHeader>
+            <DialogTitle>{t("seeker.editProfile")}</DialogTitle>
+            <DialogDescription>
+              {t("seeker.editProfileHint")}
+            </DialogDescription>
+          </DialogHeader>
 
-        <div className="grid gap-4 p-5 sm:grid-cols-2">
+          <DialogBody className="grid gap-4 sm:grid-cols-2">
           <FormField
             label={t("seeker.trade")}
             error={formState.errors.metier?.message}
@@ -208,9 +210,9 @@ export function ProfileEditForm({
               {failure}
             </p>
           ) : null}
-        </div>
+          </DialogBody>
 
-        <div className="flex justify-end gap-2 border-t border-border-subtle px-5 py-4">
+          <DialogFooter>
           <Button
             type="button"
             variant="ghost"
@@ -222,8 +224,9 @@ export function ProfileEditForm({
           <Button type="submit" disabled={update.isPending}>
             {update.isPending ? t("common.loading") : t("common.save")}
           </Button>
-        </div>
-      </form>
-    </Card>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 }

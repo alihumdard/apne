@@ -47,9 +47,6 @@ export function SeekerProfile() {
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="space-y-5">
-        {editing ? (
-          <ProfileEditForm seeker={seeker} onClose={() => setEditing(false)} />
-        ) : (
         <Card>
           <CardHeader>
             <CardTitle>
@@ -111,7 +108,6 @@ export function SeekerProfile() {
             </dl>
           </CardContent>
         </Card>
-        )}
 
         <Card>
           <CardHeader>
@@ -364,6 +360,11 @@ export function SeekerProfile() {
         </Card>
       </aside>
 
+      <ProfileEditForm
+        seeker={seeker}
+        open={editing}
+        onClose={() => setEditing(false)}
+      />
     </div>
   );
 }
