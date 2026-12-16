@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Download, FileText, Trash2, TriangleAlert } from "lucide-react";
+import { Check, Clock, Download, FileText, Trash2, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -54,7 +54,9 @@ export function SeekerDocuments() {
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
 
   const documents = data?.data ?? [];
-  const providedTypes = new Set(documents.map((document) => document.type));
+  const statusByType = new Map(
+    documents.map((document) => [document.type, document.statut]),
+  );
 
   const handleFiles = (files: File[]) => {
     const file = files[0];
@@ -122,7 +124,8 @@ export function SeekerDocuments() {
             </p>
             <ul className="space-y-2">
               {REQUIRED_DOCUMENTS.map((required) => {
-                const provided = providedTypes.has(required);
+                const status = statusByType.get(required) ?? "a_fournir";
+                const provided = status === "verifie";
                 return (
                   <li
                     key={required}
@@ -134,9 +137,15 @@ export function SeekerDocuments() {
                           className="size-4 shrink-0 text-status-success"
                           aria-hidden="true"
                         />
-                      ) : (
+                      ) : status === "a_fournir" ? (
                         <TriangleAlert
                           className="size-4 shrink-0 text-status-pending"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        // Submitted, and now the counsellor's to read.
+                        <Clock
+                          className="size-4 shrink-0 text-muted-foreground"
                           aria-hidden="true"
                         />
                       )}
@@ -144,10 +153,7 @@ export function SeekerDocuments() {
                         {t(`documentTypes.${required}`)}
                       </span>
                     </span>
-                    <StatusBadge
-                      kind="document"
-                      status={provided ? "verifie" : "a_fournir"}
-                    />
+                    <StatusBadge kind="document" status={status} />
                   </li>
                 );
               })}
