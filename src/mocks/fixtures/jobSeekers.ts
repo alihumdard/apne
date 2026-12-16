@@ -96,6 +96,7 @@ const AMINA: JobSeeker = {
       fichier: "CNI_Amina_Issa.pdf",
       date_ajout: daysBefore(42),
       statut: "verifie",
+      motif: null,
       taille_ko: 420,
     },
     {
@@ -104,6 +105,7 @@ const AMINA: JobSeeker = {
       fichier: "Diplome_Licence.pdf",
       date_ajout: daysBefore(40),
       statut: "verifie",
+      motif: null,
       taille_ko: 680,
     },
     {
@@ -112,6 +114,7 @@ const AMINA: JobSeeker = {
       fichier: "Attestation_Niger_Telecom.pdf",
       date_ajout: daysBefore(38),
       statut: "en_attente",
+      motif: null,
       taille_ko: 310,
     },
   ],
@@ -191,6 +194,7 @@ function buildJobSeekers(): JobSeeker[] {
           fichier: `CNI_${prenom}_${nom}.pdf`,
           date_ajout: daysBefore(int(rng, 5, 120)),
           statut: chance(rng, 0.8) ? "verifie" : "en_attente",
+          motif: null,
           taille_ko: int(rng, 150, 900),
         },
       ],

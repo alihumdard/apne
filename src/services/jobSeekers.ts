@@ -97,6 +97,23 @@ export const jobSeekersService = {
   deleteDocument: (id: string, documentId: string) =>
     apiDelete<void>(`/job-seekers/${id}/documents/${documentId}`),
 
+  /**
+   * A counsellor accepts or refuses a filed document.
+   *
+   * A refusal carries its reason: the seeker is told it, and has to
+   * know what to put right.
+   */
+  decideDocument: (
+    id: string,
+    documentId: string,
+    statut: "verifie" | "rejete",
+    motif?: string,
+  ) =>
+    apiPatch<Resource<SeekerDocument>>(
+      `/job-seekers/${id}/documents/${documentId}`,
+      { statut, motif: motif ?? null },
+    ),
+
   downloadDocument: (id: string, documentId: string, filename: string) =>
     apiDownload(`/job-seekers/${id}/documents/${documentId}/fichier`, filename),
 

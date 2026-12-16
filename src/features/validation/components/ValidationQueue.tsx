@@ -8,6 +8,7 @@ import { DataTable, type Column } from "@/components/shared/DataTable";
 import { FactRow } from "@/components/shared/FactRow";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { StatusBadge } from "@/components/shared/StatusBadge";
+import { DocumentDecisions } from "@/features/validation/components/DocumentDecisions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -254,34 +255,8 @@ export function ValidationQueue() {
                   />
                 </dl>
 
-                {selected.documents.length ? (
-                  <div>
-                    <p className="mb-2 flex items-center gap-2 text-sm font-bold text-primary-dark">
-                      <FileText className="size-4" aria-hidden="true" />
-                      {t("queue.submittedDocuments")}
-                    </p>
-                    <ul className="space-y-2">
-                      {selected.documents.map((document) => (
-                        <li
-                          key={document.fichier}
-                          className="flex items-center justify-between gap-2 rounded-lg border border-border-subtle px-3 py-2"
-                        >
-                          <span className="min-w-0 flex-1 truncate text-sm">
-                            {t(`documentTypes.${document.type}`)}
-                          </span>
-                          <StatusBadge
-                            kind="document"
-                            status={
-                              document.statut === "verifie"
-                                ? "verifie"
-                                : "en_attente"
-                            }
-                          />
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
+                <DocumentDecisions item={selected} />
+
 
                 <div className="space-y-1.5">
                   <Label htmlFor="reject-reason">

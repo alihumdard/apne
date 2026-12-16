@@ -1,3 +1,4 @@
+import type { DocumentStatus } from "@/config/statuses";
 import type { RegionCode, Role } from "@/config/roles";
 import type { AgentStatus } from "@/config/statuses";
 
@@ -81,5 +82,12 @@ export type ValidationItem = {
    * seekers only; the API omits it for employers and offers.
    */
   email_confirme?: boolean;
-  documents: { type: string; fichier: string; statut: string }[];
+  /** The papers filed with this request, for the counsellor to rule on. */
+  documents: {
+    id: string;
+    type: string;
+    fichier: string;
+    statut: DocumentStatus;
+    motif: string | null;
+  }[];
 };

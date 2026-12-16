@@ -50,6 +50,8 @@ export type SeekerDocument = {
   fichier: string;
   date_ajout: string;
   statut: DocumentStatus;
+  /** Why a counsellor refused it, so the seeker knows what to put right. */
+  motif: string | null;
   taille_ko: number;
 };
 

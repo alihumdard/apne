@@ -33,9 +33,11 @@ function buildQueue(): ValidationItem[] {
       date_demande: seeker.date_inscription,
       attente_jours: daysWaiting(seeker.date_inscription),
       documents: seeker.documents.map((document) => ({
+        id: document.id,
         type: document.type,
         fichier: document.fichier,
         statut: document.statut,
+        motif: document.motif,
       })),
     }));
 
@@ -64,7 +66,13 @@ function buildQueue(): ValidationItem[] {
       date_demande: daysBefore(index + 2),
       attente_jours: index + 2,
       documents: [
-        { type: "justificatif_entreprise", fichier: "RCCM.pdf", statut: "verifie" },
+        {
+          id: `doc-emp-${employer.id}`,
+          type: "justificatif_entreprise",
+          fichier: "RCCM.pdf",
+          statut: "verifie" as const,
+          motif: null,
+        },
       ],
     }));
 
