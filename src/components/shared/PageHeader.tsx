@@ -35,10 +35,7 @@ export function PageHeader({
         className,
       )}
     >
-      {/* The artwork keeps clear of the actions: a button floating over
-          a photograph of a skyline reads as pasted on, and the
-          photograph is decoration either way. */}
-      <Skyline narrow={Boolean(actions)} />
+      <Skyline />
       <div className="relative flex flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5">
         <div className="min-w-0 flex-1">
           {breadcrumb?.length ? (
@@ -63,9 +60,7 @@ export function PageHeader({
           </div>
         </div>
         {actions ? (
-          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-            {actions}
-          </div>
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">{actions}</div>
         ) : null}
       </div>
     </header>
@@ -80,16 +75,10 @@ export function PageHeader({
  * Hidden below sm, where the band is too narrow for it to read as anything
  * but noise behind the text.
  */
-function Skyline({ narrow = false }: { narrow?: boolean }) {
+function Skyline() {
   return (
     <div
-      className={cn(
-        "pointer-events-none absolute inset-y-0 hidden sm:block",
-        // Stopping short of the right edge, not narrower from it: a
-        // button sits against that edge, and a narrower strip still
-        // runs underneath it.
-        narrow ? "right-56 w-1/3 lg:w-2/5" : "right-0 w-2/3 lg:w-1/2",
-      )}
+      className="pointer-events-none absolute inset-y-0 right-0 hidden w-2/3 sm:block lg:w-1/2"
       aria-hidden="true"
     >
       <Image
@@ -99,12 +88,8 @@ function Skyline({ narrow = false }: { narrow?: boolean }) {
         sizes="(max-width: 1024px) 66vw, 50vw"
         className="object-cover object-right"
       />
-      {/* Carries the photograph into the band's own green on its left
-          edge, and on its right too when it stops short of one. */}
+      {/* Carries the photograph into the band's own green on its left edge. */}
       <div className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/55 to-transparent" />
-      {narrow ? (
-        <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-primary-dark to-transparent" />
-      ) : null}
     </div>
   );
 }
