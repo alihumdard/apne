@@ -1152,10 +1152,17 @@
         "expiree": "Carte expirée"
       },
       "compte": {
+        "creation": "Création d'un compte agent",
+        "code_activation": "Code d'activation émis",
         "valide": "Compte validé",
         "rejete": "Compte rejeté",
         "desactive": "Compte désactivé",
         "en_attente": "Compte remis en attente"
+      },
+      "referentiel": {
+        "creation": "Entrée ajoutée à un référentiel",
+        "modification": "Entrée d'un référentiel modifiée",
+        "suppression": "Entrée supprimée d'un référentiel"
       },
       "validation": {
         "valide": "Validation acceptée",
