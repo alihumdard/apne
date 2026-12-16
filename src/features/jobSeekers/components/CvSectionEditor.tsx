@@ -66,10 +66,16 @@ export function CvSectionEditor<S extends CvSection>({
     setOpen(entry ? entry.id : "new");
     setValues(
       Object.fromEntries(
-        fields.map((field) => [
-          field.name,
-          entry?.[field.name] == null ? "" : String(entry[field.name]),
-        ]),
+        fields.map((field) => {
+          const stored = entry?.[field.name];
+          if (stored != null) return [field.name, String(stored)];
+
+          // A select with no stored value shows its first option, so
+          // that is the value it holds. Starting it empty sent null for
+          // a field the screen showed as chosen, and the save failed on
+          // a rule the person had no way to see they had broken.
+          return [field.name, field.options ? field.options[0].value : ""];
+        }),
       ),
     );
   };
@@ -125,7 +131,7 @@ export function CvSectionEditor<S extends CvSection>({
               </Label>
               {field.options ? (
                 <Select
-                  value={values[field.name] || field.options[0].value}
+                  value={values[field.name] ?? field.options[0].value}
                   onValueChange={(value) =>
                     setValues((current) => ({ ...current, [field.name]: value }))
                   }
