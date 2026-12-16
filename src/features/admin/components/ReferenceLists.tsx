@@ -25,6 +25,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  SELECTED_ROW,
 } from "@/components/ui/table";
 import { useReferenceList } from "@/features/admin/hooks";
 import {
@@ -77,6 +78,8 @@ function ReferenceTable({ list }: { list: ReferenceList }) {
   const [values, setValues] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
+  /** Once the code is typed by hand it stops following the label. */
+  const [codeEdited, setCodeEdited] = useState(false);
   const [page, setPage] = useState(1);
 
   const rows = query.data?.data ?? [];
@@ -94,6 +97,7 @@ function ReferenceTable({ list }: { list: ReferenceList }) {
 
   const start = (entry?: (typeof rows)[number]) => {
     setError(null);
+    setCodeEdited(false);
     setOpen(entry ? entry.id : "new");
     setValues({
       nom: entry?.nom ?? "",
@@ -129,6 +133,21 @@ function ReferenceTable({ list }: { list: ReferenceList }) {
     return <Skeleton className="h-96 rounded-xl" />;
   }
 
+  /**
+   * The identifier form of a label: lowercase, unaccented, underscores.
+   *
+   * "Mines & Énergie" becomes "mines_energie", which is the shape the
+   * existing codes take and the one the field accepts.
+   */
+  function slug(value: string): string {
+    return value
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "");
+  }
+
   const form = (
     <form
       onSubmit={submit}
@@ -142,9 +161,19 @@ function ReferenceTable({ list }: { list: ReferenceList }) {
           id="ref-nom"
           value={values.nom ?? ""}
           required
-          onChange={(event) =>
-            setValues((current) => ({ ...current, nom: event.target.value }))
-          }
+          onChange={(event) => {
+            const nom = event.target.value;
+            setValues((current) => ({
+              ...current,
+              nom,
+              // Follow the label only while the code has not been
+              // written by hand, and never on an entry already saved:
+              // other records store the code, so changing it is not a
+              // rename.
+              code:
+                open === "new" && !codeEdited ? slug(nom) : current.code,
+            }));
+          }}
         />
       </div>
 
@@ -160,10 +189,25 @@ function ReferenceTable({ list }: { list: ReferenceList }) {
             pattern="[a-z0-9_]+"
             // The code is an identifier other records store, not a label.
             title={t("admin.referenceCodeHint")}
-            onChange={(event) =>
-              setValues((current) => ({ ...current, code: event.target.value }))
+            // Without this the browser refuses it in its own language —
+            // "Please match the format requested" on a French screen.
+            onInvalid={(event) =>
+              event.currentTarget.setCustomValidity(
+                t("admin.referenceCodeHint"),
+              )
             }
+            onChange={(event) => {
+              event.currentTarget.setCustomValidity("");
+              setCodeEdited(true);
+              setValues((current) => ({
+                ...current,
+                code: slug(event.target.value),
+              }));
+            }}
           />
+          <p className="mt-1 text-xs text-muted-foreground">
+            {t("admin.referenceCodeHint")}
+          </p>
         </div>
       ) : null}
 
@@ -238,7 +282,9 @@ function ReferenceTable({ list }: { list: ReferenceList }) {
           <TableBody>
             {visible.map((entry) =>
               open === entry.id ? (
-                <TableRow key={entry.id}>
+                // The row being corrected keeps the mark the lists use
+                // for the row whose detail is open.
+                <TableRow key={entry.id} className={SELECTED_ROW}>
                   <TableCell colSpan={5}>{form}</TableCell>
                 </TableRow>
               ) : (

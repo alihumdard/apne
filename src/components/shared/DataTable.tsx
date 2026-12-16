@@ -19,6 +19,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  SELECTED_ROW,
 } from "@/components/ui/table";
 import type { ListParams, Paginated } from "@/lib/api/types";
 import { parseSort } from "@/lib/api/types";
@@ -169,12 +170,7 @@ export function DataTable<T>({
                     onClick={onRowClick ? () => onRowClick(row) : undefined}
                     className={cn(
                       onRowClick && "cursor-pointer",
-                      // A deeper fill than primary-subtle, which on the
-                      // page's grey was barely a tint, plus a bar down
-                      // the left edge: scanning a long list, the bar is
-                      // what finds the open row, not the fill.
-                      isSelected &&
-                        "bg-primary/12 shadow-[inset_3px_0_0_0_var(--color-primary)] hover:bg-primary/12",
+                      isSelected && SELECTED_ROW,
                     )}
                     aria-selected={onRowClick ? isSelected : undefined}
                   >

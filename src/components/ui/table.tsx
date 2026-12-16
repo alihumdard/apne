@@ -59,6 +59,16 @@ export function TableRow({
   );
 }
 
+/**
+ * How a table marks the row whose detail is on screen.
+ *
+ * A fill alone was barely a tint over the page's grey; the bar down the
+ * left edge is what the eye lands on when scanning a column of names.
+ * Shared so a table built by hand marks it as DataTable does.
+ */
+export const SELECTED_ROW =
+  "bg-primary/12 shadow-[inset_3px_0_0_0_var(--color-primary)] hover:bg-primary/12";
+
 export function TableHead({
   className,
   ...props
