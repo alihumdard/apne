@@ -51,7 +51,7 @@ export function TableRow({
   return (
     <tr
       className={cn(
-        "border-b border-border-subtle transition-colors last:border-0 hover:bg-canvas/60",
+        "border-b border-border-subtle transition-colors last:border-0 hover:bg-canvas",
         className,
       )}
       {...props}
@@ -67,7 +67,7 @@ export function TableRow({
  * Shared so a table built by hand marks it as DataTable does.
  */
 export const SELECTED_ROW =
-  "bg-primary/12 shadow-[inset_3px_0_0_0_var(--color-primary)] hover:bg-primary/12";
+  "bg-primary/20 shadow-[inset_4px_0_0_0_var(--color-primary)] hover:bg-primary/20";
 
 export function TableHead({
   className,
