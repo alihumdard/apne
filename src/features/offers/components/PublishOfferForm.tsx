@@ -371,7 +371,10 @@ export function PublishOfferForm() {
               </p>
             ) : null}
 
-            <div className="grid gap-2 sm:grid-cols-2">
+            {/* Stacked: the preview column is 380px, so two buttons in
+                a row left each about 170 and broke "Soumettre pour
+                validation" across two lines inside a 44px button. */}
+            <div className="grid gap-2">
               <Button
                 type="submit"
                 variant="outline"
