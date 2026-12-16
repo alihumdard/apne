@@ -26,7 +26,10 @@ export type CreateOfferBody = {
   experience?: string;
   lieu?: string;
   nombre_postes: number;
-  description?: string;
+  /** Required: an offer job seekers will read needs something in it. */
+  description: string;
+  /** The skills asked for, comma-separated, as the employer writes them. */
+  competences?: string;
   missions?: string[];
   profil_recherche?: string[];
   /** null means "to be negotiated". */

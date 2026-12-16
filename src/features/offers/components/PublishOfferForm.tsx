@@ -102,6 +102,10 @@ export function PublishOfferForm() {
           experience: values.experience,
           nombre_postes: Number(values.nombre_postes) || 1,
           description: values.description,
+          // The skills the offer asks for, which carry 40% of the
+          // matching score. The field was filled in and shown in the
+          // preview, and then left out of the request.
+          competences: values.competences,
           // Empty means "to be negotiated", which the API stores as null.
           salaire_min: values.salaire_min ? Number(values.salaire_min) : null,
           salaire_max: values.salaire_max ? Number(values.salaire_max) : null,
