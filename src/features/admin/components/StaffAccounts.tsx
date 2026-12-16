@@ -140,48 +140,51 @@ export function StaffAccounts() {
         />
       </div>
 
-      {/* Side by side only at 2xl. At xl the fixed panel left the table
-          720px for the 877 it needs, so it scrolled sideways inside its
-          own box and the first column — the names — was cut off. */}
-      <div className="grid gap-5 2xl:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-4">
-          <FilterBar
-            params={params}
-            onChange={setParams}
-            onReset={resetFilters}
-            fields={[
-              {
-                key: "role",
-                label: t("common.role"),
-                options: ROLES.map((role) => ({
-                  value: role,
-                  label: t(`roles.${role}`),
-                })),
-              },
-              {
-                key: "region_code",
-                label: t("common.region"),
-                options: REGIONS.map((region) => ({
-                  value: region.code,
-                  label: region.name,
-                })),
-              },
-            ]}
-          />
-          <DataTable
-            columns={columns}
-            rows={data?.data ?? []}
-            rowKey={(account) => account.id}
-            meta={data?.meta}
-            params={params}
-            onParamsChange={setParams}
-            isLoading={isPending}
-            isError={isError}
-            onRetry={() => refetch()}
-          />
+      {/* The table has the width to itself now that adding an agent is
+          a dialog: the panel it used to share the row with left it
+          720px for the 877 it needs and cut off the names. */}
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <FilterBar
+              params={params}
+              onChange={setParams}
+              onReset={resetFilters}
+              fields={[
+                {
+                  key: "role",
+                  label: t("common.role"),
+                  options: ROLES.map((role) => ({
+                    value: role,
+                    label: t(`roles.${role}`),
+                  })),
+                },
+                {
+                  key: "region_code",
+                  label: t("common.region"),
+                  options: REGIONS.map((region) => ({
+                    value: region.code,
+                    label: region.name,
+                  })),
+                },
+              ]}
+            />
+          </div>
+
+          <NewAgentForm />
         </div>
 
-        <NewAgentForm />
+        <DataTable
+          columns={columns}
+          rows={data?.data ?? []}
+          rowKey={(account) => account.id}
+          meta={data?.meta}
+          params={params}
+          onParamsChange={setParams}
+          isLoading={isPending}
+          isError={isError}
+          onRetry={() => refetch()}
+        />
       </div>
     </div>
   );

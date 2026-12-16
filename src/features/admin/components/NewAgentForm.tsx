@@ -8,7 +8,15 @@ import { useForm } from "react-hook-form";
 import { FormField } from "@/components/shared/FormField";
 import { SelectField } from "@/components/shared/SelectField";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import {
   useActivationCode,
@@ -45,14 +53,18 @@ const EMPTY: Values = {
  * that mints it — only its hash is stored — so it is shown once, here,
  * and the administrator passes it on.
  *
- * The panel used to show the second step alone: a code box with nothing
- * in it and three buttons that did nothing, over no form at all.
+ * In a dialog behind a button, not a panel always open: adding an agent
+ * is occasional, and six fields standing open beneath the list of
+ * accounts was most of the page for something rarely used. It is
+ * Radix's Dialog rather than the native <dialog>, which cannot hold a
+ * Radix Select — see components/ui/dialog.
  */
 export function NewAgentForm() {
   const t = useTranslations();
   const create = useCreateStaffAccount();
   const issue = useActivationCode();
   const { data: regions } = useRegions();
+  const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const { register, control, handleSubmit, setError, reset, formState } =
@@ -72,16 +84,37 @@ export function NewAgentForm() {
   const code = issue.data?.data.code ?? null;
   const busy = create.isPending || issue.isPending;
 
-  return (
-    <Card className="h-fit">
-      <CardHeader>
-        <CardTitle>
-          <UserPlus className="size-4" aria-hidden="true" />
-          {t("admin.newAgent")}
-        </CardTitle>
-      </CardHeader>
+  const close = () => {
+    setOpen(false);
+    // Leave the next opening a clean form, but only after the dialog
+    // has gone, so the code is not seen to vanish first.
+    window.setTimeout(() => {
+      issue.reset();
+      create.reset();
+      setCopied(false);
+      reset(EMPTY);
+    }, 200);
+  };
 
-      <CardContent className="space-y-4">
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(next) => (next ? setOpen(true) : close())}
+    >
+      <DialogTrigger asChild>
+        <Button variant="accent">
+          <UserPlus aria-hidden="true" />
+          {t("admin.newAgent")}
+        </Button>
+      </DialogTrigger>
+
+      <DialogContent closeLabel={t("common.close")}>
+        <DialogHeader>
+          <DialogTitle>{t("admin.newAgent")}</DialogTitle>
+          <DialogDescription>{t("admin.newAgentHint")}</DialogDescription>
+        </DialogHeader>
+
+        <DialogBody className="space-y-4">
         {code ? (
           <>
             <div className="rounded-lg border border-border-subtle p-4 text-center">
@@ -233,7 +266,8 @@ export function NewAgentForm() {
             </Button>
           </form>
         )}
-      </CardContent>
-    </Card>
+        </DialogBody>
+      </DialogContent>
+    </Dialog>
   );
 }
