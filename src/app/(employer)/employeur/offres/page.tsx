@@ -1,10 +1,8 @@
-import { BriefcaseBusiness, Plus } from "lucide-react";
-import Link from "next/link";
+import { BriefcaseBusiness } from "lucide-react";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 
 import { PageHeader } from "@/components/shared/PageHeader";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CurrentEmployerScope } from "@/features/employers/components/CurrentEmployerScope";
 import { StaffOfferTable } from "@/features/offers/components/StaffOfferTable";
@@ -20,14 +18,6 @@ export default async function EmployerOffersPage() {
         subtitle={t("offersSubtitle")}
         icon={BriefcaseBusiness}
         breadcrumb={[{ label: t("offersTitle") }]}
-        actions={
-          <Button asChild variant="accent">
-            <Link href="/employeur/offres/nouvelle">
-              <Plus aria-hidden="true" />
-              {t("publishOffer")}
-            </Link>
-          </Button>
-        }
       />
       <Suspense fallback={<Skeleton className="h-96 rounded-xl" />}>
         <CurrentEmployerScope

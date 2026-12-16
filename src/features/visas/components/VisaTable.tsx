@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
@@ -113,6 +114,9 @@ export function VisaTable({
 
   return (
     <div className="space-y-4">
+      {/* Beside the filters, as on every other list screen. */}
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
       <FilterBar
         params={params}
         onChange={setParams}
@@ -136,6 +140,20 @@ export function VisaTable({
           },
         ]}
       />
+        </div>
+
+        {/* Only the employer files a visa request; staff read the same
+            table across every company. */}
+        {employerId ? (
+          <Button asChild variant="accent">
+            <Link href={`${basePath}/nouvelle`}>
+              <Plus aria-hidden="true" />
+              {t("employer.newVisa")}
+            </Link>
+          </Button>
+        ) : null}
+      </div>
+
       <DataTable
         columns={columns}
         rows={data?.data ?? []}

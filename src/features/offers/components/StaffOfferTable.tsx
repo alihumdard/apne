@@ -1,5 +1,6 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
@@ -139,13 +140,31 @@ export function StaffOfferTable({ employerId }: { employerId?: string } = {}) {
 
   return (
     <div className="space-y-4">
-      <FilterBar
-        params={params}
-        onChange={setParams}
-        onReset={resetFilters}
-        fields={filterFields}
-        searchPlaceholder={t("offers.searchPlaceholder")}
-      />
+      {/* Beside the filters, where every other list screen puts the
+          action that adds a row. It used to sit in the page banner,
+          over the photograph that runs along it. */}
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <FilterBar
+            params={params}
+            onChange={setParams}
+            onReset={resetFilters}
+            fields={filterFields}
+            searchPlaceholder={t("offers.searchPlaceholder")}
+          />
+        </div>
+
+        {/* Only the employer files an offer; staff see the same table
+            across every company and have nothing to add to it. */}
+        {employerId ? (
+          <Button asChild variant="accent">
+            <Link href="/employeur/offres/nouvelle">
+              <Plus aria-hidden="true" />
+              {t("employer.publishOffer")}
+            </Link>
+          </Button>
+        ) : null}
+      </div>
       <DataTable
         columns={columns}
         rows={data?.data ?? []}
