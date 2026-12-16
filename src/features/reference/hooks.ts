@@ -28,6 +28,14 @@ export function useSectors() {
   });
 }
 
+export function useQualificationLevels() {
+  return useQuery({
+    queryKey: ["reference", "qualification-levels"],
+    queryFn: () => referenceService.qualificationLevels(),
+    ...SHARED,
+  });
+}
+
 export function useContractTypes() {
   return useQuery({
     queryKey: ["reference", "contract-types"],

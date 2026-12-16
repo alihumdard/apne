@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CvSectionEditor } from "@/features/jobSeekers/components/CvSectionEditor";
+import { ProfileEditForm } from "@/features/jobSeekers/components/ProfileEditForm";
 import { useCurrentJobSeeker } from "@/features/jobSeekers/hooks";
 import { jobSeekersService } from "@/services/jobSeekers";
 import { formatDate } from "@/lib/format";
@@ -31,6 +32,7 @@ export function SeekerProfile() {
   const t = useTranslations();
   const { data: me, isPending } = useCurrentJobSeeker();
   const { data: regions } = useRegions();
+  const [editing, setEditing] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [downloadFailed, setDownloadFailed] = useState(false);
   const seeker = me?.data;
@@ -45,13 +47,20 @@ export function SeekerProfile() {
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="space-y-5">
+        {editing ? (
+          <ProfileEditForm seeker={seeker} onClose={() => setEditing(false)} />
+        ) : (
         <Card>
           <CardHeader>
             <CardTitle>
               <User className="size-4" aria-hidden="true" />
               {t("seeker.personalInfo")}
             </CardTitle>
-            <Button variant="ghost" size="sm">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setEditing(true)}
+            >
               <Pencil aria-hidden="true" />
               {t("common.edit")}
             </Button>
@@ -102,6 +111,7 @@ export function SeekerProfile() {
             </dl>
           </CardContent>
         </Card>
+        )}
 
         <Card>
           <CardHeader>
@@ -255,10 +265,13 @@ export function SeekerProfile() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="text-center">
-              <div
-                className="mx-auto size-16 rounded-full bg-canvas"
-                aria-hidden="true"
-              />
+              {/* Initials, not an empty grey disc: the identity photo
+                  is a document the seeker uploads separately and the
+                  profile does not carry it, so the circle showed
+                  nothing at all and read as an image that failed. */}
+              <p className="mx-auto flex size-16 items-center justify-center rounded-full bg-primary-subtle text-lg font-bold text-primary">
+                {`${seeker.prenom.charAt(0)}${seeker.nom.charAt(0)}`.toUpperCase()}
+              </p>
               <p className="mt-2 font-extrabold text-primary-dark">
                 {seeker.prenom} {seeker.nom}
               </p>
@@ -350,6 +363,7 @@ export function SeekerProfile() {
           </CardContent>
         </Card>
       </aside>
+
     </div>
   );
 }
