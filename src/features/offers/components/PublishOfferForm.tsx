@@ -51,7 +51,8 @@ export function PublishOfferForm() {
   const { data: regions } = useRegions();
   const { data: contractTypes } = useContractTypes();
 
-  const { register, control, handleSubmit, setError, reset } = useForm<OfferDraft>({
+  const { register, control, handleSubmit, setError, reset, formState } =
+    useForm<OfferDraft>({
     defaultValues: {
       intitule: "",
       secteur: "numerique",
@@ -123,7 +124,8 @@ export function PublishOfferForm() {
             </CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
-            <FormField label={t("employer.offerTitle")} required className="sm:col-span-2">
+            <FormField
+              error={formState.errors.intitule?.message} label={t("employer.offerTitle")} required className="sm:col-span-2">
               {(field) => (
                 <Input
                   {...field}
@@ -133,6 +135,7 @@ export function PublishOfferForm() {
               )}
             </FormField>
             <SelectField
+              error={formState.errors.secteur?.message}
               control={control}
               name="secteur"
               label={t("common.sector")}
@@ -144,6 +147,7 @@ export function PublishOfferForm() {
               }))}
             />
             <SelectField
+              error={formState.errors.region_code?.message}
               control={control}
               name="region_code"
               label={t("common.region")}
@@ -155,6 +159,7 @@ export function PublishOfferForm() {
               }))}
             />
             <SelectField
+              error={formState.errors.type_contrat?.message}
               control={control}
               name="type_contrat"
               label={t("offers.contractType")}
@@ -165,7 +170,8 @@ export function PublishOfferForm() {
                 label: type.nom,
               }))}
             />
-            <FormField label={t("offers.positions")} required>
+            <FormField
+              error={formState.errors.nombre_postes?.message} label={t("offers.positions")} required>
               {(field) => (
                 <Input
                   {...field}
@@ -186,7 +192,8 @@ export function PublishOfferForm() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <FormField label={t("offers.description")} required>
+            <FormField
+              error={formState.errors.description?.message} label={t("offers.description")} required>
               {(field) => (
                 <Textarea
                   {...field}
@@ -205,6 +212,7 @@ export function PublishOfferForm() {
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-2">
             <FormField
+              error={formState.errors.competences?.message}
               label={t("offers.skills")}
               hint={t("publishOffer.skillsHint")}
               required
@@ -219,6 +227,7 @@ export function PublishOfferForm() {
               )}
             </FormField>
             <SelectField
+              error={formState.errors.experience?.message}
               control={control}
               name="experience"
               label={t("offers.experience")}
@@ -230,6 +239,7 @@ export function PublishOfferForm() {
               }))}
             />
             <SelectField
+              error={formState.errors.niveau_etudes?.message}
               control={control}
               name="niveau_etudes"
               label={t("offers.educationLevel")}
@@ -248,7 +258,8 @@ export function PublishOfferForm() {
             <CardTitle>{t("publishOffer.conditions")}</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-3">
-            <FormField label={t("publishOffer.salaryMin")}>
+            <FormField
+              error={formState.errors.salaire_min?.message} label={t("publishOffer.salaryMin")}>
               {(field) => (
                 <Input
                   {...field}
@@ -258,7 +269,8 @@ export function PublishOfferForm() {
                 />
               )}
             </FormField>
-            <FormField label={t("publishOffer.salaryMax")}>
+            <FormField
+              error={formState.errors.salaire_max?.message} label={t("publishOffer.salaryMax")}>
               {(field) => (
                 <Input
                   {...field}
@@ -268,7 +280,8 @@ export function PublishOfferForm() {
                 />
               )}
             </FormField>
-            <FormField label={t("offers.deadline")} required>
+            <FormField
+              error={formState.errors.date_limite?.message} label={t("offers.deadline")} required>
               {(field) => (
                 <Input {...field} {...register("date_limite")} type="date" />
               )}
@@ -367,7 +380,7 @@ export function PublishOfferForm() {
                 role="status"
                 className="rounded-lg bg-status-success-subtle px-3 py-2.5 text-sm text-status-success"
               >
-                {t("publishOffer.validationNotice")}
+                {t("publishOffer.submitted")}
               </p>
             ) : null}
 
