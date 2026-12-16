@@ -39,7 +39,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             translation keeps it from rewriting the document under React. */}
         <meta name="google" content="notranslate" />
       </head>
-      <body className="flex min-h-full flex-col">
+      {/* Browser extensions write their own attributes on <body> before
+          React hydrates — ColorZilla's cz-shortcut-listen among them —
+          and React reports the difference as a mismatch. The warning
+          describes the extension, not this markup, as on <html>. */}
+      <body className="flex min-h-full flex-col" suppressHydrationWarning>
         <NextIntlClientProvider>
           <Providers>{children}</Providers>
         </NextIntlClientProvider>
