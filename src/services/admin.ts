@@ -5,13 +5,21 @@ import type { MatchingCriterion } from "@/config/workflows";
 /** A staff account, as `/admin/users` returns it. */
 export type StaffAccount = {
   id: string;
+  /** The account's own reference, which the activation code is minted for. */
+  matricule: string;
   nom: string;
   prenom: string;
   role: Role;
   region_code: string;
   bureau: string;
   email: string;
-  statut: "actif" | "en_attente_activation" | "desactive";
+  telephone: string | null;
+  /**
+   * The same four an account can carry anywhere else. The screens used
+   * to read "actif" and "en_attente_activation", which the API never
+   * sends, so a pending agent fell through every branch.
+   */
+  statut: "valide" | "en_attente" | "rejete" | "desactive";
   code_expire_le: string | null;
 };
 
@@ -76,11 +84,30 @@ export type ReferenceEntry = {
 export type ReferenceDraft = Partial<Omit<ReferenceEntry, "id" | "utilisations">>;
 
 /** `/admin` endpoints (S20–S23). */
+/** What /admin/users accepts when an administrator adds an agent. */
+export type NewStaffAccount = {
+  nom: string;
+  prenom: string;
+  email: string;
+  telephone?: string | null;
+  role: string;
+  region_code?: string | null;
+};
+
 export const adminService = {
   users: (params: ListParams = {}) =>
     apiGet<Paginated<StaffAccount>>("/admin/users", params),
 
   usersSummary: () => apiGet<Resource<StaffSummary>>("/admin/users/summary"),
+
+  /**
+   * Creates a staff account.
+   *
+   * It is created pending: the holder has no password until they redeem
+   * an activation code, so the account cannot sign in before then.
+   */
+  createUser: (body: NewStaffAccount) =>
+    apiPost<Resource<StaffAccount>>("/admin/users", body),
 
   /**
    * Issues a single-use activation code for one account.

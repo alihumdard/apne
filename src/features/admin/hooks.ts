@@ -11,6 +11,7 @@ import type { ListParams } from "@/lib/api/types";
 import {
   adminService,
   type ReferenceDraft,
+  type NewStaffAccount,
   type ReferenceList,
 } from "@/services/admin";
 
@@ -26,6 +27,35 @@ export function useStaffSummary() {
   return useQuery({
     queryKey: ["admin", "users", "summary"],
     queryFn: () => adminService.usersSummary(),
+  });
+}
+
+/**
+ * S22 — the administrator adds an agent, then issues its code.
+ *
+ * Both lists move: the new account appears in the table and the summary
+ * counts it among those awaiting activation.
+ */
+export function useCreateStaffAccount() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (body: NewStaffAccount) => adminService.createUser(body),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["admin", "users"] });
+    },
+  });
+}
+
+/** Mints a single-use code; the plain code comes back only here. */
+export function useActivationCode() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (matricule: string) => adminService.activationCode(matricule),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["admin", "users"] });
+    },
   });
 }
 

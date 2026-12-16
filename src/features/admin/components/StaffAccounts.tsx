@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { DataTable, type Column } from "@/components/shared/DataTable";
+import { NewAgentForm } from "@/features/admin/components/NewAgentForm";
 import { FilterBar } from "@/components/shared/FilterBar";
 import { KpiCard } from "@/components/shared/KpiCard";
 import { Badge } from "@/components/ui/badge";
@@ -69,9 +70,9 @@ export function StaffAccounts() {
       cell: (account) => (
         <Badge
           tone={
-            account.statut === "actif"
+            account.statut === "valide"
               ? "success"
-              : account.statut === "en_attente_activation"
+              : account.statut === "en_attente"
                 ? "pending"
                 : "muted"
           }
@@ -96,7 +97,7 @@ export function StaffAccounts() {
       headerClassName: "text-right",
       cell: (account) => (
         <div className="flex justify-end gap-1">
-          {account.statut === "en_attente_activation" ? (
+          {account.statut === "en_attente" ? (
             <Button variant="ghost" size="sm">
               <Send aria-hidden="true" />
               {t("admin.resendCode")}
@@ -139,7 +140,10 @@ export function StaffAccounts() {
         />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
+      {/* Side by side only at 2xl. At xl the fixed panel left the table
+          720px for the 877 it needs, so it scrolled sideways inside its
+          own box and the first column — the names — was cut off. */}
+      <div className="grid gap-5 2xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-4">
           <FilterBar
             params={params}
@@ -177,57 +181,7 @@ export function StaffAccounts() {
           />
         </div>
 
-        <Card className="h-fit">
-          <CardHeader>
-            <CardTitle>
-              <UserPlus className="size-4" aria-hidden="true" />
-              {t("admin.newAgent")}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="rounded-lg border border-border-subtle p-4 text-center">
-              <p className="text-xs font-semibold text-muted-foreground">
-                {t("admin.generatedCode")}
-              </p>
-              <p className="mt-2 font-mono text-2xl font-extrabold tracking-widest text-primary">
-                {code}
-              </p>
-              <Button
-                variant="outline"
-                size="sm"
-                className="mt-3"
-                onClick={() => {
-                  navigator.clipboard?.writeText(code).catch(() => {});
-                  setCopied(true);
-                }}
-              >
-                <Copy aria-hidden="true" />
-                {copied ? t("admin.codeCopied") : t("admin.copyCode")}
-              </Button>
-            </div>
-
-            <p className="text-xs text-muted-foreground">
-              {t("admin.singleUseCode", {
-                days: ACTIVATION_CODE_VALIDITY_DAYS,
-              })}
-            </p>
-
-            <div className="grid gap-2">
-              <Button variant="outline">
-                <Printer aria-hidden="true" />
-                {t("common.print")}
-              </Button>
-              <Button variant="outline">
-                <Send aria-hidden="true" />
-                {t("common.sendByEmail")}
-              </Button>
-              <Button variant="accent">
-                <UserPlus aria-hidden="true" />
-                {t("admin.createAccount")}
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+        <NewAgentForm />
       </div>
     </div>
   );

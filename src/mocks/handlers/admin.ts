@@ -22,19 +22,23 @@ function buildAccounts(): StaffAccount[] {
   return Array.from({ length: 40 }, (_, index) => agentFixtures[index % agentFixtures.length]).map(
     (agent, index): StaffAccount => {
       const statut =
-        index < 28 ? "actif" : index < 37 ? "en_attente_activation" : "desactive";
+        index < 28 ? "valide" : index < 37 ? "en_attente" : "desactive";
+
+      const matricule = `AG-${String(index + 1).padStart(4, "0")}`;
 
       return {
-        id: `acc-${String(index + 1).padStart(3, "0")}`,
+        id: matricule,
+        matricule,
         nom: agent.nom,
         prenom: agent.prenom,
         role: agent.role,
         region_code: agent.region_code,
         bureau: agent.bureau,
         email: `${agent.prenom.toLowerCase()}.${agent.nom.toLowerCase()}${index}@exemple.ne`,
+        telephone: null,
         statut,
         code_expire_le:
-          statut === "en_attente_activation" ? daysAfter(int(rng, 1, 7)) : null,
+          statut === "en_attente" ? daysAfter(int(rng, 1, 7)) : null,
       };
     },
   );
@@ -69,9 +73,9 @@ export function getStaffSummary() {
   return {
     data: {
       total: accounts.length,
-      actifs: accounts.filter((account) => account.statut === "actif").length,
+      actifs: accounts.filter((account) => account.statut === "valide").length,
       en_attente: accounts.filter(
-        (account) => account.statut === "en_attente_activation",
+        (account) => account.statut === "en_attente",
       ).length,
       desactives: accounts.filter((account) => account.statut === "desactive")
         .length,
