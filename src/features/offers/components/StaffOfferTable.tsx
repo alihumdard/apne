@@ -84,16 +84,16 @@ export function StaffOfferTable({ employerId }: { employerId?: string } = {}) {
     {
       key: "statut",
       header: t("common.status"),
-      className: "w-44",
-      headerClassName: "w-44",
+      className: "w-40 text-right",
+      headerClassName: "w-40 text-right",
       cell: (offer) => <StatusBadge kind="offer" status={offer.statut} />,
     },
     {
       key: "nb_candidatures",
       header: t("offers.applications"),
       sortable: true,
-      className: "w-28 text-right",
-      headerClassName: "w-28 text-right",
+      className: "w-20 text-right",
+      headerClassName: "w-20 text-right leading-tight whitespace-normal",
       cell: (offer) => (
         <span className="font-semibold">
           {formatNumber(offer.nb_candidatures)}
@@ -103,8 +103,8 @@ export function StaffOfferTable({ employerId }: { employerId?: string } = {}) {
     {
       key: "actions",
       header: t("common.actions"),
-      className: "w-24 text-right",
-      headerClassName: "w-24 text-right",
+      className: "w-20 text-right",
+      headerClassName: "w-20 text-right leading-tight whitespace-normal",
       cell: (offer) => (
         <Button asChild variant="ghost" size="sm">
           <Link href={`/offres/${offer.id}`}>{t("common.view")}</Link>
