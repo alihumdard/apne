@@ -51,7 +51,11 @@ export function TableRow({
   return (
     <tr
       className={cn(
-        "border-b border-border-subtle transition-colors last:border-0 hover:bg-canvas",
+        // The bar under the pointer, in the lighter weight the selected
+        // row carries at full strength: the fill alone did not say
+        // which row the pointer was on.
+        "border-b border-border-subtle transition-colors last:border-0",
+        "hover:bg-canvas hover:shadow-[inset_4px_0_0_0_var(--color-primary)]",
         className,
       )}
       {...props}
