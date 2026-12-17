@@ -159,7 +159,10 @@ export function AuditLog() {
       </div>
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-4">
+        {/* min-w-0, or the column grows to its table's full width and
+            takes the page sideways with it: a grid item's default
+            minimum is its content. */}
+        <div className="min-w-0 space-y-4">
           <FilterBar
             params={params}
             onChange={setParams}

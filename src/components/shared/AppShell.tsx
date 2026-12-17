@@ -99,7 +99,13 @@ export function AppShell({
             nothing down the other. 4rem is the top bar. */}
         <main
           id="contenu"
-          className="min-h-[calc(100vh-4rem)] min-w-0 overflow-x-hidden p-4 sm:p-6"
+          // No overflow guard here. Setting overflow-x makes the browser
+          // compute overflow-y as auto whatever it is told, which turns
+          // <main> into the nearest scrolling ancestor — and a sticky
+          // panel inside then sticks to a box that never scrolls, so it
+          // did not stick at all. Wide content is held by the component
+          // that is wide: Table scrolls inside its own wrapper.
+          className="min-h-[calc(100vh-4rem)] min-w-0 p-4 sm:p-6"
         >
           {children}
         </main>

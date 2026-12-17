@@ -79,8 +79,11 @@ export function MatchingSettings() {
   const score = breakdown.reduce((sum, entry) => sum + entry.obtenu, 0);
   const tone = scoreTone(score);
 
+  // grid-cols-1 below lg, stated rather than left implicit: without it
+  // the single track was sized from the wider of the two cards and came
+  // out 30px past a phone screen.
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
       <Card>
         <CardHeader>
           <CardTitle>{t("admin.weighting")}</CardTitle>
@@ -89,7 +92,7 @@ export function MatchingSettings() {
           {(Object.keys(weights) as MatchingCriterion[]).map((criterion) => {
             const Icon = CRITERION_ICONS[criterion];
             return (
-              <div key={criterion} className="flex items-center gap-4">
+              <div key={criterion} className="flex items-center gap-3 sm:gap-4">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-subtle text-primary">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
@@ -113,10 +116,14 @@ export function MatchingSettings() {
                         [criterion]: Number(event.target.value),
                       }))
                     }
-                    className="mt-2 w-full accent-[var(--color-primary)]"
+                    // min-w-0 as well as w-full: a range input carries a
+                    // default intrinsic width that w-full does not beat,
+                    // so the row would not shrink below it and the card
+                    // ran off a phone screen.
+                    className="mt-2 w-full min-w-0 accent-[var(--color-primary)]"
                   />
                 </div>
-                <span className="w-14 shrink-0 text-right text-sm font-bold tabular-nums text-primary-dark">
+                <span className="w-11 shrink-0 text-right text-sm font-bold tabular-nums text-primary-dark sm:w-14">
                   {weights[criterion]} %
                 </span>
               </div>
