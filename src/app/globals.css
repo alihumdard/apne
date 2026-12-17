@@ -131,3 +131,31 @@ input,
 select {
   outline-offset: 3px;
 }
+
+/*
+ * Anything clickable shows a pointer.
+ *
+ * The Button component sets cursor-pointer itself, but a <button>
+ * written by hand — a page number, a tab, a disclosure — kept the
+ * browser's arrow, so half the controls on a screen felt live and half
+ * did not. Stated once here rather than on each of them.
+ *
+ * :disabled keeps the default: a control that does nothing should not
+ * invite a click.
+ */
+@layer base {
+  button:not(:disabled),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="option"],
+  summary {
+    cursor: pointer;
+  }
+
+  /* Stated rather than left to :not(): a disabled control often also
+     carries pointer-events-none, and the arrow should still be what
+     the pointer shows over it. */
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: default;
+  }
+}
