@@ -2,11 +2,24 @@
 
 import { AnchorLink } from "@/components/shared/public/AnchorLink";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Mail, Menu, Phone, UserCircle, UserPlus, X } from "lucide-react";
+import {
+  ChevronDown,
+  LogOut,
+  Mail,
+  Menu,
+  Phone,
+  UserCircle,
+  UserPlus,
+  X,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { publicNav } from "@/config/navigation";
+import { ROLE_HOME } from "@/config/roles";
+import { useLogout } from "@/features/auth/hooks";
+import { useSession } from "@/features/auth/session-provider";
+import { getStoredToken } from "@/lib/api/token";
 import { siteSettings } from "@/config/settings";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +32,12 @@ export function PublicNav() {
   const pathname = usePathname();
   const [isOpen, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const { session, isHydrated } = useSession();
+  const logout = useLogout();
+
+  // The session object always exists — it has a default — so being
+  // signed in is the presence of a token, not of a session.
+  const signedIn = isHydrated && getStoredToken() !== null;
 
   // While the drawer is open the page behind it must not scroll, and Escape
   // should close it like any other dialog.
@@ -283,22 +302,56 @@ export function PublicNav() {
               {/* Inside the list, so they scroll with it and the last one
                   never presses against the phone's own bar. */}
               <li className="mt-3 space-y-2 border-t border-border-subtle pt-4">
-                <AnchorLink
-                  href="/connexion"
-                  onClick={() => setOpen(false)}
-                  className="flex h-11 items-center justify-center gap-2 rounded-full border border-primary text-sm font-semibold text-primary"
-                >
-                  <UserCircle className="size-4" aria-hidden="true" />
-                  {t("nav.public.memberSpace")}
-                </AnchorLink>
-                <AnchorLink
-                  href="/inscription"
-                  onClick={() => setOpen(false)}
-                  className="flex h-11 items-center justify-center gap-2 rounded-full bg-accent text-sm font-semibold text-accent-foreground"
-                >
-                  <UserPlus className="size-4" aria-hidden="true" />
-                  {t("nav.public.register")}
-                </AnchorLink>
+                {signedIn ? (
+                  // Signed in, the drawer says so and offers the space
+                  // this account belongs to, as the header does.
+                  <>
+                    <p className="px-1 pb-1">
+                      <span className="block truncate text-sm font-semibold text-primary-dark">
+                        {session.prenom} {session.nom}
+                      </span>
+                      <span className="block truncate text-xs text-muted-foreground">
+                        {t(`roles.${session.role}`)}
+                      </span>
+                    </p>
+                    <AnchorLink
+                      href={ROLE_HOME[session.role] ?? "/"}
+                      onClick={() => setOpen(false)}
+                      className="flex h-11 items-center justify-center gap-2 rounded-full bg-accent text-sm font-semibold text-accent-foreground"
+                    >
+                      <UserCircle className="size-4" aria-hidden="true" />
+                      {t("nav.public.mySpace")}
+                    </AnchorLink>
+                    <button
+                      type="button"
+                      disabled={logout.isPending}
+                      onClick={() => logout.mutate()}
+                      className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-status-danger text-sm font-semibold text-status-danger disabled:opacity-50"
+                    >
+                      <LogOut className="size-4" aria-hidden="true" />
+                      {t("nav.logout")}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <AnchorLink
+                      href="/connexion"
+                      onClick={() => setOpen(false)}
+                      className="flex h-11 items-center justify-center gap-2 rounded-full border border-primary text-sm font-semibold text-primary"
+                    >
+                      <UserCircle className="size-4" aria-hidden="true" />
+                      {t("nav.public.memberSpace")}
+                    </AnchorLink>
+                    <AnchorLink
+                      href="/inscription"
+                      onClick={() => setOpen(false)}
+                      className="flex h-11 items-center justify-center gap-2 rounded-full bg-accent text-sm font-semibold text-accent-foreground"
+                    >
+                      <UserPlus className="size-4" aria-hidden="true" />
+                      {t("nav.public.register")}
+                    </AnchorLink>
+                  </>
+                )}
               </li>
 
               <li className="mt-4 space-y-2 border-t border-border-subtle px-3 pt-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-[0.8rem] text-muted-foreground">

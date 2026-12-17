@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, Phone, UserCircle, UserPlus } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { Container } from "@/components/shared/Container";
+import { PublicUserMenu } from "@/components/shared/public/PublicUserMenu";
 import { PublicNav } from "@/components/shared/public/PublicNav";
 import { Button } from "@/components/ui/button";
 import { publicNav } from "@/config/navigation";
@@ -98,23 +99,7 @@ export async function PublicHeader() {
           </Suspense>
 
           <div className="hidden shrink-0 items-center gap-2 lg:flex">
-            <Button
-              asChild
-              variant="ghost"
-              size="sm"
-              className="rounded-full text-primary-foreground hover:bg-white/15"
-            >
-              <Link href="/connexion">
-                <UserCircle aria-hidden="true" />
-                {t("nav.public.memberSpace")}
-              </Link>
-            </Button>
-            <Button asChild variant="accent" size="sm" className="rounded-full">
-              <Link href="/inscription">
-                <UserPlus aria-hidden="true" />
-                {t("nav.public.register")}
-              </Link>
-            </Button>
+            <PublicUserMenu />
           </div>
         </Container>
       </div>
