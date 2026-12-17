@@ -46,9 +46,32 @@ export function useLogin() {
       // A full navigation rather than router.replace: adopting the session
       // re-renders through an external store and clears the query cache in
       // the same tick, and a pending client navigation does not survive it.
-      window.location.assign(ROLE_HOME[data.user.role] ?? "/");
+      window.location.assign(afterLogin(data.user.role));
     },
   });
+}
+
+/**
+ * Where signing in lands.
+ *
+ * The page that sent the visitor here, when one did — someone who
+ * pressed "Postuler" on an offer wants that offer back, not a
+ * dashboard and the job of finding it again. Otherwise the home of
+ * their role.
+ *
+ * Only a path within this site is followed, so the parameter cannot be
+ * used to bounce someone to another host.
+ */
+function afterLogin(role: string): string {
+  const fallback = ROLE_HOME[role as keyof typeof ROLE_HOME] ?? "/";
+
+  if (typeof window === "undefined") return fallback;
+
+  const next = new URLSearchParams(window.location.search).get("suivant");
+
+  return next && next.startsWith("/") && !next.startsWith("//")
+    ? next
+    : fallback;
 }
 
 /** Sign out: drop the token, clear the cache, return to the public site. */

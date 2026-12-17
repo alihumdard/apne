@@ -16,6 +16,7 @@ import {
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
+import { ApplyPanel } from "@/features/offers/components/ApplyPanel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -174,25 +175,7 @@ export async function OfferDetail({
       </div>
 
       <aside className="space-y-5">
-        <Card>
-          <CardHeader className="bg-primary-subtle">
-            <CardTitle>
-              <Send className="size-4" aria-hidden="true" />
-              {t("offers.applyTitle")}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <p className="text-sm text-muted-foreground">
-              {t("offers.applyHint")}
-            </p>
-            <Button asChild variant="accent" className="w-full">
-              <Link href="/connexion">{t("offers.applyNow")}</Link>
-            </Button>
-            <Button asChild variant="outline" className="w-full">
-              <Link href="/inscription">{t("nav.public.register")}</Link>
-            </Button>
-          </CardContent>
-        </Card>
+        <ApplyPanel offerId={offer.id} />
 
         <Card>
           <CardHeader>
