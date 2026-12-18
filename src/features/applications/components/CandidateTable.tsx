@@ -181,22 +181,9 @@ export function CandidateTable({
         </Select>
       </FilterBar>
 
-      <DataTable
-        columns={columns}
-        rows={rows}
-        rowKey={(application) => application.id}
-        meta={data?.meta}
-        params={params}
-        onParamsChange={setParams}
-        isLoading={isPending}
-        isError={isError}
-        onRetry={() => refetch()}
-        selectedKey={selected?.id}
-        onRowClick={(application) =>
-          setParams({ filter: { ...params.filter, selected: application.id } })
-        }
-      />
-
+      {/* Above the table, not under it: pressing Détails on a row
+          twenty lines down opened a panel off the bottom of the
+          screen, and the page looked as though nothing had happened. */}
       {selected ? (
         <Card>
           <CardHeader>
@@ -236,6 +223,23 @@ export function CandidateTable({
           </CardContent>
         </Card>
       ) : null}
+
+      <DataTable
+        columns={columns}
+        rows={rows}
+        rowKey={(application) => application.id}
+        meta={data?.meta}
+        params={params}
+        onParamsChange={setParams}
+        isLoading={isPending}
+        isError={isError}
+        onRetry={() => refetch()}
+        selectedKey={selected?.id}
+        onRowClick={(application) =>
+          setParams({ filter: { ...params.filter, selected: application.id } })
+        }
+      />
+
     </div>
   );
 }
