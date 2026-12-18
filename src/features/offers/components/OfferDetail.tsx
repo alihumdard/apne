@@ -9,16 +9,13 @@ import {
   ListChecks,
   MapPin,
   Phone,
-  Send,
   UserCheck,
   Users,
 } from "lucide-react";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import { ApplyPanel } from "@/features/offers/components/ApplyPanel";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { OfferCard } from "@/features/offers/components/OfferCard";

@@ -33,10 +33,10 @@ import {
 } from "@/features/jobSeekers/hooks";
 import { jobSeekersService } from "@/services/jobSeekers";
 import { formatDate } from "@/lib/format";
-import { REQUIRED_DOCUMENTS } from "@/types/jobSeekers";
+import { REQUIRED_DOCUMENTS, SEEKER_DOCUMENTS } from "@/types/jobSeekers";
 
 /** The types the agency accepts, mirroring the API's own list. */
-const UPLOADABLE = [...REQUIRED_DOCUMENTS, "cv", "autre"] as const;
+const UPLOADABLE = SEEKER_DOCUMENTS;
 
 /** S09 — upload and track supporting documents. */
 export function SeekerDocuments() {
@@ -48,7 +48,7 @@ export function SeekerDocuments() {
   const upload = useUploadSeekerDocument(seekerId);
   const remove = useDeleteSeekerDocument(seekerId);
 
-  const [type, setType] = useState<string>(REQUIRED_DOCUMENTS[0]);
+  const [type, setType] = useState<string>(SEEKER_DOCUMENTS[0]);
   const [error, setError] = useState<string | null>(null);
   // The document awaiting confirmation; null while nothing is being removed.
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);

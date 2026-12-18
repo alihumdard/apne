@@ -153,7 +153,7 @@ function buildJobSeekers(): JobSeeker[] {
       experience: pick(rng, EXPERIENCE_LEVELS),
       statut,
       completude: int(rng, 40, 100),
-      profil_resume: `${metier} motivé(e), à la recherche d'une opportunité pour mettre ses compétences au service d'une organisation dynamique.`,
+          profil_resume: `${metier} motivé(e), à la recherche d'une opportunité pour mettre ses compétences au service d'une organisation dynamique.`,
       disponibilite: chance(rng, 0.6) ? "Immédiate" : "Sous 1 mois",
       date_inscription: daysBefore(int(rng, 1, 180)),
       experiences: [

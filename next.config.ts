@@ -8,6 +8,18 @@ const nextConfig: NextConfig = {
    * client-side, so it carries no prerender obligation.
    */
   cacheComponents: true,
+  experimental: {
+    /**
+     * The private zone is client-rendered and carries no prerender
+     * obligation, so validating every one of its segments only raises
+     * an Instant Insight badge over the corner of each screen. Scoped
+     * to the segments that ask for it by exporting `instant`, which is
+     * where the public zone's prerendering is actually worth checking.
+     */
+    instantInsights: {
+      validationLevel: "manual-warning",
+    },
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

@@ -7,7 +7,6 @@ import { Suspense } from "react";
 import { Container } from "@/components/shared/Container";
 import { PublicUserMenu } from "@/components/shared/public/PublicUserMenu";
 import { PublicNav } from "@/components/shared/public/PublicNav";
-import { Button } from "@/components/ui/button";
 import { publicNav } from "@/config/navigation";
 import { siteSettings } from "@/config/settings";
 

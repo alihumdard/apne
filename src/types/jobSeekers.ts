@@ -84,9 +84,23 @@ export type JobSeeker = {
 };
 
 /** The documents ANPE requires before a profile can be validated (S09). */
+/**
+ * What a file needs before a counsellor can validate it.
+ *
+ * The identity photo is not among them: it is useful — it appears on
+ * the CV when it is filed — but a seeker without one is not an
+ * incomplete file, and the specification does not ask for it.
+ */
 export const REQUIRED_DOCUMENTS = [
   "piece_identite",
   "diplome",
+] as const;
+
+/** Everything a seeker may file, required or not. */
+export const SEEKER_DOCUMENTS = [
+  ...REQUIRED_DOCUMENTS,
   "photo_identite",
+  "cv",
+  "autre",
 ] as const;
 export type RequiredDocument = (typeof REQUIRED_DOCUMENTS)[number];

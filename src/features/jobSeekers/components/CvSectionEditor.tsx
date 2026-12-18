@@ -236,14 +236,19 @@ export function CvSectionEditor<S extends CvSection>({
       {entries.map((entry) => (
           <article
             key={entry.id}
-            className="rounded-lg border border-border-subtle p-4"
+            className="rounded-lg border border-border-subtle px-3 py-2.5"
           >
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div className="min-w-0">{renderEntry(entry)}</div>
-              <div className="flex gap-1">
+            {/* No wrap: in a narrow column — Langues and Compétences sit
+                two to a row — the two icon buttons dropped onto a line
+                of their own and doubled the height of an entry that is
+                one line of text. */}
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0 flex-1">{renderEntry(entry)}</div>
+              <div className="flex shrink-0 gap-0.5">
                 <Button
                   variant="ghost"
                   size="icon"
+                  className="size-8"
                   aria-label={t("common.edit")}
                   onClick={() => start(entry)}
                 >
@@ -253,7 +258,7 @@ export function CvSectionEditor<S extends CvSection>({
                   variant="ghost"
                   size="icon"
                   aria-label={t("common.delete")}
-                  className="text-status-danger"
+                  className="size-8 text-status-danger"
                   disabled={remove.isPending}
                   onClick={() => setPendingDelete(entry.id)}
                 >

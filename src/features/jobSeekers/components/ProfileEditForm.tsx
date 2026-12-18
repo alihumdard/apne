@@ -62,7 +62,7 @@ export function ProfileEditForm({
   const { data: sectors } = useSectors();
   const { data: levels } = useQualificationLevels();
 
-  const { register, control, handleSubmit, setError, reset, formState } =
+  const { register, control, handleSubmit, setError, formState } =
     useForm<Values>({
       defaultValues: {
         metier: seeker.metier ?? "",

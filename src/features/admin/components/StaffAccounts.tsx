@@ -1,8 +1,7 @@
 "use client";
 
-import { Copy, KeyRound, Printer, Send, UserPlus, Users } from "lucide-react";
+import { KeyRound, Send, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 
 import { DataTable, type Column } from "@/components/shared/DataTable";
 import { NewAgentForm } from "@/features/admin/components/NewAgentForm";
@@ -10,9 +9,7 @@ import { FilterBar } from "@/components/shared/FilterBar";
 import { KpiCard } from "@/components/shared/KpiCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { REGIONS, ROLES } from "@/config/roles";
-import { ACTIVATION_CODE_VALIDITY_DAYS } from "@/config/workflows";
 import { useStaffAccounts, useStaffSummary } from "@/features/admin/hooks";
 import { formatDate } from "@/lib/format";
 import { useListParams } from "@/lib/use-list-params";
@@ -24,10 +21,6 @@ export function StaffAccounts() {
   const { params, setParams, resetFilters } = useListParams();
   const { data, isPending, isError, refetch } = useStaffAccounts(params);
   const { data: summary } = useStaffSummary();
-  const [copied, setCopied] = useState(false);
-
-  const code = summary?.data.dernier_code ?? "";
-
   const columns: Column<StaffAccount>[] = [
     {
       key: "nom",

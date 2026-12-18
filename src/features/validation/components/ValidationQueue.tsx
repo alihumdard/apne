@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, FileText, Inbox, Info, X } from "lucide-react";
+import { Check, Inbox, Info, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 

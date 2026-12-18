@@ -44,3 +44,6 @@ next-env.d.ts
 /test-results
 /playwright-report
 /playwright/.cache
+
+# One-off script that records the walkthrough video for the client.
+.m2-video.mjs
