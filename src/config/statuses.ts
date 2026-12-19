@@ -34,17 +34,21 @@ type StatusMeta = { tone: StatusTone; labelKey: string };
 
 /** Job offer lifecycle — architecture doc §9.1. */
 /**
- * Offer lifecycle, as the API defines it.
+ * Offer lifecycle — architecture doc §9.1, plus the refusal.
  *
- * It listed "suspendue" and "cloturee" as well, which the API refuses
- * and no offer has ever held — so filtering a list by either returned
- * nothing, always. "rejetee" is the one it was missing: a conseiller
- * who refuses an offer leaves it in that state.
+ * Six statuses are specified: brouillon, en attente, publiee,
+ * suspendue, cloturee, archivee. "rejetee" is the seventh state an
+ * offer can be left in, by a conseiller who refuses it.
+ *
+ * The API had been validating only five of these, so suspending or
+ * closing an offer was refused; both are now accepted.
  */
 export const OFFER_STATUSES = [
   "brouillon",
   "en_attente",
   "publiee",
+  "suspendue",
+  "cloturee",
   "rejetee",
   "archivee",
 ] as const;
@@ -54,6 +58,8 @@ export const OFFER_STATUS_META: Record<OfferStatus, StatusMeta> = {
   brouillon: { tone: "muted", labelKey: "status.offer.brouillon" },
   en_attente: { tone: "pending", labelKey: "status.offer.en_attente" },
   publiee: { tone: "success", labelKey: "status.offer.publiee" },
+  suspendue: { tone: "pending", labelKey: "status.offer.suspendue" },
+  cloturee: { tone: "muted", labelKey: "status.offer.cloturee" },
   rejetee: { tone: "danger", labelKey: "status.offer.rejetee" },
   archivee: { tone: "muted", labelKey: "status.offer.archivee" },
 };

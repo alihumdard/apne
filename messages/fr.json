@@ -147,7 +147,9 @@
       "en_attente": "En attente de validation",
       "publiee": "Publiée",
       "archivee": "Archivée",
-      "rejetee": "Refusée"
+      "rejetee": "Refusée",
+      "suspendue": "Suspendue",
+      "cloturee": "Clôturée"
     },
     "application": {
       "recue": "Reçue",
@@ -327,13 +329,20 @@
     "filterShowLess": "Voir moins",
     "actions": {
       "en_attente": "Soumettre",
-      "archivee": "Retirer",
+      "publiee": "Republier",
+      "republish": "Republier",
+      "suspendue": "Suspendre",
+      "cloturee": "Clôturer",
+      "archivee": "Archiver",
       "resubmit": "Remettre en ligne"
     },
-    "archiveNote": "« {title} » ne sera plus visible des demandeurs d'emploi. Les candidatures déjà reçues sont conservées.",
-    "submitNote": "« {title} » sera transmise à un conseiller ANPE, qui la publiera après vérification.",
-    "archiveTitle": "Retirer l'offre",
-    "submitTitle": "Soumettre à validation"
+    "notes": {
+      "en_attente": "« {title} » sera transmise à un conseiller ANPE, qui la publiera après vérification.",
+      "publiee": "« {title} » redeviendra visible des demandeurs d'emploi.",
+      "suspendue": "« {title} » sera masquée temporairement. Vous pourrez la republier à tout moment ; les candidatures reçues sont conservées.",
+      "cloturee": "Le recrutement pour « {title} » sera déclaré terminé. L'offre ne recevra plus de candidatures.",
+      "archivee": "« {title} » sera conservée pour l'historique et les statistiques, sans être visible des demandeurs d'emploi."
+    }
   },
   "footer": {
     "about": "À propos",

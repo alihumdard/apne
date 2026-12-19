@@ -1,6 +1,13 @@
 "use client";
 
-import { Archive, RotateCcw, Send } from "lucide-react";
+import {
+  Archive,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  RotateCcw,
+  Send,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -32,12 +39,19 @@ import type { JobOffer } from "@/types/offers";
 const MOVES: Record<string, readonly OfferStatus[]> = {
   brouillon: ["en_attente"],
   en_attente: ["archivee"],
-  publiee: ["archivee"],
+  // §9.1: a published offer can be hidden for a while, or closed once
+  // the recruitment is over. Closing is final; suspending is not.
+  publiee: ["suspendue", "cloturee"],
+  suspendue: ["publiee", "cloturee"],
+  cloturee: ["archivee"],
   archivee: ["en_attente"],
 };
 
 const ICONS: Partial<Record<OfferStatus, typeof Archive>> = {
   en_attente: Send,
+  publiee: Eye,
+  suspendue: EyeOff,
+  cloturee: CheckCircle2,
   archivee: Archive,
 };
 
@@ -73,7 +87,9 @@ export function OfferActions({ offer }: { offer: JobOffer }) {
           const key =
             next === "en_attente" && offer.statut === "archivee"
               ? "resubmit"
-              : next;
+              : next === "publiee"
+                ? "republish"
+                : next;
           const Icon = ICONS[next] ?? RotateCcw;
 
           return (
@@ -94,17 +110,13 @@ export function OfferActions({ offer }: { offer: JobOffer }) {
         <DialogContent closeLabel={t("common.close")}>
           <DialogHeader>
             <DialogTitle>
-              {step === "archivee"
-                ? t("offers.archiveTitle")
-                : t("offers.submitTitle")}
+              {step ? t(`offers.actions.${step}`) : ""}
             </DialogTitle>
           </DialogHeader>
 
           <DialogBody className="space-y-3">
             <p className="text-sm text-muted-foreground">
-              {step === "archivee"
-                ? t("offers.archiveNote", { title: offer.intitule })
-                : t("offers.submitNote", { title: offer.intitule })}
+              {step ? t(`offers.notes.${step}`, { title: offer.intitule }) : ""}
             </p>
 
             {failure ? (
