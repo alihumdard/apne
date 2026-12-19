@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { ChevronDown, ExternalLink, Globe, LogOut } from "lucide-react";
+import { ChevronDown, Globe, LogOut } from "lucide-react";
 
 import { useLogout } from "@/features/auth/hooks";
 import { useSession } from "@/features/auth/session-provider";
@@ -83,9 +83,14 @@ export function AppSidebar({
         className,
       )}
     >
+      {/* The logo is the way back to the public site. It always was,
+          but nothing said so, which is why a separate row at the foot
+          of the sidebar had been carrying the same link — one more
+          thing to read, for somewhere the mark above already went. */}
       <Link
         href="/"
-        className="flex items-center gap-3 border-b border-sidebar-foreground/10 px-4 py-4 focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none"
+        title={t("nav.backToPublicSite")}
+        className="group flex items-center gap-3 border-b border-sidebar-foreground/10 px-4 py-4 focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none"
       >
         <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface p-1">
           <Image
@@ -96,7 +101,7 @@ export function AppSidebar({
             className="size-full object-contain"
           />
         </span>
-        <span className="min-w-0">
+        <span className="min-w-0 flex-1">
           <span className="block font-extrabold">
             {siteSettings.agencyShortName}
           </span>
@@ -104,6 +109,12 @@ export function AppSidebar({
             {subtitle ?? t(`roles.${session.role}`)}
           </span>
         </span>
+        {/* Small, and quiet until the mark is hovered: it marks the
+            link rather than asking for attention of its own. */}
+        <Globe
+          className="size-4 shrink-0 text-sidebar-foreground/50 transition-colors group-hover:text-sidebar-foreground"
+          aria-hidden="true"
+        />
       </Link>
 
       <nav
@@ -256,48 +267,33 @@ export function AppSidebar({
         </ul>
       </nav>
 
-      {/* The foot of the sidebar: a way back to the public site, then who
-          is signed in with sign-out beside them. The monument sat here and
-          took a third of the column for decoration alone. */}
+      {/* The foot of the sidebar: who is signed in, with the way out
+          beside them. The public site is reached from the mark at the
+          top, so the row that used to sit here is gone; the monument
+          that preceded it took a third of the column for decoration
+          alone. */}
       <div className="mt-auto shrink-0">
-        <Link
-          href="/"
-          className="flex h-11 items-center gap-3 border-t border-sidebar-foreground/10 px-4 text-sm text-sidebar-foreground/90 transition-colors hover:bg-sidebar-foreground/10 focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none"
-        >
-          <Globe className="size-5 shrink-0" aria-hidden="true" />
-          <span className="min-w-0 flex-1 truncate">
-            {t("nav.backToPublicSite")}
+        <div className="flex items-center gap-3 border-t border-sidebar-foreground/10 px-4 py-3">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sidebar-foreground/15 text-xs font-bold">
+            {initials}
           </span>
-          <ExternalLink className="size-4 shrink-0 opacity-60" aria-hidden="true" />
-        </Link>
-
-        {/* Who is signed in, and the way out — on two rows rather than
-            one. Sharing a row, the sign-out was a bare icon pressed
-            against a name it had nothing to do with, and read as part
-            of the name badge instead of as a button. */}
-        <div className="border-t border-sidebar-foreground/10 px-3 pt-3 pb-3">
-          <div className="flex items-center gap-3 px-1">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sidebar-foreground/15 text-xs font-bold">
-              {initials}
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-bold">
+              {session.prenom} {session.nom}
             </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-bold">
-                {session.prenom} {session.nom}
-              </span>
-              <span className="block truncate text-xs text-sidebar-foreground/70">
-                {t(`roles.${session.role}`)}
-              </span>
+            <span className="block truncate text-xs text-sidebar-foreground/70">
+              {t(`roles.${session.role}`)}
             </span>
-          </div>
-
+          </span>
           <button
             type="button"
             onClick={() => logout.mutate()}
             disabled={logout.isPending}
-            className="mt-2.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-sidebar-foreground/20 px-3 py-2 text-sm font-semibold text-sidebar-foreground/90 transition-colors hover:border-transparent hover:bg-status-danger hover:text-white focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none disabled:cursor-default disabled:opacity-60"
+            aria-label={t("nav.logout")}
+            title={t("nav.logout")}
+            className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-sidebar-foreground/80 transition-colors hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none disabled:cursor-default disabled:opacity-60"
           >
-            <LogOut className="size-4 shrink-0" aria-hidden="true" />
-            {logout.isPending ? t("common.loading") : t("nav.logout")}
+            <LogOut className="size-5" aria-hidden="true" />
           </button>
         </div>
       </div>
