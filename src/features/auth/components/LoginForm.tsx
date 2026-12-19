@@ -64,7 +64,11 @@ export function LoginForm() {
         {t("loginSubtitle")}
       </p>
 
-      <form onSubmit={onSubmit} className="mt-6 space-y-4" noValidate>
+      {/* method="post": before hydration a click submits the form
+          natively, and a GET would put the password in the address bar,
+          the browser history and the access log. POST keeps it in the
+          body; React takes over once it has loaded. */}
+      <form method="post" onSubmit={onSubmit} className="mt-6 space-y-4" noValidate>
         <FormField label={t("email")} error={errors.email?.message} required>
           {(field) => (
             <Input

@@ -181,7 +181,7 @@ function JobSeekerFields() {
     : null;
 
   return (
-    <form
+    <form method="post"
       onSubmit={handleSubmit((values) => {
         registration.mutate({
           nom: values.nom,
@@ -369,7 +369,7 @@ function EmployerFields() {
     : null;
 
   return (
-    <form
+    <form method="post"
       onSubmit={handleSubmit((values) => {
         // The form collects one name for the company's representative; the
         // endpoint takes a given name and a surname.

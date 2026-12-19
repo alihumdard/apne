@@ -88,7 +88,7 @@ function CodeStep({ onVerified }: { onVerified: (agent: string) => void }) {
   });
 
   return (
-    <form
+    <form method="post"
       // Prototype: any well-formed code resolves to the sample agent from the
       // mockups. A real activation checks the hashed code server-side.
       onSubmit={handleSubmit(() => onVerified("Ibrahim Soumana"))}
@@ -161,7 +161,7 @@ function PasswordStep({
   const passwordField = register("password");
 
   return (
-    <form onSubmit={handleSubmit(onDone)} className="space-y-4" noValidate>
+    <form method="post" onSubmit={handleSubmit(onDone)} className="space-y-4" noValidate>
       {agent ? (
         <p className="flex items-center gap-2 rounded-lg bg-status-success-subtle px-3 py-2.5 text-sm text-status-success">
           <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
