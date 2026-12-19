@@ -9,8 +9,13 @@ import { FilterBar } from "@/components/shared/FilterBar";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { OFFER_STATUSES } from "@/config/statuses";
+import {
+  hasOfferMoves,
+  OfferActions,
+} from "@/features/offers/components/OfferActions";
 import { useOffers } from "@/features/offers/hooks";
 import { formatDate, formatNumber } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { useRegions, useSectors } from "@/features/reference/hooks";
 import { useListParams } from "@/lib/use-list-params";
 import type { JobOffer } from "@/types/offers";
@@ -103,12 +108,25 @@ export function StaffOfferTable({ employerId }: { employerId?: string } = {}) {
     {
       key: "actions",
       header: t("common.actions"),
-      className: "w-20 text-right",
-      headerClassName: "w-20 text-right leading-tight whitespace-normal",
+      // Wider for the employer, whose rows carry what they may do with
+      // the offer as well as the way into it.
+      className: employerId ? "w-64 text-right" : "w-20 text-right",
+      headerClassName: cn(
+        "text-right leading-tight whitespace-normal",
+        employerId ? "w-64" : "w-20",
+      ),
       cell: (offer) => (
-        <Button asChild variant="ghost" size="sm">
-          <Link href={`/offres/${offer.id}`}>{t("common.view")}</Link>
-        </Button>
+        <div className="flex flex-wrap items-center justify-end gap-1.5">
+          {/* The employer's own offers carry their moves here: staff
+              decide on offers from the validation queue instead, which
+              is where their decisions are recorded. */}
+          {employerId && hasOfferMoves(offer.statut) ? (
+            <OfferActions offer={offer} />
+          ) : null}
+          <Button asChild variant="ghost" size="sm">
+            <Link href={`/offres/${offer.id}`}>{t("common.view")}</Link>
+          </Button>
+        </div>
       ),
     },
   ];

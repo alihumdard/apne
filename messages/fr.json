@@ -325,7 +325,16 @@
     "applyDone": "Candidature envoyée",
     "applyAlready": "Déjà postulé",
     "filterShowAll": "{count, plural, one {Voir l'autre} other {Voir les # autres}}",
-    "filterShowLess": "Voir moins"
+    "filterShowLess": "Voir moins",
+    "actions": {
+      "en_attente": "Soumettre",
+      "archivee": "Retirer",
+      "resubmit": "Remettre en ligne"
+    },
+    "archiveNote": "« {title} » ne sera plus visible des demandeurs d'emploi. Les candidatures déjà reçues sont conservées.",
+    "submitNote": "« {title} » sera transmise à un conseiller ANPE, qui la publiera après vérification.",
+    "archiveTitle": "Retirer l'offre",
+    "submitTitle": "Soumettre à validation"
   },
   "footer": {
     "about": "À propos",

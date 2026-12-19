@@ -87,3 +87,25 @@ export function useChangeOfferStatus() {
     },
   });
 }
+
+/**
+ * Edit an offer in place.
+ *
+ * The listings are invalidated rather than patched by hand: the server
+ * decides what the saved offer looks like, and a second guess at it here
+ * would be a second source of truth.
+ */
+export function useUpdateOffer() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      id,
+      ...body
+    }: { id: string } & Parameters<typeof offersService.update>[1]) =>
+      offersService.update(id, body),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: qk.offers.all });
+    },
+  });
+}
