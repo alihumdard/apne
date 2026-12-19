@@ -47,3 +47,6 @@ next-env.d.ts
 
 # One-off script that records the walkthrough video for the client.
 .m2-video.mjs
+
+# One-off script that records the walkthrough video for the client.
+.m3-video.mjs

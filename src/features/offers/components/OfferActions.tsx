@@ -42,7 +42,10 @@ const MOVES: Record<string, readonly OfferStatus[]> = {
   // §9.1: a published offer can be hidden for a while, or closed once
   // the recruitment is over. Closing is final; suspending is not.
   publiee: ["suspendue", "cloturee"],
-  suspendue: ["publiee", "cloturee"],
+  // A suspended offer goes back through a conseiller: §9.1 gives
+  // "publiée" to them, and the API refuses it from an employer. The
+  // panel had offered a move that could only come back as an error.
+  suspendue: ["en_attente", "cloturee"],
   cloturee: ["archivee"],
   archivee: ["en_attente"],
 };
@@ -65,6 +68,13 @@ export function OfferActions({ offer }: { offer: JobOffer }) {
   const change = useChangeOfferStatus();
   const [step, setStep] = useState<OfferStatus | null>(null);
 
+  /** What a move is called, given where the offer is coming from. */
+  const nameFor = (next: OfferStatus) =>
+    next === "en_attente" &&
+    (offer.statut === "archivee" || offer.statut === "suspendue")
+      ? "resubmit"
+      : next;
+
   const moves = MOVES[offer.statut] ?? [];
   if (moves.length === 0) {
     return null;
@@ -81,15 +91,13 @@ export function OfferActions({ offer }: { offer: JobOffer }) {
     <>
       <div className="flex flex-wrap gap-2">
         {moves.map((next) => {
+          // Returning a withdrawn or suspended offer to review is a
+          // resubmission, not a first filing, so it is named for what
+          // it does rather than for the status it lands in.
           // Returning an archived offer to review is a resubmission,
           // not the same act as filing a new one, so it is named for
           // what it does rather than for the status it lands in.
-          const key =
-            next === "en_attente" && offer.statut === "archivee"
-              ? "resubmit"
-              : next === "publiee"
-                ? "republish"
-                : next;
+          const key = nameFor(next);
           const Icon = ICONS[next] ?? RotateCcw;
 
           return (
@@ -110,13 +118,15 @@ export function OfferActions({ offer }: { offer: JobOffer }) {
         <DialogContent closeLabel={t("common.close")}>
           <DialogHeader>
             <DialogTitle>
-              {step ? t(`offers.actions.${step}`) : ""}
+              {step ? t(`offers.actions.${nameFor(step)}`) : ""}
             </DialogTitle>
           </DialogHeader>
 
           <DialogBody className="space-y-3">
             <p className="text-sm text-muted-foreground">
-              {step ? t(`offers.notes.${step}`, { title: offer.intitule }) : ""}
+              {step
+                ? t(`offers.notes.${nameFor(step)}`, { title: offer.intitule })
+                : ""}
             </p>
 
             {failure ? (

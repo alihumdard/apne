@@ -330,8 +330,6 @@
     "filterShowLess": "Voir moins",
     "actions": {
       "en_attente": "Soumettre",
-      "publiee": "Republier",
-      "republish": "Republier",
       "suspendue": "Suspendre",
       "cloturee": "Clôturer",
       "archivee": "Archiver",
@@ -339,10 +337,10 @@
     },
     "notes": {
       "en_attente": "« {title} » sera transmise à un conseiller ANPE, qui la publiera après vérification.",
-      "publiee": "« {title} » redeviendra visible des demandeurs d'emploi.",
       "suspendue": "« {title} » sera masquée temporairement. Vous pourrez la republier à tout moment ; les candidatures reçues sont conservées.",
       "cloturee": "Le recrutement pour « {title} » sera déclaré terminé. L'offre ne recevra plus de candidatures.",
-      "archivee": "« {title} » sera conservée pour l'historique et les statistiques, sans être visible des demandeurs d'emploi."
+      "archivee": "« {title} » sera conservée pour l'historique et les statistiques, sans être visible des demandeurs d'emploi.",
+      "resubmit": "« {title} » sera transmise à un conseiller ANPE, qui la republiera après vérification."
     }
   },
   "footer": {
