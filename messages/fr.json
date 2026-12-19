@@ -113,7 +113,8 @@
       "supervision": "Supervision",
       "statistics": "Statistiques",
       "administration": "Administration",
-      "adminUsers": "Utilisateurs"
+      "adminUsers": "Utilisateurs",
+      "adminCircuit": "Circuit des visas"
     },
     "sidebarLabel": "Navigation principale",
     "breadcrumbLabel": "Fil d'Ariane",
@@ -513,6 +514,8 @@
     "demoNotice": "Environnement de test : les comptes créés ici sont réels et validés par un conseiller ANPE.",
     "activationCodeValidity": "Code à usage unique, valable {days} jours.",
     "rccmPlaceholder": "NI-NIA-2026-B-1234",
+    "nif": "NIF (Numéro d'identification fiscale)",
+    "nifPlaceholder": "Ex. : 1234567/A",
     "verifyEmailTitle": "Confirmation de votre adresse",
     "verifyEmailDone": "Votre adresse e-mail est confirmée. Votre dossier est transmis à un conseiller de l'ANPE, qui validera votre compte.",
     "verifyEmailFailed": "Ce lien est invalide ou a expiré. Demandez-en un nouveau pour confirmer votre adresse.",

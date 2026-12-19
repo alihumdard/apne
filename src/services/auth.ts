@@ -35,6 +35,16 @@ export type RegisterBody = {
   password: string;
   region_code: string;
   role: "demandeur" | "employeur";
+  /**
+   * The company, for an employer. Registering as one registers a
+   * business: without these the account has no company, and the
+   * employer workspace has nothing to scope itself to. A job seeker
+   * sends none of them.
+   */
+  raison_sociale?: string;
+  rccm?: string;
+  nif?: string;
+  secteur?: string;
 };
 
 export type ActivateBody = {

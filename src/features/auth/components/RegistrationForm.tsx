@@ -383,6 +383,12 @@ function EmployerFields() {
           password: values.password,
           region_code: values.region_code,
           role: "employeur",
+          // The company itself. These were collected and dropped: an
+          // employer who registered ended up with no company at all.
+          raison_sociale: values.raison_sociale,
+          rccm: values.rccm,
+          nif: values.nif,
+          secteur: values.secteur,
         });
       })}
       className="space-y-4"
@@ -410,6 +416,17 @@ function EmployerFields() {
               {...field}
               {...register("rccm")}
               placeholder={t("rccmPlaceholder")}
+            />
+          )}
+        </FormField>
+        {/* Beside the RCCM: the agency identifies a company by both its
+            trade register entry and its tax number. */}
+        <FormField label={t("nif")} error={errors.nif?.message} required>
+          {(field) => (
+            <Input
+              {...field}
+              {...register("nif")}
+              placeholder={t("nifPlaceholder")}
             />
           )}
         </FormField>

@@ -252,7 +252,7 @@ export const staffNav: readonly NavItem[] = [
       { href: "/espace/administration/roles", labelKey: "admin.permissionMatrix" },
       { href: "/espace/administration/referentiels", labelKey: "admin.referenceTitle" },
       { href: "/espace/administration/matching", labelKey: "admin.matchingTitle" },
-      { href: "/espace/administration/circuit-visas", labelKey: "admin.circuitTitle" },
+      { href: "/espace/administration/circuit-visas", labelKey: "nav.staff.adminCircuit" },
       { href: "/espace/administration/journal", labelKey: "admin.auditTitle" },
     ],
   },

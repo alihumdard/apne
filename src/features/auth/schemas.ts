@@ -92,6 +92,9 @@ export const employerRegistrationSchema = z
   .object({
     raison_sociale: z.string().min(2, "Au moins 2 caractères."),
     rccm: z.string().min(4, "Au moins 4 caractères."),
+    // The agency identifies a company by both numbers: its trade
+    // register entry and its tax identification.
+    nif: z.string().min(4, "Au moins 4 caractères."),
     secteur: z.enum(sectorCodes, { message: "Ce champ est obligatoire." }),
     region_code: z.enum(regionCodes, { message: "Ce champ est obligatoire." }),
     representant: z.string().min(2, "Au moins 2 caractères."),
