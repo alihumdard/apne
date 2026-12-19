@@ -31,6 +31,13 @@ export type NavItem = {
    * sight.
    */
   children?: readonly { href: string; labelKey: string }[];
+  /**
+   * The heading this entry sits under in the sidebar. Entries carrying
+   * the same group are drawn together beneath it, in order; an entry
+   * without one sits above the first heading, which is where the
+   * dashboard belongs.
+   */
+  group?: string;
 };
 
 /**
@@ -67,36 +74,42 @@ export const jobSeekerNav: readonly NavItem[] = [
   },
   {
     href: "/demandeur/profil",
+    group: "nav.groups.myFile",
     labelKey: "nav.jobSeeker.profile",
     icon: UserCircle,
     roles: ["demandeur"],
   },
   {
     href: "/demandeur/documents",
+    group: "nav.groups.myFile",
     labelKey: "nav.jobSeeker.documents",
     icon: Files,
     roles: ["demandeur"],
   },
   {
     href: "/demandeur/offres",
+    group: "nav.groups.mySearch",
     labelKey: "nav.jobSeeker.recommended",
     icon: Sparkles,
     roles: ["demandeur"],
   },
   {
     href: "/demandeur/candidatures",
+    group: "nav.groups.mySearch",
     labelKey: "nav.jobSeeker.applications",
     icon: FileText,
     roles: ["demandeur"],
   },
   {
     href: "/demandeur/carte",
+    group: "nav.groups.myAccount",
     labelKey: "nav.jobSeeker.card",
     icon: IdCard,
     roles: ["demandeur"],
   },
   {
     href: "/demandeur/parametres",
+    group: "nav.groups.myAccount",
     labelKey: "nav.jobSeeker.settings",
     icon: Settings,
     roles: ["demandeur"],
@@ -112,30 +125,35 @@ export const employerNav: readonly NavItem[] = [
   },
   {
     href: "/employeur/entreprise",
+    group: "nav.groups.myCompany",
     labelKey: "nav.employer.company",
     icon: Building2,
     roles: ["employeur"],
   },
   {
     href: "/employeur/offres",
+    group: "nav.groups.recruitment",
     labelKey: "nav.employer.offers",
     icon: Briefcase,
     roles: ["employeur"],
   },
   {
     href: "/employeur/candidats",
+    group: "nav.groups.recruitment",
     labelKey: "nav.employer.candidates",
     icon: Users,
     roles: ["employeur"],
   },
   {
     href: "/employeur/visas",
+    group: "nav.groups.procedures",
     labelKey: "nav.employer.visas",
     icon: Plane,
     roles: ["employeur"],
   },
   {
     href: "/employeur/parametres",
+    group: "nav.groups.procedures",
     labelKey: "nav.employer.settings",
     icon: Settings,
     roles: ["employeur"],
@@ -155,36 +173,42 @@ export const staffNav: readonly NavItem[] = [
   },
   {
     href: "/espace/demandeurs",
+    group: "nav.groups.management",
     labelKey: "nav.staff.jobSeekers",
     icon: Users,
     roles: ["administrateur", "directeur", "conseiller"],
   },
   {
     href: "/espace/employeurs",
+    group: "nav.groups.management",
     labelKey: "nav.staff.employers",
     icon: Building2,
     roles: ["administrateur", "directeur", "conseiller"],
   },
   {
     href: "/espace/offres",
+    group: "nav.groups.management",
     labelKey: "nav.staff.offers",
     icon: Briefcase,
     roles: ["administrateur", "directeur", "conseiller"],
   },
   {
     href: "/espace/candidatures",
+    group: "nav.groups.management",
     labelKey: "nav.staff.applications",
     icon: FileText,
     roles: ["administrateur", "directeur", "conseiller"],
   },
   {
     href: "/espace/cartes",
+    group: "nav.groups.services",
     labelKey: "nav.staff.cards",
     icon: IdCard,
     roles: ["administrateur", "directeur", "conseiller"],
   },
   {
     href: "/espace/visas",
+    group: "nav.groups.services",
     labelKey: "nav.staff.visas",
     icon: Plane,
     roles: [
@@ -196,18 +220,21 @@ export const staffNav: readonly NavItem[] = [
   },
   {
     href: "/espace/validation",
+    group: "nav.groups.monitoring",
     labelKey: "nav.staff.validation",
     icon: ClipboardCheck,
     roles: ["administrateur", "directeur", "conseiller"],
   },
   {
     href: "/espace/supervision",
+    group: "nav.groups.monitoring",
     labelKey: "nav.staff.supervision",
     icon: Gauge,
     roles: ["administrateur", "directeur"],
   },
   {
     href: "/espace/statistiques",
+    group: "nav.groups.monitoring",
     labelKey: "nav.staff.statistics",
     icon: Sparkles,
     // The visa agent holds `voir_statistiques` in the permission matrix,
@@ -216,11 +243,12 @@ export const staffNav: readonly NavItem[] = [
   },
   {
     href: "/espace/administration/utilisateurs",
+    group: "nav.groups.administration",
     labelKey: "nav.staff.administration",
     icon: ShieldCheck,
     roles: ["administrateur"],
     children: [
-      { href: "/espace/administration/utilisateurs", labelKey: "admin.usersTitle" },
+      { href: "/espace/administration/utilisateurs", labelKey: "nav.staff.adminUsers" },
       { href: "/espace/administration/roles", labelKey: "admin.permissionMatrix" },
       { href: "/espace/administration/referentiels", labelKey: "admin.referenceTitle" },
       { href: "/espace/administration/matching", labelKey: "admin.matchingTitle" },

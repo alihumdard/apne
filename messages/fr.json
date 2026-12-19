@@ -112,12 +112,25 @@
       "validation": "File de validation",
       "supervision": "Supervision",
       "statistics": "Statistiques",
-      "administration": "Administration"
+      "administration": "Administration",
+      "adminUsers": "Utilisateurs"
     },
     "sidebarLabel": "Navigation principale",
     "breadcrumbLabel": "Fil d'Ariane",
     "logout": "Déconnexion",
-    "backToPublicSite": "Retour au site public"
+    "backToPublicSite": "Retour au site public",
+    "groups": {
+      "management": "Gestion",
+      "services": "Services",
+      "monitoring": "Suivi & pilotage",
+      "administration": "Administration",
+      "myFile": "Mon dossier",
+      "mySearch": "Ma recherche",
+      "myAccount": "Mon compte",
+      "myCompany": "Mon entreprise",
+      "recruitment": "Recrutement",
+      "procedures": "Démarches"
+    }
   },
   "roles": {
     "administrateur": "Administrateur",

@@ -20,6 +20,29 @@ import { siteSettings } from "@/config/settings";
 import { cn } from "@/lib/utils";
 
 /**
+ * A heading over a run of related entries.
+ *
+ * Eleven entries in one flat column read as a list to search rather
+ * than a structure to navigate. The heading is quiet on purpose: it
+ * labels the run below it and should never compete with the entries
+ * themselves.
+ *
+ * It is presentational — the entries it labels are already a list, and
+ * announcing a second heading level inside that list would only add
+ * noise for a screen reader.
+ */
+function NavHeading({ label }: { label: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="mt-5 mb-1.5 block px-3 text-[11px] font-bold tracking-[0.08em] text-sidebar-foreground/45 uppercase first:mt-0"
+    >
+      {label}
+    </span>
+  );
+}
+
+/**
  * Dark green sidebar with the active item in orange and the monument motif at
  * the bottom, per the design system.
  *
@@ -88,8 +111,16 @@ export function AppSidebar({
         className="flex-1 overflow-y-auto px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <ul className="space-y-1">
-          {allowed.map((item) => {
+          {allowed.map((item, index) => {
             const Icon = item.icon;
+            // A heading is drawn when the group changes from the entry
+            // before it. Comparing against the previous *visible* entry
+            // rather than the configured one means a group whose items
+            // are all hidden from this role leaves no stray heading.
+            const heading =
+              item.group && item.group !== allowed[index - 1]?.group
+                ? item.group
+                : null;
             const section = item.href.split("/").slice(0, 3).join("/");
             const inSection =
               item.children !== undefined &&
@@ -117,6 +148,7 @@ export function AppSidebar({
             if (item.children) {
               return (
                 <li key={item.href}>
+                  {heading ? <NavHeading label={t(heading)} /> : null}
                   {/* The row still opens its own screen; only the chevron
                       folds the section, so reaching the section and
                       browsing it are not the same click. */}
@@ -160,7 +192,7 @@ export function AppSidebar({
                     )}
                   >
                     <div className="overflow-hidden">
-                      <ul className="mt-1 ml-[1.65rem] space-y-0.5 border-l border-sidebar-foreground/25 pl-2">
+                      <ul className="mt-1 ml-[1.65rem] space-y-0.5 pl-1">
                       {item.children.map((child) => {
                         const childActive = pathname === child.href;
                         return (
@@ -175,14 +207,26 @@ export function AppSidebar({
                               aria-hidden={isOpen ? undefined : true}
                               aria-current={childActive ? "page" : undefined}
                               className={cn(
-                                "flex min-h-9 items-center rounded-md px-3 py-1.5 text-[13px] leading-5 transition-colors",
+                                "flex min-h-9 items-center gap-2.5 rounded-md px-3 py-1.5 text-[13px] leading-5 transition-colors",
                                 "focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none",
                                 childActive
                                   ? "bg-sidebar-active font-bold text-accent-foreground"
                                   : "text-sidebar-foreground/70 hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground",
                               )}
                             >
-                              {t(child.labelKey)}
+                              {/* A dot per child, so the indent reads as a
+                                  list belonging to the row above rather
+                                  than as entries that lost their icon. */}
+                              <span
+                                aria-hidden="true"
+                                className={cn(
+                                  "size-1.5 shrink-0 rounded-full transition-colors",
+                                  childActive
+                                    ? "bg-accent-foreground"
+                                    : "bg-sidebar-foreground/40",
+                                )}
+                              />
+                              <span className="truncate">{t(child.labelKey)}</span>
                             </Link>
                           </li>
                         );
@@ -196,6 +240,7 @@ export function AppSidebar({
 
             return (
               <li key={item.href}>
+                {heading ? <NavHeading label={t(heading)} /> : null}
                 <Link
                   href={item.href}
                   onClick={onNavigate}
@@ -226,27 +271,33 @@ export function AppSidebar({
           <ExternalLink className="size-4 shrink-0 opacity-60" aria-hidden="true" />
         </Link>
 
-        <div className="flex items-center gap-3 border-t border-sidebar-foreground/10 px-4 py-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sidebar-foreground/15 text-xs font-bold">
-            {initials}
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-bold">
-              {session.prenom} {session.nom}
+        {/* Who is signed in, and the way out — on two rows rather than
+            one. Sharing a row, the sign-out was a bare icon pressed
+            against a name it had nothing to do with, and read as part
+            of the name badge instead of as a button. */}
+        <div className="border-t border-sidebar-foreground/10 px-3 pt-3 pb-3">
+          <div className="flex items-center gap-3 px-1">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sidebar-foreground/15 text-xs font-bold">
+              {initials}
             </span>
-            <span className="block truncate text-xs text-sidebar-foreground/70">
-              {t(`roles.${session.role}`)}
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-bold">
+                {session.prenom} {session.nom}
+              </span>
+              <span className="block truncate text-xs text-sidebar-foreground/70">
+                {t(`roles.${session.role}`)}
+              </span>
             </span>
-          </span>
+          </div>
+
           <button
             type="button"
             onClick={() => logout.mutate()}
             disabled={logout.isPending}
-            aria-label={t("nav.logout")}
-            title={t("nav.logout")}
-            className="flex size-9 shrink-0 items-center justify-center rounded-lg text-sidebar-foreground/80 transition-colors hover:bg-sidebar-foreground/10 hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none disabled:opacity-60"
+            className="mt-2.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-sidebar-foreground/20 px-3 py-2 text-sm font-semibold text-sidebar-foreground/90 transition-colors hover:border-transparent hover:bg-status-danger hover:text-white focus-visible:ring-2 focus-visible:ring-sidebar-foreground/60 focus-visible:outline-none disabled:cursor-default disabled:opacity-60"
           >
-            <LogOut className="size-5" aria-hidden="true" />
+            <LogOut className="size-4 shrink-0" aria-hidden="true" />
+            {logout.isPending ? t("common.loading") : t("nav.logout")}
           </button>
         </div>
       </div>
