@@ -1380,5 +1380,25 @@
     "immediate": "Immédiate",
     "sous_1_mois": "Sous 1 mois",
     "sous_3_mois": "Sous 3 mois"
+  },
+  "applications": {
+    "actions": {
+      "preselectionnee": "Présélectionner",
+      "entretien": "Convoquer à un entretien",
+      "retenue": "Retenir la candidature",
+      "rejetee": "Rejeter"
+    },
+    "decisionFor": "Candidature de {name}.",
+    "interviewDate": "Date et heure",
+    "interviewType": "Modalité",
+    "interviewInPerson": "Présentiel",
+    "interviewRemote": "Visioconférence",
+    "interviewPlace": "Lieu",
+    "interviewPlaceHint": "Ex. : Siège ANPE, Niamey",
+    "interviewOptional": "Ces informations sont facultatives ; vous pourrez les préciser plus tard.",
+    "refusalReason": "Motif du refus",
+    "refusalReasonHint": "Indiquez clairement le motif (ex. : profil éloigné du poste, expérience insuffisante).",
+    "refusalReasonNote": "Le motif est conservé dans l'historique de la candidature.",
+    "history": "Historique"
   }
 }

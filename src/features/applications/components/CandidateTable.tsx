@@ -21,6 +21,10 @@ import {
 } from "@/components/ui/select";
 import { APPLICATION_STATUSES } from "@/config/statuses";
 import type { MatchingCriterion } from "@/config/workflows";
+import {
+  CandidateDecision,
+  hasDecision,
+} from "@/features/applications/components/CandidateDecision";
 import { useApplications } from "@/features/applications/hooks";
 import { formatDate } from "@/lib/format";
 import { useListParams } from "@/lib/use-list-params";
@@ -221,6 +225,15 @@ export function CandidateTable({
               />
             </dl>
           </CardContent>
+
+          {/* The decision belongs under what it is decided on, so the
+              score and the candidate are still on screen when the
+              employer chooses. A settled candidature shows nothing. */}
+          {hasDecision(selected.statut) ? (
+            <div className="border-t border-border-subtle px-5 py-4">
+              <CandidateDecision application={selected} />
+            </div>
+          ) : null}
         </Card>
       ) : null}
 
