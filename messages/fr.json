@@ -146,9 +146,8 @@
       "brouillon": "Brouillon",
       "en_attente": "En attente de validation",
       "publiee": "Publiée",
-      "suspendue": "Suspendue",
-      "cloturee": "Clôturée",
-      "archivee": "Archivée"
+      "archivee": "Archivée",
+      "rejetee": "Refusée"
     },
     "application": {
       "recue": "Reçue",

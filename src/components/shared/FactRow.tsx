@@ -34,7 +34,12 @@ export function FactRow({
   layout?: "stacked" | "inline" | "inline-narrow";
   className?: string;
 }) {
-  const content = children ?? value;
+  // A fact with nothing in it reads as a label whose value failed to
+  // load. An em dash says plainly that there is none — an offer filed
+  // without a location, a seeker who gave no telephone.
+  const given = children ?? value;
+  const content =
+    given === undefined || given === null || given === "" ? "—" : given;
 
   if (layout === "inline") {
     return (

@@ -48,9 +48,10 @@ function buildApplications(): Application[] {
   const rng = createRng(2026_0042);
   const applications: Application[] = [];
 
-  // Only published or closed offers can have applications against them.
+  // Only a published offer, or one since withdrawn, carries
+  // applications: nothing could have been filed against a draft.
   const eligibleOffers = offerFixtures.filter(
-    (offer) => offer.statut === "publiee" || offer.statut === "cloturee",
+    (offer) => offer.statut === "publiee" || offer.statut === "archivee",
   );
   const validSeekers = jobSeekerFixtures.filter(
     (seeker) => seeker.statut === "valide",

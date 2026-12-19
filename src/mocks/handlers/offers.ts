@@ -99,10 +99,14 @@ export function listSimilarOffers(id: string, limit = 3): JobOffer[] {
 /** Facet counts for S01's filter sidebar, computed over published offers. */
 export function getOfferFacets(): OfferFacets {
   const published = offerFixtures.filter((offer) => offer.statut === "publiee");
+  // The keys are the API's: the mock named four of its own, so a
+  // screen written against the mock would have found nothing in the
+  // real response.
   return {
-    secteur: countBy(published, (offer) => offer.secteur),
-    region_code: countBy(published, (offer) => offer.region_code),
-    experience: countBy(published, (offer) => offer.experience),
-    niveau_etudes: countBy(published, (offer) => offer.niveau_etudes),
+    secteurs: countBy(published, (offer) => offer.secteur),
+    regions: countBy(published, (offer) => offer.region_code),
+    types_contrat: countBy(published, (offer) => offer.type_contrat),
+    niveaux_etudes: countBy(published, (offer) => offer.niveau_etudes),
+    total: published.length,
   };
 }

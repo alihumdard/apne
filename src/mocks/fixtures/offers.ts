@@ -34,9 +34,8 @@ const STATUS_WEIGHTS: readonly { status: OfferStatus; weight: number }[] = [
   { status: "publiee", weight: 36 },
   { status: "en_attente", weight: 10 },
   { status: "brouillon", weight: 4 },
-  { status: "suspendue", weight: 3 },
-  { status: "cloturee", weight: 4 },
-  { status: "archivee", weight: 3 },
+  { status: "rejetee", weight: 3 },
+  { status: "archivee", weight: 7 },
 ];
 
 function pickStatus(rng: () => number): OfferStatus {
@@ -98,7 +97,7 @@ function buildOffers(): JobOffer[] {
     const salaireMin = negotiable ? null : int(rng, 3, 9) * 50_000;
     const salaireMax = salaireMin ? salaireMin + int(rng, 1, 3) * 50_000 : null;
 
-    const isPublished = statut === "publiee" || statut === "suspendue";
+    const isPublished = statut === "publiee";
 
     offers.push({
       id: formatOfferId(2026, 300 + index),
@@ -135,7 +134,7 @@ function buildOffers(): JobOffer[] {
       date_publication: isPublished ? daysBefore(publishedDaysAgo) : null,
       date_limite: isPublished
         ? daysAfter(int(rng, 2, 40))
-        : statut === "cloturee"
+        : statut === "archivee"
           ? daysBefore(int(rng, 1, 10))
           : null,
       nb_candidatures: isPublished ? int(rng, 0, 180) : 0,

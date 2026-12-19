@@ -104,9 +104,19 @@ export type MatchedOffer = JobOffer & {
 };
 
 /** Facet counts shown beside each filter option on S01. */
+/**
+ * How many published offers sit behind each filter value, keyed by the
+ * reference code.
+ *
+ * The names are the API's own. An earlier version of this type named
+ * four different keys — secteur, region_code, experience — none of
+ * which the endpoint sends, so anything reading it would have found
+ * undefined at every one.
+ */
 export type OfferFacets = {
-  secteur: Record<string, number>;
-  region_code: Record<string, number>;
-  experience: Record<string, number>;
-  niveau_etudes: Record<string, number>;
+  secteurs: Record<string, number>;
+  regions: Record<string, number>;
+  types_contrat: Record<string, number>;
+  niveaux_etudes: Record<string, number>;
+  total: number;
 };

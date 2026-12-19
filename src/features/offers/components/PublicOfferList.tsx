@@ -32,7 +32,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { usePublicOffers } from "@/features/offers/hooks";
+import {
+  useOfferFacets,
+  usePublicOffers,
+} from "@/features/offers/hooks";
 import { formatDate } from "@/lib/format";
 import { useListParams } from "@/lib/use-list-params";
 
@@ -63,6 +66,8 @@ type FilterGroupData = {
   key: string;
   label: string;
   options: { value: string; label: string }[];
+  /** Published offers behind each value, keyed by code; may be absent. */
+  counts?: Record<string, number>;
 };
 
 /** How many options a group shows before it offers the rest. */
@@ -105,7 +110,13 @@ function FilterGroup({
                 onChange={() => onToggle(option.value)}
                 className="size-4 shrink-0 rounded border-border accent-primary"
               />
-              {option.label}
+              <span className="min-w-0 flex-1 truncate">{option.label}</span>
+              {/* How many offers the filter would leave. A value with
+                  none is still listed — hiding it would make the list
+                  change shape as other filters are applied. */}
+              <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+                {group.counts?.[option.value] ?? 0}
+              </span>
             </label>
           </li>
         ))}
@@ -147,8 +158,11 @@ export function PublicOfferList() {
   const { data: sectors } = useSectors();
   const { data: regions } = useRegions();
   const { data: contractTypes } = useContractTypes();
+  // Counts per filter value, so the sidebar says what each one holds
+  // before it is tried. The endpoint existed and nothing read it.
+  const { data: facets } = useOfferFacets();
 
-  const groups: { key: string; label: string; options: { value: string; label: string }[] }[] = [
+  const groups: FilterGroupData[] = [
     {
       key: "secteur",
       label: t("offers.filterSector"),
@@ -159,6 +173,7 @@ export function PublicOfferList() {
         value: sector.code,
         label: sector.nom,
       })),
+      counts: facets?.secteurs,
     },
     {
       key: "type_contrat",
@@ -167,6 +182,7 @@ export function PublicOfferList() {
         value: type.code,
         label: type.nom,
       })),
+      counts: facets?.types_contrat,
     },
     {
       key: "region_code",
@@ -175,6 +191,7 @@ export function PublicOfferList() {
         value: region.code,
         label: region.nom,
       })),
+      counts: facets?.regions,
     },
   ];
 
