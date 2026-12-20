@@ -108,15 +108,18 @@ export function StaffOfferTable({ employerId }: { employerId?: string } = {}) {
     {
       key: "actions",
       header: t("common.actions"),
-      // Wider for the employer, whose rows carry what they may do with
-      // the offer as well as the way into it.
-      className: employerId ? "w-64 text-right" : "w-20 text-right",
+      // Wider for the employer, whose rows carry two lifecycle buttons
+      // and the way into the offer. At w-64 the three wrapped onto a
+      // second line and those rows stood twice as tall as the rest.
+      className: employerId ? "w-[22rem] text-right" : "w-20 text-right",
       headerClassName: cn(
         "text-right leading-tight whitespace-normal",
-        employerId ? "w-64" : "w-20",
+        employerId ? "w-[22rem]" : "w-20",
       ),
       cell: (offer) => (
-        <div className="flex flex-wrap items-center justify-end gap-1.5">
+        // No wrap: a row that cannot fit its actions should scroll with
+        // the table, not grow downwards and break the rhythm of the list.
+        <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
           {/* The employer's own offers carry their moves here: staff
               decide on offers from the validation queue instead, which
               is where their decisions are recorded. */}
