@@ -46,4 +46,10 @@ export const siteSettings = {
 
   /** Mockup footer label. */
   versionLabel: "ANPE Digital Platform — Version 1",
+
+  /**
+   * Credit line the client asked to carry at the foot of every site they
+   * commission. A studio name, not prose, so it is not translated.
+   */
+  designCredit: "GMA CONSULTING",
 } as const;

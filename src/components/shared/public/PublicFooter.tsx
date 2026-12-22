@@ -251,6 +251,10 @@ export async function PublicFooter() {
             <span className="cursor-pointer hover:text-primary-foreground">
               {t("footer.terms")}
             </span>
+            <span aria-hidden="true">|</span>
+            {/* The studio credit the client asks every site they commission
+                to carry, last on the page. A name, so it is not translated. */}
+            <span>design&nbsp;: {siteSettings.designCredit}</span>
           </div>
         </Container>
       </div>
