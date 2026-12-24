@@ -64,3 +64,49 @@ export function useVisaAction() {
     },
   });
 }
+
+/**
+ * The pieces required against a file, and what has been filed.
+ *
+ * §9.5 step 2 is a control over the pieces, so the employer has to be able
+ * to file them and an agent to rule on them.
+ */
+export function useVisaPieces(id: string) {
+  return useQuery({
+    queryKey: [...qk.visas.detail(id), "pieces"],
+    queryFn: () => visasService.pieces(id),
+    enabled: Boolean(id),
+  });
+}
+
+export function useUploadVisaPiece(id: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ type, file }: { type: string; file: File }) =>
+      visasService.uploadPiece(id, type, file),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["visas"] });
+    },
+  });
+}
+
+/** An agent accepts or refuses a filed piece; a refusal carries its reason. */
+export function useDecideVisaPiece(id: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      pieceId,
+      statut,
+      motif,
+    }: {
+      pieceId: string;
+      statut: "valide" | "rejete";
+      motif?: string;
+    }) => visasService.decidePiece(id, pieceId, statut, motif),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["visas"] });
+    },
+  });
+}

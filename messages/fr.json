@@ -185,7 +185,9 @@
       "verifie": "Vérifié",
       "en_attente": "En attente",
       "rejete": "Rejeté",
-      "a_fournir": "À fournir"
+      "a_fournir": "À fournir",
+      "depose": "Déposé",
+      "valide": "Validé"
     }
   },
   "visa": {
@@ -1033,7 +1035,20 @@
     "noFiles": "Aucun dossier de visa",
     "noFilesHint": "Vous n'avez pas encore déposé de demande de visa de travail.",
     "submitted": "Votre demande a été enregistrée. Vous pouvez suivre son avancement depuis la liste de vos demandes.",
-    "noCurrentStep": "Circuit terminé"
+    "noCurrentStep": "Circuit terminé",
+    "piecesTitle": "Pièces du dossier",
+    "piecesProvided": "{provided} sur {total} fournies",
+    "fileComplete": "Dossier complet",
+    "fileIncomplete": "Pièces manquantes",
+    "required": "Obligatoire",
+    "filePiece": "Déposer",
+    "replacePiece": "Remplacer",
+    "acceptPiece": "Valider la pièce",
+    "refusePiece": "Refuser la pièce",
+    "refuseReason": "Motif du refus",
+    "refuseReasonHint": "Expliquez ce que l'entreprise doit corriger.",
+    "refusedBecause": "Refusée : {motif}",
+    "uploadFailed": "Le dépôt a échoué. Vérifiez le format (PDF, JPG ou PNG) et la taille (5 Mo maximum)."
   },
   "staff": {
     "dashboardTitle": "Vue d'ensemble de la plateforme ANPE",

@@ -23,6 +23,40 @@ export type VisaDocument = {
   date_ajout: string | null;
 };
 
+/**
+ * A piece required against a visa file, with whatever has been filed.
+ *
+ * The agency's reference table drives the list, so a piece appears here
+ * before anything is filed against it: `document` is null until then.
+ */
+export type VisaPiece = {
+  id: string;
+  type: string;
+  fichier: string | null;
+  statut: DocumentStatus;
+  /** Why a piece was refused — §9.5 motivates every decision. */
+  motif: string | null;
+  date_depot: string | null;
+};
+
+export type VisaRequiredPiece = {
+  code: string;
+  libelle: string;
+  obligatoire: boolean;
+  document: VisaPiece | null;
+  statut: DocumentStatus;
+};
+
+export type VisaPiecesPayload = {
+  data: VisaRequiredPiece[];
+  meta: {
+    pieces_requises: number;
+    pieces_fournies: number;
+    pieces_manquantes: string[];
+    dossier_complet: boolean;
+  };
+};
+
 export type VisaComment = {
   id: string;
   auteur: string;

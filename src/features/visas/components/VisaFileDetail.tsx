@@ -2,8 +2,6 @@
 
 import {
   Clock,
-  Download,
-  Eye,
   FileText,
   Globe,
   MessageSquare,
@@ -13,10 +11,11 @@ import {
 import { useTranslations } from "next-intl";
 
 import { StatusBadge } from "@/components/shared/StatusBadge";
+import { useSession } from "@/features/auth/session-provider";
+import { VisaPieces } from "@/features/visas/components/VisaPieces";
 import { FactRow } from "@/components/shared/FactRow";
 import { Timeline, type TimelineItem } from "@/components/shared/Timeline";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { VISA_STEPS } from "@/config/workflows";
 import { daysUntil, formatDate, formatDateTime } from "@/lib/format";
@@ -63,9 +62,12 @@ export function VisaFileDetail({ visa }: { visa: VisaApplication }) {
     };
   });
 
-  const providedDocuments = visa.documents.filter(
-    (document) => document.fichier,
-  ).length;
+  // §5.2: the employer files the pieces on their own file; ANPE staff rule
+  // on them. An employer accepting their own passport scan would make the
+  // step 2 control meaningless.
+  const { session } = useSession();
+  const isStaff =
+    session.role !== "demandeur" && session.role !== "employeur";
 
   return (
     <div className="space-y-5">
@@ -141,48 +143,11 @@ export function VisaFileDetail({ visa }: { visa: VisaApplication }) {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>
-                <FileText className="size-4" aria-hidden="true" />
-                {t("visaFile.documentsTitle", {
-                  count: visa.documents.length,
-                })}
-              </CardTitle>
-              <Badge tone={providedDocuments === visa.documents.length ? "success" : "pending"}>
-                {t("visaFile.documentsProvided", {
-                  provided: providedDocuments,
-                  total: visa.documents.length,
-                })}
-              </Badge>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              {visa.documents.map((document) => (
-                <div
-                  key={document.id}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-border-subtle px-3 py-2"
-                >
-                  <span className="min-w-0 flex-1 truncate text-sm">
-                    {t(`documentTypes.${document.type}`)}
-                  </span>
-                  <StatusBadge kind="document" status={document.statut} />
-                  {document.fichier ? (
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label={t("common.view")}
-                    >
-                      <Eye className="size-4" aria-hidden="true" />
-                    </Button>
-                  ) : null}
-                </div>
-              ))}
-              <Button variant="outline" className="w-full">
-                <Download aria-hidden="true" />
-                {t("common.download")}
-              </Button>
-            </CardContent>
-          </Card>
+          <VisaPieces
+            reference={visa.id}
+            canFile={!isStaff}
+            canDecide={isStaff}
+          />
 
           {visa.commentaires.length ? (
             <Card>

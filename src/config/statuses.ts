@@ -148,6 +148,11 @@ export const DOCUMENT_STATUSES = [
   "en_attente",
   "rejete",
   "a_fournir",
+  // A visa piece is "deposee" when filed and "valide" once an agent has
+  // ruled on it (§9.5, step 2). A seeker's own document uses the pair
+  // above; both kinds are drawn by the same badge.
+  "depose",
+  "valide",
 ] as const;
 export type DocumentStatus = (typeof DOCUMENT_STATUSES)[number];
 
@@ -156,4 +161,6 @@ export const DOCUMENT_STATUS_META: Record<DocumentStatus, StatusMeta> = {
   en_attente: { tone: "pending", labelKey: "status.document.en_attente" },
   rejete: { tone: "danger", labelKey: "status.document.rejete" },
   a_fournir: { tone: "muted", labelKey: "status.document.a_fournir" },
+  depose: { tone: "pending", labelKey: "status.document.depose" },
+  valide: { tone: "success", labelKey: "status.document.valide" },
 };
