@@ -13,6 +13,7 @@ import {
   type ReferenceDraft,
   type NewStaffAccount,
   type ReferenceList,
+  type VisaStepDraft,
 } from "@/services/admin";
 
 export function useStaffAccounts(params: ListParams) {
@@ -78,6 +79,40 @@ export function useVisaWorkflow() {
     queryKey: ["admin", "visa-workflow"],
     queryFn: () => adminService.visaWorkflow(),
   });
+}
+
+/**
+ * S23 — the visa circuit, with the writes §9.5 asks for.
+ *
+ * A change clears the visa queries too: the circuit decides which step a
+ * file sits on and what it is promised, so a file detail holding the old
+ * circuit would name a step that has moved or gone.
+ */
+export function useVisaWorkflowAdmin() {
+  const queryClient = useQueryClient();
+
+  const settle = () => {
+    void queryClient.invalidateQueries({ queryKey: ["admin", "visa-workflow"] });
+    void queryClient.invalidateQueries({ queryKey: ["visas"] });
+  };
+
+  const add = useMutation({
+    mutationFn: (body: VisaStepDraft) => adminService.addVisaStep(body),
+    onSuccess: settle,
+  });
+
+  const update = useMutation({
+    mutationFn: ({ id, body }: { id: string; body: Partial<VisaStepDraft> }) =>
+      adminService.updateVisaStep(id, body),
+    onSuccess: settle,
+  });
+
+  const remove = useMutation({
+    mutationFn: (id: string) => adminService.deleteVisaStep(id),
+    onSuccess: settle,
+  });
+
+  return { add, update, remove };
 }
 
 /**

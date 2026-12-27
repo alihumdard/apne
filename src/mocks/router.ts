@@ -29,7 +29,10 @@ import {
   getMatchingSettings,
   getPermissionMatrix,
   getStaffSummary,
+  addVisaStep,
+  deleteVisaStep,
   getVisaWorkflow,
+  updateVisaStep,
   listStaffAccounts,
 } from "@/mocks/handlers/admin";
 import { getDashboardStats } from "@/mocks/handlers/stats";
@@ -217,6 +220,24 @@ const routes: Route[] = [
   { method: "GET", pattern: /^\/admin\/roles$/, handle: () => getPermissionMatrix() },
   { method: "GET", pattern: /^\/admin\/matching$/, handle: () => getMatchingSettings() },
   { method: "GET", pattern: /^\/admin\/visa-workflow$/, handle: () => getVisaWorkflow() },
+  // §9.5: the circuit is the administrator's to change, in the demo as in
+  // the live API. The step routes come first, before the generic pattern.
+  {
+    method: "POST",
+    pattern: /^\/admin\/visa-workflow\/steps$/,
+    handle: ({ body }) => addVisaStep(body as Record<string, unknown>),
+  },
+  {
+    method: "PATCH",
+    pattern: /^\/admin\/visa-workflow\/steps\/([^/]+)$/,
+    handle: ({ body, match }) =>
+      updateVisaStep(match[1], body as Record<string, unknown>),
+  },
+  {
+    method: "DELETE",
+    pattern: /^\/admin\/visa-workflow\/steps\/([^/]+)$/,
+    handle: ({ match }) => deleteVisaStep(match[1]),
+  },
   { method: "GET", pattern: /^\/admin\/audit\/summary$/, handle: () => getAuditSummary() },
   {
     method: "GET",

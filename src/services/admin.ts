@@ -2,6 +2,34 @@ import { apiDelete, apiGet, apiPatch, apiPost } from "@/lib/api/client";
 import type { ListParams, Paginated, Resource } from "@/lib/api/types";
 import type { Role } from "@/config/roles";
 import type { MatchingCriterion } from "@/config/workflows";
+/**
+ * One step of the configurable visa circuit (§9.5).
+ *
+ * `acteur` is a plain string, not a Role: a step may belong to the
+ * platform itself ("plateforme"), which is no one's role.
+ */
+export type VisaWorkflowStep = {
+  id: string;
+  ordre: number;
+  code: string;
+  libelle: string;
+  acteur: string;
+  delai_jours: number | null;
+  automatique: boolean;
+  obligatoire: boolean;
+};
+
+/** The fields an administrator may set on a step. */
+export type VisaStepDraft = {
+  code: string;
+  libelle: string;
+  acteur: string;
+  delai_jours: number | null;
+  automatique?: boolean;
+  obligatoire?: boolean;
+  ordre?: number;
+};
+
 /** A staff account, as `/admin/users` returns it. */
 export type StaffAccount = {
   id: string;
@@ -137,16 +165,24 @@ export const adminService = {
         // The API's own names, snake_case and French, as every other
         // endpoint uses. The earlier shape claimed order/key/actor, which
         // the endpoint has never returned.
-        etapes: {
-          ordre: number;
-          code: string;
-          libelle: string;
-          acteur: string;
-          delai_jours: number | null;
-          automatique: boolean;
-        }[];
+        etapes: VisaWorkflowStep[];
+        delai_total_jours: number;
       }>
     >("/admin/visa-workflow"),
+
+  // §9.5: the steps, their actors and their targets are the
+  // administrator's to change.
+  addVisaStep: (body: VisaStepDraft) =>
+    apiPost<Resource<VisaWorkflowStep>>("/admin/visa-workflow/steps", body),
+
+  updateVisaStep: (id: string, body: Partial<VisaStepDraft>) =>
+    apiPatch<Resource<VisaWorkflowStep>>(
+      `/admin/visa-workflow/steps/${id}`,
+      body,
+    ),
+
+  deleteVisaStep: (id: string) =>
+    apiDelete<void>(`/admin/visa-workflow/steps/${id}`),
 
   reference: (list: ReferenceList) =>
     apiGet<Resource<ReferenceEntry[]>>(`/admin/reference/${list}`),

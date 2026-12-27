@@ -1,6 +1,7 @@
 import { ROLES, type Role } from "@/config/roles";
 import type { ListParams, Paginated } from "@/lib/api/types";
 import { MATCHING_WEIGHTS, VISA_STEPS } from "@/config/workflows";
+import type { VisaWorkflowStep } from "@/services/admin";
 import { agentFixtures } from "@/mocks/fixtures/supervision";
 import { matchesSearch, paginate } from "@/mocks/paginate";
 import {
@@ -149,16 +150,118 @@ export function getMatchingSettings() {
   };
 }
 
+/**
+ * The circuit of §9.5, in the API's own snake_case shape.
+ *
+ * Seeded from config/workflows.ts and then held here, so the mock can be
+ * edited the way the real endpoint can. It used to answer in camelCase —
+ * order/key/actor — which the endpoint has never returned, so the demo
+ * and the live API disagreed about the circuit's own field names.
+ */
+let visaSteps: VisaWorkflowStep[] = VISA_STEPS.map((step, index) => ({
+  id: String(index + 1),
+  ordre: step.order,
+  code: step.key,
+  libelle: step.key,
+  acteur: step.automatic ? "plateforme" : step.actor,
+  delai_jours: step.slaDays,
+  automatique: step.automatic,
+  obligatoire: true,
+}));
+
+let nextStepId = visaSteps.length + 1;
+
+/** Keeps the order a dense 1..n run, as the API guarantees. */
+function resequence() {
+  visaSteps = visaSteps
+    .slice()
+    .sort((a, b) => a.ordre - b.ordre)
+    .map((step, index) => ({ ...step, ordre: index + 1 }));
+}
+
 export function getVisaWorkflow() {
   return {
     data: {
-      etapes: VISA_STEPS.map((step) => ({
-        order: step.order,
-        key: step.key,
-        actor: step.actor,
-        slaDays: step.slaDays,
-        automatic: step.automatic,
-      })),
+      etapes: visaSteps.slice().sort((a, b) => a.ordre - b.ordre),
+      delai_total_jours: visaSteps.reduce(
+        (total, step) => total + (step.delai_jours ?? 0),
+        0,
+      ),
     },
   };
+}
+
+export function addVisaStep(body: Record<string, unknown>) {
+  const target = Number(body.ordre ?? visaSteps.length + 1);
+
+  // Naming a position shifts the steps at or after it down to make room.
+  visaSteps = visaSteps.map((step) =>
+    step.ordre >= target ? { ...step, ordre: step.ordre + 1 } : step,
+  );
+
+  const step = {
+    id: String(nextStepId++),
+    ordre: target,
+    code: String(body.code ?? ""),
+    libelle: String(body.libelle ?? ""),
+    acteur: String(body.acteur ?? "agent_visas"),
+    delai_jours: (body.delai_jours as number | null) ?? null,
+    automatique: Boolean(body.automatique),
+    obligatoire: body.obligatoire === undefined ? true : Boolean(body.obligatoire),
+  };
+
+  visaSteps.push(step);
+  resequence();
+
+  return { data: visaSteps.find((s) => s.id === step.id)! };
+}
+
+export function updateVisaStep(id: string, body: Record<string, unknown>) {
+  const current = visaSteps.find((step) => step.id === id);
+  if (!current) throw new Error("Etape introuvable.");
+
+  if (body.ordre !== undefined && Number(body.ordre) !== current.ordre) {
+    const from = current.ordre;
+    const to = Math.min(Math.max(Number(body.ordre), 1), visaSteps.length);
+
+    visaSteps = visaSteps.map((step) => {
+      if (step.id === id) return { ...step, ordre: to };
+      if (to < from && step.ordre >= to && step.ordre < from) {
+        return { ...step, ordre: step.ordre + 1 };
+      }
+      if (to > from && step.ordre > from && step.ordre <= to) {
+        return { ...step, ordre: step.ordre - 1 };
+      }
+      return step;
+    });
+  }
+
+  visaSteps = visaSteps.map((step) =>
+    step.id === id
+      ? {
+          ...step,
+          libelle: body.libelle === undefined ? step.libelle : String(body.libelle),
+          acteur: body.acteur === undefined ? step.acteur : String(body.acteur),
+          delai_jours:
+            body.delai_jours === undefined
+              ? step.delai_jours
+              : (body.delai_jours as number | null),
+        }
+      : step,
+  );
+
+  resequence();
+
+  return { data: visaSteps.find((step) => step.id === id)! };
+}
+
+export function deleteVisaStep(id: string) {
+  if (visaSteps.length <= 1) {
+    throw new Error("Le circuit doit conserver au moins une etape.");
+  }
+
+  visaSteps = visaSteps.filter((step) => step.id !== id);
+  resequence();
+
+  return undefined;
 }
