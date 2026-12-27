@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { Plus, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { VISA_STATUSES } from "@/config/statuses";
 import { VISA_STEPS } from "@/config/workflows";
 import { useVisas } from "@/features/visas/hooks";
-import { formatDate } from "@/lib/format";
+import { daysUntil, formatDate } from "@/lib/format";
 import { useListParams } from "@/lib/use-list-params";
 import type { VisaApplication } from "@/types/visas";
 
@@ -86,13 +86,31 @@ export function VisaTable({
       header: t("visaFile.currentStatus"),
       // A finished file has no step left to be at, and asking for the name
       // of one printed the lookup key itself: "visa.steps.null".
-      cell: (visa) => (
-        <span className="text-sm">
-          {visa.etape_courante
-            ? t(`visa.steps.${visa.etape_courante}`)
-            : t("visaFile.noCurrentStep")}
-        </span>
-      ),
+      cell: (visa) => {
+        // §11.1 alerts on late files. Without a mark here a director has to
+        // open every file to find the one that has stalled.
+        const late =
+          visa.statut === "en_cours" &&
+          (daysUntil(visa.date_reponse_attendue) ?? 0) < 0;
+
+        return (
+          <div className="min-w-0">
+            <span className="text-sm">
+              {visa.etape_courante
+                ? t(`visa.steps.${visa.etape_courante}`)
+                : t("visaFile.noCurrentStep")}
+            </span>
+            {late ? (
+              <p className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-status-danger">
+                <TriangleAlert className="size-3 shrink-0" aria-hidden="true" />
+                {t("visaFile.overdue", {
+                  days: Math.abs(daysUntil(visa.date_reponse_attendue) ?? 0),
+                })}
+              </p>
+            ) : null}
+          </div>
+        );
+      },
     },
     {
       key: "statut",

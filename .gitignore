@@ -50,3 +50,8 @@ next-env.d.ts
 
 # One-off script that records the walkthrough video for the client.
 .m3-video.mjs
+
+# Local tool permissions. Machine-specific, and records server paths and
+# one-off tokens from deploy sessions, so it stays out of the repository.
+.claude/settings.json
+.claude/settings.local.json
