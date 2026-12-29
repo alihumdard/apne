@@ -98,6 +98,7 @@ export async function apiUpload<T>(
 export async function apiDownload(
   path: string,
   filename: string,
+  accept = "application/pdf",
 ): Promise<void> {
   if (USE_MOCKS) {
     throw new ApiError(501, {
@@ -108,7 +109,9 @@ export async function apiDownload(
   const token = getStoredToken();
   const response = await fetch(`${BASE_URL}${path}`, {
     headers: {
-      Accept: "application/pdf",
+      // The caller says what it is fetching: the exports of §12 come as CSV
+      // as well as PDF, and asking for a PDF would get the wrong one.
+      Accept: accept,
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     credentials: "include",

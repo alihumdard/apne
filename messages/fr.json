@@ -46,9 +46,8 @@
     "skipToContent": "Aller au contenu principal",
     "language": "Langue",
     "comingSoon": "Bientôt",
-    "indicator": "Indicateur",
-    "value": "Valeur",
-    "allRegions": "toutes-regions",
+    "exporting": "Export en cours…",
+    "exportError": "L'export a échoué. Veuillez réessayer.",
     "description": "Description"
   },
   "table": {
