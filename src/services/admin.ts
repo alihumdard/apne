@@ -120,6 +120,8 @@ export type NewStaffAccount = {
   telephone?: string | null;
   role: string;
   region_code?: string | null;
+  /** The bureau of §6.2, by id — one of `/reference/offices`. */
+  bureau?: number | null;
 };
 
 export const adminService = {

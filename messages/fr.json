@@ -1150,6 +1150,7 @@
     "disableAccount": "Désactiver",
     "newAgent": "Nouvel agent",
     "nationalScope": "Portée nationale",
+    "noOffice": "Aucun bureau",
     "newAgentHint": "Le compte est créé en attente : son titulaire l'active avec le code ci-dessous.",
     "generatedCode": "Code d'activation généré",
     "copyCode": "Copier",

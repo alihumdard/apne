@@ -2,8 +2,8 @@
 
 import { Copy, UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useEffect, useMemo, useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
 
 import { FormField } from "@/components/shared/FormField";
 import { SelectField } from "@/components/shared/SelectField";
@@ -23,7 +23,7 @@ import {
   useCreateStaffAccount,
 } from "@/features/admin/hooks";
 import { formErrors } from "@/features/auth/hooks";
-import { useRegions } from "@/features/reference/hooks";
+import { useOffices, useRegions } from "@/features/reference/hooks";
 import { STAFF_ROLES } from "@/config/roles";
 import { ACTIVATION_CODE_VALIDITY_DAYS } from "@/config/workflows";
 
@@ -34,6 +34,7 @@ type Values = {
   telephone: string;
   role: string;
   region_code: string;
+  bureau: string;
 };
 
 const EMPTY: Values = {
@@ -43,6 +44,7 @@ const EMPTY: Values = {
   telephone: "",
   role: "conseiller",
   region_code: "",
+  bureau: "",
 };
 
 /**
@@ -69,6 +71,34 @@ export function NewAgentForm() {
 
   const { register, control, handleSubmit, setError, reset, formState } =
     useForm<Values>({ defaultValues: EMPTY });
+
+  // Only an open dialog needs the bureaux, and the list is behind a token.
+  const { data: offices } = useOffices(open);
+
+  // useWatch rather than watch(), which re-renders the whole form and
+  // cannot be depended on from a memo.
+  const chosenRegion = useWatch({ control, name: "region_code" });
+
+  /**
+   * The bureaux worth offering for the region in hand.
+   *
+   * A regional account belongs to a unit of its own region, but the
+   * headquarters serves every region, so those stay on the list whatever
+   * is chosen. With no region picked, the account is national and the
+   * whole chart applies.
+   */
+  const bureaux = useMemo(() => {
+    const all = offices?.data ?? [];
+    if (!chosenRegion) return all;
+
+    return all.filter(
+      (office) =>
+        office.region_code === chosenRegion ||
+        office.type === "direction_generale" ||
+        office.type === "direction_centrale" ||
+        office.type === "service",
+    );
+  }, [offices, chosenRegion]);
 
   // A 422 names the fields it rejected — a duplicate address, most often.
   useEffect(() => {
@@ -171,6 +201,7 @@ export function NewAgentForm() {
                   telephone: values.telephone || null,
                   role: values.role,
                   region_code: values.region_code || null,
+                  bureau: values.bureau ? Number(values.bureau) : null,
                 },
                 {
                   // The code is minted for the account that was just
@@ -237,6 +268,23 @@ export function NewAgentForm() {
               options={(regions?.data ?? []).map((region) => ({
                 value: region.code,
                 label: region.nom,
+              }))}
+            />
+
+            {/* §6.2 attaches an account to a bureau as well as a region.
+                Picking a region narrows the list to the units that sit in
+                it, plus the headquarters, which serves every region. */}
+            <SelectField
+              control={control}
+              name="bureau"
+              label={t("common.office")}
+              placeholder={t("admin.noOffice")}
+              error={formState.errors.bureau?.message}
+              options={bureaux.map((office) => ({
+                value: String(office.id),
+                label: office.sigle
+                  ? `${office.sigle} — ${office.nom}`
+                  : office.nom,
               }))}
             />
 

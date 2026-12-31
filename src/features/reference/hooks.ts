@@ -36,6 +36,21 @@ export function useQualificationLevels() {
   });
 }
 
+/**
+ * The bureaux of §6.2.
+ *
+ * Unlike the lists above this one needs a token, so it is only asked for
+ * where a signed-in administrator is attaching an account to a bureau.
+ */
+export function useOffices(enabled = true) {
+  return useQuery({
+    queryKey: ["reference", "offices"],
+    queryFn: () => referenceService.offices(),
+    enabled,
+    ...SHARED,
+  });
+}
+
 export function useContractTypes() {
   return useQuery({
     queryKey: ["reference", "contract-types"],
